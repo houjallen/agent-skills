@@ -7,6 +7,7 @@
 ## 版本
 
 v0.3.28
+
 ## 项目简介
 
 `agent-skills` 是 EASBot 的 **agent-skills 管理项目**，聚合了 EASBot 内置（`builtin`）与工具（`tools`）类技能，供各类 Agent 加载、组合与复用。仓库本体**不包含应用代码、无构建产物、无应用级测试套件**；`package.json` 是元信息包（声明对 `@easbot/agent` 的依赖与 `files` 字段），已配 `biome` + `lint-staged` 仅供**根维护脚本与各技能脚本本地开发使用**，**非 CI 强门禁**（CI 只跑 `quick-validate.ts`，详见 [AGENTS.md §2](./AGENTS.md#2-不强制-ci-门禁的工具)）。根 `scripts/` 目录仅放**项目级维护脚本**（changelog 生成、版本号升级、docs 同步等），与各技能内部的 `scripts/` 同根同源。每个技能遵循统一的 `SKILL.md` 规范，提供描述、触发场景、参考资料与脚本。
@@ -140,6 +141,7 @@ agent-skills/
         ├── eas-dev-implement/       # 实现驱动（Pipeline）
         ├── eas-dev-review/          # 代码评审（Reviewer）
         ├── eas-dev-diagnose/        # 诊断调试（Technique）
+        ├── eas-dev-docs/            # 项目文档体系（Pipeline + Reviewer + Generator）
         ├── eas-dev-finish/          # 收尾发布（Technique）
         └── eas-dev-loop/            # 全流程编排（Pipeline；默认不加载）
 ```
@@ -189,18 +191,19 @@ agent-skills/
 > **独立分类**：与 builtin / tools 并列，**不**进 `eas-skill-using` 索引；开发者按 description 自行匹配。
 > 每个技能可独立执行，也可连贯组合跑完整开发闭环（align → spec → design → plan → tdd → implement → review → finish）。
 
-| 技能                | 模式             | 用途                                                                    |
-| ------------------- | ---------------- | ----------------------------------------------------------------------- |
-| `eas-dev-align`     | Inversion        | 写代码 / spec 之前的 3 阶段访谈对齐（背景 / 范围 / 验收）               |
-| `eas-dev-spec`      | Generator        | 把对齐笔记转为可执行 spec.md（5 章节 + 5 条校验规则）                   |
-| `eas-dev-design`    | Pattern          | 基于 spec 设计模块架构（Deep Modules 哲学 + 4 核心问题）                |
-| `eas-dev-plan`      | Generator        | 把 spec/design 拆为 2-5 分钟颗粒度任务（7 字段模板）                    |
-| `eas-dev-tdd`       | Technique        | 强制红-绿-重构循环 + 测试反模式库                                       |
-| `eas-dev-implement` | Pipeline         | 调度 plan → tdd → review 单任务级闭环                                   |
-| `eas-dev-review`    | Reviewer         | 两轴评审（标准 + spec）+ P0/P1/P2 分级                                  |
-| `eas-dev-diagnose`  | Technique        | 4 阶段根因分析（复现 / 定位 / 修复 / 回归）                             |
-| `eas-dev-finish`    | Technique        | 7 步收尾发布（test → review → docs → PR → merge → deploy → notify）     |
-| `eas-dev-loop`      | Pipeline（编排） | 一站式全流程编排；**默认不加载**（避免反 mattpocock "全流程托管" 警告） |
+| 技能                | 模式                        | 用途                                                                        |
+| ------------------- | --------------------------- | --------------------------------------------------------------------------- |
+| `eas-dev-align`     | Inversion                   | 写代码 / spec 之前的 3 阶段访谈对齐（背景 / 范围 / 验收）                   |
+| `eas-dev-spec`      | Generator                   | 把对齐笔记转为可执行 spec.md（5 章节 + 5 条校验规则）                       |
+| `eas-dev-design`    | Pattern                     | 基于 spec 设计模块架构（Deep Modules 哲学 + 4 核心问题）                    |
+| `eas-dev-plan`      | Generator                   | 把 spec/design 拆为 2-5 分钟颗粒度任务（7 字段模板）                        |
+| `eas-dev-tdd`       | Technique                   | 强制红-绿-重构循环 + 测试反模式库                                           |
+| `eas-dev-implement` | Pipeline                    | 调度 plan → tdd → review 单任务级闭环                                       |
+| `eas-dev-review`    | Reviewer                    | 两轴评审（标准 + spec）+ P0/P1/P2 分级                                      |
+| `eas-dev-diagnose`  | Technique                   | 4 阶段根因分析（复现 / 定位 / 修复 / 回归）                                 |
+| `eas-dev-docs`      | Pipeline+Reviewer+Generator | 12 类项目文档模板生成 + 8 项评审维度（README/CONTRIBUTING/ADR/RFC/SPEC 等） |
+| `eas-dev-finish`    | Technique                   | 7 步收尾发布（test → review → docs → PR → merge → deploy → notify）         |
+| `eas-dev-loop`      | Pipeline（编排）            | 一站式全流程编排；**默认不加载**（避免反 mattpocock "全流程托管" 警告）     |
 
 ## 快速开始
 

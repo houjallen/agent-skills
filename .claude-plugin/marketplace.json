@@ -205,6 +205,17 @@
       }
     },
     {
+      "name": "eas-dev-docs",
+      "description": "该技能应在用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档时使用。覆盖 12 类项目文档模板与通用项目文档评审清单（不绑死特定项目结构）。",
+      "source": "./skills/dev/eas-dev-docs",
+      "category": "dev",
+      "version": "1.0.1",
+      "author": {
+        "name": "houjallen",
+        "email": "houjallen@gmail.com"
+      }
+    },
+    {
       "name": "eas-chinese-writer",
       "description": "该技能应在需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。",
       "source": "./skills/tools/eas-chinese-writer",

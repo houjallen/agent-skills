@@ -51,7 +51,7 @@ agent-skills/
     │   ├── eas-pdf/       # 设计驱动 PDF（CREATE / FILL / REFORMAT）
     │   ├── eas-pptx/      # PPT 演示（CREATE / EDIT / READ）
     │   └── eas-xlsx/      # Excel/电子表格（READ / CREATE / EDIT / FIX / VALIDATE）
-    └── dev/             # 开发流程技能（10 个）—— 不进 eas-skill-using 索引
+    └── dev/             # 开发流程技能（11 个）—— 不进 eas-skill-using 索引
         ├── eas-dev-align/        # 对齐 / 头脑风暴（Inversion）
         ├── eas-dev-spec/         # 规格化（Generator）
         ├── eas-dev-design/       # 架构设计（Pattern）
@@ -60,6 +60,7 @@ agent-skills/
         ├── eas-dev-implement/    # 实现驱动（Pipeline）
         ├── eas-dev-review/       # 代码评审（Reviewer）
         ├── eas-dev-diagnose/     # 诊断调试（Technique）
+        ├── eas-dev-docs/         # 项目文档体系（Pipeline + Reviewer + Generator；评审 0025）
         ├── eas-dev-finish/       # 收尾发布（Technique）
         └── eas-dev-loop/         # 全流程编排（Pipeline orchestrator；默认不加载）
 ```
@@ -83,18 +84,18 @@ agent-skills/
 
 - 与 `builtin/` / `tools/` **并列**，是独立分类（不是 builtin 子类）。
 - **不**进 `eas-skill-using` 索引；开发者按 description 自行匹配。
-- 落地决策：[`docs/decisions/0014-dev-skills-pack-architecture.md`](file:///e:/work/apps/eas/agent-skills/docs/decisions/0014-dev-skills-pack-architecture.md)。
+- 落地决策：[`docs/decisions/0014-dev-skills-pack-architecture.md`](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0014-dev-skills-pack-architecture.md)。
 
 ## 4. SKILL.md 规约（最高优先级）
 
 1. **首段必须是 YAML frontmatter**（`---` 包围），至少包含：
    - `name`：hyphen-case，正则 `[a-z0-9-]+`，**≤ 64 字符**；推荐 `eas-` 前缀。
    - `description`：以"该技能应在…"开头，**≤ 1024 字符**（推荐 ≤ 500），覆盖触发 / 不触发。
-   - **顶层白名单**（与 [quick-validate.ts](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/scripts/quick-validate.ts) 同步）：
+   - **顶层白名单**（与 [quick-validate.ts](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/scripts/quick-validate.ts) 同步）：
      - **AgentSkills 标准顶层**：`name` / `description` / `license` / `metadata` / `allowed-tools`
      - **5 大模式规范字段**：`mode` / `composition` / `secondaryModes` / `compositionConnections` / `behavior` / `reviewer` / `deliveryChecklist`
      - **EASBot plugin 项目级元数据**：`scope`（顶层平铺，与 plugin 的 command/hook 顶层保持统一；表示上下文模式 `general` / `coder` / `all` 等，是 EASBot 产品的 plugin 管理属性，**不是通用 skill 属性**）
-   - **项目扩展字段 MUST 进 `metadata:` 子键**：`category` / `version` / `author` / `compatibility` / `tags` 等一律**禁止**出现在顶层（与 [`skill-spec.md §9.4`](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/references/skill-spec.md) 字段分层策略一致）。其它键被 `quick-validate.ts` 拒收。
+   - **项目扩展字段 MUST 进 `metadata:` 子键**：`category` / `version` / `author` / `compatibility` / `tags` 等一律**禁止**出现在顶层（与 [`skill-spec.md §9.4`](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/references/skill-spec.md#94-字段分层策略-field-layering-strategy) 字段分层策略一致）。其它键被 `quick-validate.ts` 拒收。
 2. **禁止附带 README/INSTALL/QUICK_REFERENCE 等独立文档**；说明全部内联在 `SKILL.md` + `references/`。
 3. 正文 MUST 包含「何时使用 (When to Use)」+「快速参考 (Quick Reference)」。
 4. 详细说明拆到 `references/`，避免 `SKILL.md` 过长（参考样例：`skills/builtin/eas-skill-using/SKILL.md`）。
@@ -337,7 +338,7 @@ git log -1                                            # 验证
 
 ## 11. 决策文档与规划持久化
 
-> **本节范围**：仅覆盖**项目级知识沉淀目录**（决策文档 / 评审报告 / 长任务规划 / 初始化协议模板）。**不**覆盖各技能产物的运行时路径；运行时产物路径遵循**"内联优先"原则** —— 由各技能 SKILL.md §输出契约 节内联维护（详见 [`docs/decisions/0016-review-dev-skills-pack-round2.md §6`](file:///e:/work/apps/eas/agent-skills/docs/decisions/0016-review-dev-skills-pack-round2.md)）。
+> **本节范围**：仅覆盖**项目级知识沉淀目录**（决策文档 / 评审报告 / 长任务规划 / 初始化协议模板）。**不**覆盖各技能产物的运行时路径；运行时产物路径遵循**"内联优先"原则** —— 由各技能 SKILL.md §输出契约 节内联维护（详见 [`docs/decisions/0016-review-dev-skills-pack-round2.md §6`](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0016-review-dev-skills-pack-round2.md#6-)）。
 >
 > **扩展机制**：未来若新增项目级目录规范（如 `docs/dev/` 等），按 §7 / §11 落档到 `<cwd>/docs/decisions/00NN-<topic>.md` 决策文档；§11 仅收录已稳定的项目级目录，**不收录未规范目录**。
 
@@ -362,7 +363,7 @@ git log -1                                            # 验证
 - **代码注释**：中文；`console.log` 等**用户可见输出**保持英文。
 - **文档语言**：正文中文，技术术语（Agent / Skill / Script / Pipeline / Reviewer / Generator / Inversion / MCP / KV-cache / ADR 等）保持英文。
 - **标题**：双语形式 `## 中文 (English)`。
-- **提示词主体语言**（`eas-prompt-creator` 生成的所有 prompt 文件）：**MUST 全部使用英文**。仅 frontmatter `title` 可用中英双语；正文 / 边界控制 / 示例全部英文。代码注释可中文。来源：[`eas-prompt-creator/SKILL.md §语言要求`](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/SKILL.md)。
+- **提示词主体语言**（`eas-prompt-creator` 生成的所有 prompt 文件）：**MUST 全部使用英文**。仅 frontmatter `title` 可用中英双语；正文 / 边界控制 / 示例全部英文。代码注释可中文。来源：[`eas-prompt-creator/SKILL.md §语言要求`](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/SKILL.md)。
 - **二进制白名单**（`.gitattributes`）：`*.jpg` / `*.png` / `*.gif` / `*.pdf` / `*.docx` / 字体文件。
 - **scripts/ 依赖白名单**（与 §5 表格保持一致）：
   - `js-yaml` — 仅 `quick-validate.ts` / `package-skill.ts`。
@@ -382,7 +383,7 @@ git log -1                                            # 验证
 
 > **目的**：保证 `npm run format:fix` 跑 prettier 后**零语义破坏**。
 >
-> 配置：根目录 [`prettier.config.mjs`](file:///e:/work/apps/eas/agent-skills/prettier.config.mjs) 通过 `overrides` 把 `*.md` / `*.mdx` 设为 `printWidth: 100` + `proseWrap: 'preserve'`。
+> 配置：根目录 [`prettier.config.mjs`](https://github.com/houjallen/agent-skills/blob/main/prettier.config.mjs) 通过 `overrides` 把 `*.md` / `*.mdx` 设为 `printWidth: 100` + `proseWrap: 'preserve'`。
 >
 > **前置原则**：本仓库 markdown 文件 = **作者源码**（不是渲染产物）；**视觉分组 MUST 用空行或标题分隔**，不能用依赖软换行的"伪段落"。
 
@@ -606,7 +607,7 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 
 ### 13.3 指令强度词
 
-> **本节以 [`eas-prompt-creator` 边界控制规范](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/boundary-control.md) 为权威源**，AGENTS.md 提供项目级映射。
+> **本节以 [`eas-prompt-creator` 边界控制规范](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/boundary-control.md) 为权威源**，AGENTS.md 提供项目级映射。
 
 #### 13.3.1 关键词体系（5 级）
 
@@ -643,7 +644,7 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
                            └── 否则 → MAY
 ```
 
-> **来源参考**：[`boundary-control.md`](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/boundary-control.md) Hierarchy 节 / [`prompt-validation.md` §2.2](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/prompt-validation.md)。
+> **来源参考**：[`boundary-control.md`](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/boundary-control.md) Hierarchy 节 / [`prompt-validation.md` §2.2](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/prompt-validation.md)。
 
 ### 13.4 链接与代码引用
 
@@ -671,7 +672,7 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 
 ### 13.5.5 Token 预算与上下文衰减 (Token Budget & Context Decay)
 
-> **本节以 [`eas-prompt-creator/references/prompt-validation.md` §Context Decay Curve](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/prompt-validation.md) 为权威源**。
+> **本节以 [`eas-prompt-creator/references/prompt-validation.md` §Context Decay Curve](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/prompt-validation.md) 为权威源**。
 
 #### Token 上限
 
@@ -715,7 +716,7 @@ LLM 注意力呈 U 型分布——开头最高、中间最低、结尾次高（p
 
 ### 13.6 反模式（提示词层）
 
-> 本节包含两类反模式：(a) **项目级规范反模式**（AGENTS.md 原 §13.6）；(b) **提示词生成反模式**（来自 [`eas-prompt-creator/references/prompt-validation.md` §Anti-Patterns](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/prompt-validation.md)）。
+> 本节包含两类反模式：(a) **项目级规范反模式**（AGENTS.md 原 §13.6）；(b) **提示词生成反模式**（来自 [`eas-prompt-creator/references/prompt-validation.md` §Anti-Patterns](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/prompt-validation.md)）。
 
 #### 13.6.1 项目级规范反模式（Skill / SKILL.md）
 
@@ -742,7 +743,7 @@ LLM 注意力呈 U 型分布——开头最高、中间最低、结尾次高（p
 | **Missing Failure Handling**（无工具失败兜底）                          | 模型无限重试失败的工具调用       | 必须含：「工具调用被拒时，不重试同一调用；分析原因后调整策略」 |
 | **Ignoring Context Window Decay**（超长 prompt 无摘要策略）             | 200K context ≠ 200K 有效 context | 保持 prompt 精简 + 摘要策略 + 首尾放置关键规则                 |
 
-> **来源**：[`prompt-validation.md` §Anti-Patterns](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/references/prompt-validation.md)。
+> **来源**：[`prompt-validation.md` §Anti-Patterns](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/references/prompt-validation.md)。
 
 ### 13.7 自检清单（写完提示词后）
 
