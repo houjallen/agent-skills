@@ -257,4 +257,4 @@ python3 <skillPath>/scripts/accept_changes.py in.docx out.docx         # 接受�
 | [comments.md](references/comments.md)                       | 路径 B 子话题：评论的 4 文件系统 + 范围标记 + 回复                                  |
 | [dependencies.md](references/dependencies.md)               | 外部依赖列表（pandoc / docx / LibreOffice / Poppler）                               |
 
-> **设计选择归档**：本技能的设计取舍（CREATE/EDIT 路径拆分、sanitize.py 兜底、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 1](file:///e:/work/apps/eas/agent-skills/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。
+> **设计选择归档**：本技能的设计取舍（CREATE/EDIT 路径拆分、sanitize.py 兜底、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 1](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。

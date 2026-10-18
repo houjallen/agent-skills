@@ -45,7 +45,7 @@ const allowedProperties = new Set([
 
 ### 2.2 与 skill-spec.md §9.4 字段分层策略冲突
 
-[`skill-spec.md` §9.4](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/references/skill-spec.md#94-字段分层策略-field-layering-strategy) 明确写：
+[`skill-spec.md` §9.4](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/references/skill-spec.md#94-字段分层策略-field-layering-strategy) 明确写：
 
 > | **本项目扩展**（metadata 块内） | `category` / `version` / `author` / `compatibility` / `tags` | EASBot 内部组织；不影响外部 Agent |
 

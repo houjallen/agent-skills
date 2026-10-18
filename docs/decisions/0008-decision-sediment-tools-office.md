@@ -2,9 +2,9 @@
 
 > **本文件按 §11 / §14.7 落档决策文档**。原内容位于 4 个 SKILL.md 末尾「## 决策沉淀 (Decision Sediment)」节，因 §13.5 注释禁止 builtin/tools 通用约定使用该节标题反向引用评审报告，故迁出至本文件独立归档。
 >
-> **来源**：原 [eas-docx/SKILL.md](file:///e:/work/apps/eas/agent-skills/skills/tools/eas-docx/SKILL.md) / [eas-pdf/SKILL.md](file:///e:/work/apps/eas/agent-skills/skills/tools/eas-pdf/SKILL.md) / [eas-pptx/SKILL.md](file:///e:/work/apps/eas/agent-skills/skills/tools/eas-pptx/SKILL.md) / [eas-xlsx/SKILL.md](file:///e:/work/apps/eas/agent-skills/skills/tools/eas-xlsx/SKILL.md) 末尾「## 决策沉淀」节。
+> **来源**：原 [eas-docx/SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/tools/eas-docx/SKILL.md) / [eas-pdf/SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/tools/eas-pdf/SKILL.md) / [eas-pptx/SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/tools/eas-pptx/SKILL.md) / [eas-xlsx/SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/tools/eas-xlsx/SKILL.md) 末尾「## 决策沉淀」节。
 >
-> **触发评审**：[0007-review-all-skills-round1.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0007-review-all-skills-round1.md) C2 项 P1。
+> **触发评审**：[0007-review-all-skills-round1.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0007-review-all-skills-round1.md) C2 项 P1。
 
 ---
 

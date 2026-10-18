@@ -28,7 +28,7 @@
 ### 2.1 §12.5 新增"提示词主体语言"（C3）
 
 ```diff
-+ - **提示词主体语言**（`eas-prompt-creator` 生成的所有 prompt 文件）：**MUST 全部使用英文**。仅 frontmatter `title` 可用中英双语；正文 / 边界控制 / 示例全部英文。代码注释可中文。来源：[`eas-prompt-creator/SKILL.md §语言要求`](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/SKILL.md)。
++ - **提示词主体语言**（`eas-prompt-creator` 生成的所有 prompt 文件）：**MUST 全部使用英文**。仅 frontmatter `title` 可用中英双语；正文 / 边界控制 / 示例全部英文。代码注释可中文。来源：[`eas-prompt-creator/SKILL.md §语言要求`](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/SKILL.md)。
 ```
 
 ### 2.2 §13.3 升级为 7 级体系（C1 / C2）
@@ -113,16 +113,16 @@
 
 ## 6. 与既有决策的关系
 
-| 文件                                                                                                                                                        | 关系                                        |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| [0006-review-all-skills.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0006-review-all-skills.md)                                                 | 第一轮全量评审（市场同步为主）              |
-| [0007-review-all-skills-round1.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0007-review-all-skills-round1.md)                                   | 第二轮 SKILL.md 本体评审                    |
-| [0009-fix-closure-0006-0007-reviews.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0009-fix-closure-0006-0007-reviews.md)                         | 前两轮修复闭环                              |
-| [0010-review-all-skills-round2-description-spec.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0010-review-all-skills-round2-description-spec.md) | description 三要素专项                      |
-| **0011（本文件）**                                                                                                                                          | **AGENTS.md ↔ eas-prompt-creator 规范对齐** |
+| 文件                                                                                                                                                                      | 关系                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| [0006-review-all-skills.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0006-review-all-skills.md)                                                 | 第一轮全量评审（市场同步为主）              |
+| [0007-review-all-skills-round1.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0007-review-all-skills-round1.md)                                   | 第二轮 SKILL.md 本体评审                    |
+| [0009-fix-closure-0006-0007-reviews.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0009-fix-closure-0006-0007-reviews.md)                         | 前两轮修复闭环                              |
+| [0010-review-all-skills-round2-description-spec.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0010-review-all-skills-round2-description-spec.md) | description 三要素专项                      |
+| **0011（本文件）**                                                                                                                                                        | **AGENTS.md ↔ eas-prompt-creator 规范对齐** |
 
 ---
 
 **执行人**：Agent（按用户指令）
 **触发 commit msg**：`[repo] docs: align AGENTS.md §13/§14 with eas-prompt-creator`
-**评审依据**：[0011-sync-AGENTS-with-eas-prompt-creator.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0011-sync-AGENTS-with-eas-prompt-creator.md)
+**评审依据**：[0011-sync-AGENTS-with-eas-prompt-creator.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0011-sync-AGENTS-with-eas-prompt-creator.md)

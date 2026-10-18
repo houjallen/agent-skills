@@ -662,4 +662,4 @@ npm install pptxgenjs              # 从零生成（项目依赖）
 | [icons.csv](references/design-data/icons.csv)   | 按域查图标                                                  |
 | [stacks/](references/design-data/stacks/)       | 各类技术栈的设计基线                                        |
 
-> **设计选择归档**：本技能的设计取舍（PptxGenJS 为主、Theme 5 keys、三维组合设计资产、Layout QA + Content QA 双层 Reviewer、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 3](file:///e:/work/apps/eas/agent-skills/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。
+> **设计选择归档**：本技能的设计取舍（PptxGenJS 为主、Theme 5 keys、三维组合设计资产、Layout QA + Content QA 双层 Reviewer、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 3](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。

@@ -8,12 +8,12 @@
 
 ## 1. 评审对象 (Review Scope)
 
-| 项       | 内容                                                                                                                                                                                                                             |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 类型     | 项目级跨技能变更（涉及所有 builtin + tools）+ quick-validate 校验器修复                                                                                                                                                          |
-| 范围     | 11 个 SKILL.md frontmatter + 1 个校验器 + 2 个规范文档                                                                                                                                                                           |
-| 评审者   | Agent（按用户指令 "按规范认真检查"）                                                                                                                                                                                             |
-| 触发场景 | [eas-planning-writer/SKILL.md L1-7](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-planning-writer/SKILL.md#L1-L7) frontmatter 经第一轮评审补完字段后，用户发现 `category`/`version`/`tags` 平铺写法与 §9.4 新规范矛盾 |
+| 项       | 内容                                                                                                                                                                                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 类型     | 项目级跨技能变更（涉及所有 builtin + tools）+ quick-validate 校验器修复                                                                                                                                                                        |
+| 范围     | 11 个 SKILL.md frontmatter + 1 个校验器 + 2 个规范文档                                                                                                                                                                                         |
+| 评审者   | Agent（按用户指令 "按规范认真检查"）                                                                                                                                                                                                           |
+| 触发场景 | [eas-planning-writer/SKILL.md L1-7](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-planning-writer/SKILL.md#L1-L7) frontmatter 经第一轮评审补完字段后，用户发现 `category`/`version`/`tags` 平铺写法与 §9.4 新规范矛盾 |
 
 ## 2. 入口加载证据 (§14.3.2 MUST)
 
@@ -48,7 +48,7 @@ const allowedProperties = new Set([
 ]);
 ```
 
-**修正后白名单**: `category` / `version` / `tags` 已移出（[quick-validate.ts#L77-93](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/scripts/quick-validate.ts#L77-L93)）。
+**修正后白名单**: `category` / `version` / `tags` 已移出（[quick-validate.ts#L77-93](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/scripts/quick-validate.ts#L77-L93)）。
 
 ### 3.2 各技能 frontmatter 写法现状（修正前）
 
@@ -128,20 +128,20 @@ const allowedProperties = new Set([
 
 ### 5.3 修订明细（按 §7.1 Atomic 提交分解为 11 个 skill commit）
 
-| Skill                                                                                                            | 当前 frontmatter 写法            | 修正目标                            | Commit                                         |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------------- | ---------------------------------------------- |
-| [eas-agent-creation](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-agent-creation/SKILL.md)           | 平铺，无 license                 | metadata + license                  | `[skill: eas-agent-creation] chore(refactor)`  |
-| [eas-agent-evolution](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-agent-evolution/SKILL.md)         | 平铺，无 license                 | metadata + license                  | `[skill: eas-agent-evolution] chore(refactor)` |
-| [eas-planning-writer](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-planning-writer/SKILL.md)         | 平铺，无 license（**用户首指**） | metadata + license                  | `[skill: eas-planning-writer] chore(refactor)` |
-| [eas-prompt-creator](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/SKILL.md)           | 平铺扩展字段 + 模式字段          | 扩展字段进 metadata；模式字段留顶层 | `[skill: eas-prompt-creator] chore(refactor)`  |
-| [eas-skill-find](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-find/SKILL.md)                   | 平铺，无 license                 | metadata + license                  | `[skill: eas-skill-find] chore(refactor)`      |
-| [eas-skill-using](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-using/SKILL.md)                 | 平铺，无 license                 | metadata + license                  | `[skill: eas-skill-using] chore(refactor)`     |
-| [eas-chinese-writer](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-tools/eas-chinese-writer/SKILL.md) | 平铺，无 license                 | metadata + license                  | `[skill: eas-chinese-writer] chore(refactor)`  |
-| [eas-docx](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-tools/eas-docx/SKILL.md)                     | 双写                             | 去顶层；metadata 块统一             | `[skill: eas-docx] chore(refactor)`            |
-| [eas-pdf](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-tools/eas-pdf/SKILL.md)                       | 双写                             | 同上                                | `[skill: eas-pdf] chore(refactor)`             |
-| [eas-pptx](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-tools/eas-pptx/SKILL.md)                     | 双写                             | 同上                                | `[skill: eas-pptx] chore(refactor)`            |
-| [eas-xlsx](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-tools/eas-xlsx/SKILL.md)                     | 双写                             | 同上                                | `[skill: eas-xlsx] chore(refactor)`            |
-| [eas-skill-creator](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/SKILL.md)             | ✅ 合规，零变更                  | —                                   | (无 commit)                                    |
+| Skill                                                                                                                          | 当前 frontmatter 写法            | 修正目标                            | Commit                                         |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- | ----------------------------------- | ---------------------------------------------- |
+| [eas-agent-creation](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-creation/SKILL.md)           | 平铺，无 license                 | metadata + license                  | `[skill: eas-agent-creation] chore(refactor)`  |
+| [eas-agent-evolution](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-evolution/SKILL.md)         | 平铺，无 license                 | metadata + license                  | `[skill: eas-agent-evolution] chore(refactor)` |
+| [eas-planning-writer](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-planning-writer/SKILL.md)         | 平铺，无 license（**用户首指**） | metadata + license                  | `[skill: eas-planning-writer] chore(refactor)` |
+| [eas-prompt-creator](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/SKILL.md)           | 平铺扩展字段 + 模式字段          | 扩展字段进 metadata；模式字段留顶层 | `[skill: eas-prompt-creator] chore(refactor)`  |
+| [eas-skill-find](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-find/SKILL.md)                   | 平铺，无 license                 | metadata + license                  | `[skill: eas-skill-find] chore(refactor)`      |
+| [eas-skill-using](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-using/SKILL.md)                 | 平铺，无 license                 | metadata + license                  | `[skill: eas-skill-using] chore(refactor)`     |
+| [eas-chinese-writer](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-tools/eas-chinese-writer/SKILL.md) | 平铺，无 license                 | metadata + license                  | `[skill: eas-chinese-writer] chore(refactor)`  |
+| [eas-docx](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-tools/eas-docx/SKILL.md)                     | 双写                             | 去顶层；metadata 块统一             | `[skill: eas-docx] chore(refactor)`            |
+| [eas-pdf](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-tools/eas-pdf/SKILL.md)                       | 双写                             | 同上                                | `[skill: eas-pdf] chore(refactor)`             |
+| [eas-pptx](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-tools/eas-pptx/SKILL.md)                     | 双写                             | 同上                                | `[skill: eas-pptx] chore(refactor)`            |
+| [eas-xlsx](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-tools/eas-xlsx/SKILL.md)                     | 双写                             | 同上                                | `[skill: eas-xlsx] chore(refactor)`            |
+| [eas-skill-creator](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/SKILL.md)             | ✅ 合规，零变更                  | —                                   | (无 commit)                                    |
 
 **只动 frontmatter，body 一律不动**（按 §6.2 演化原则「最小变更」）。
 

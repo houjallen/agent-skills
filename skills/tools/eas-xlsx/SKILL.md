@@ -192,4 +192,4 @@ python3 <skillPath>/scripts/libreoffice_recalc.py file.xlsx           # 动态�
 - [validate.md](references/validate.md) —— VALIDATE 路径的静态 + 动态校验流程
 - [ooxml-cheatsheet.md](references/ooxml-cheatsheet.md) —— OOXML 节点速查（仅按需查阅）
 
-> **设计选择归档**：本技能的设计取舍（Python 脚本优先、unpack/edit/pack 写入路径、最小 OOXML 骨架、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 4](file:///e:/work/apps/eas/agent-skills/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。
+> **设计选择归档**：本技能的设计取舍（Python 脚本优先、unpack/edit/pack 写入路径、最小 OOXML 骨架、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 4](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。

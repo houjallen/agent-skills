@@ -13,14 +13,14 @@ status: 通过（所有 P0/P1/P2 已修复）
 
 - **类型**: 技能 (Skill)
 - **范围**: 8 个技能（7 个 builtin + 1 个 tools）
-  1. [eas-prompt-creator](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-prompt-creator/SKILL.md)
-  2. [eas-agent-creation](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-agent-creation/SKILL.md)
-  3. [eas-agent-evolution](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-agent-evolution/SKILL.md)
-  4. [eas-planning-writer](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-planning-writer/SKILL.md)
-  5. [eas-skill-creator](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/SKILL.md)
-  6. [eas-skill-find](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-find/SKILL.md)
-  7. [eas-skill-using](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-using/SKILL.md)
-  8. [eas-chinese-writer](file:///e:/work/apps/eas/agent-skills/skills/tools/eas-chinese-writer/SKILL.md)
+  1. [eas-prompt-creator](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-prompt-creator/SKILL.md)
+  2. [eas-agent-creation](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-creation/SKILL.md)
+  3. [eas-agent-evolution](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-evolution/SKILL.md)
+  4. [eas-planning-writer](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-planning-writer/SKILL.md)
+  5. [eas-skill-creator](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/SKILL.md)
+  6. [eas-skill-find](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-find/SKILL.md)
+  7. [eas-skill-using](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-using/SKILL.md)
+  8. [eas-chinese-writer](https://github.com/houjallen/agent-skills/blob/main/skills/tools/eas-chinese-writer/SKILL.md)
 - **评审者**: Agent (小莫)
 - **背景**: 用户请求"按 §14 评审规范完整评审 8 个技能"
 

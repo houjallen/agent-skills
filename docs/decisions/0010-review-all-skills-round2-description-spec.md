@@ -1,6 +1,6 @@
 # 评审报告：第二轮 description 规范评审（2026-08-08）
 
-> **本评审按 AGENTS.md §14 评审规范执行**。聚焦 [`eas-skill-creator/references/skill-spec.md`](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/references/skill-spec.md) §9.3 强约束（description 三要素 / 句式 / 字符控制 / 自检清单）。覆盖全部 12 个 skills（7 builtin + 5 tools）。
+> **本评审按 AGENTS.md §14 评审规范执行**。聚焦 [`eas-skill-creator/references/skill-spec.md`](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/references/skill-spec.md) §9.3 强约束（description 三要素 / 句式 / 字符控制 / 自检清单）。覆盖全部 12 个 skills（7 builtin + 5 tools）。
 
 ---
 
@@ -9,7 +9,7 @@
 - **类型**：跨技能批量评审（第二轮）
 - **范围**：全部 12 个 SKILL.md frontmatter `description` 字段 + `.claude-plugin/marketplace.json` 同步
 - **评审者**：Agent（按用户指令"按规范第二轮评审"）
-- **触发场景**：[eas-planning-writer/SKILL.md L1-7](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-planning-writer/SKILL.md#L1-L7) frontmatter 经第一轮评审补完字段后，用户要求按新 §9.3 规范进一步修正
+- **触发场景**：[eas-planning-writer/SKILL.md L1-7](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-planning-writer/SKILL.md#L1-L7) frontmatter 经第一轮评审补完字段后，用户要求按新 §9.3 规范进一步修正
 
 ---
 
@@ -64,7 +64,7 @@
 
 - **修订前**：`该技能应在 EASBot Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从创建到废弃的完整生命周期。`（76 字）
 - **修订后**：补 WHAT 细节「Create / Evolve / Deprecate」+ 5 触发短语（创建技能、演化技能、技能组合、Bundle 管理、技能废弃）+ 反场景（临时单文件脚本 / 一次性 prompt / 纯业务任务）
-- **关联文件**：[SKILL.md](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-agent-creation/SKILL.md) / [marketplace.json](file:///e:/work/apps/eas/agent-skills/.claude-plugin/marketplace.json)
+- **关联文件**：[SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-creation/SKILL.md) / [marketplace.json](https://github.com/houjallen/agent-skills/blob/main/.claude-plugin/marketplace.json)
 
 #### 修订 2：`eas-agent-evolution`
 
@@ -154,6 +154,6 @@
 
 ### 与既有评审的关系
 
-- 不替代 [0006-review-all-skills.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0006-review-all-skills.md) / [0007-review-all-skills-round1.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0007-review-all-skills-round1.md) / [0009-fix-closure-0006-0007-reviews.md](file:///e:/work/apps/eas/agent-skills/docs/decisions/0009-fix-closure-0006-0007-reviews.md)
+- 不替代 [0006-review-all-skills.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0006-review-all-skills.md) / [0007-review-all-skills-round1.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0007-review-all-skills-round1.md) / [0009-fix-closure-0006-0007-reviews.md](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0009-fix-closure-0006-0007-reviews.md)
 - 本评审聚焦「description 三要素」专项，第二轮与第一轮评审为**叠加关系**
 - 评审范围仅限 `description` 字段；其它维度（结构 / 内容 / 语义 / 规范 / 落地）以前两轮评审结论为准

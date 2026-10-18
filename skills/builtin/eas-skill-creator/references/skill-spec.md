@@ -481,7 +481,7 @@ description: 该技能应在 <能力领域> 时使用，覆盖 <路径 1> / <路
 
 #### 9.3.4 正反示例 (Good vs Bad Examples)
 
-**✅ 优秀 description**（[eas-skill-creator](file:///e:/work/apps/eas/agent-skills/skills/builtin/eas-skill-creator/SKILL.md) 当前 frontmatter）：
+**✅ 优秀 description**（[eas-skill-creator](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-skill-creator/SKILL.md) 当前 frontmatter）：
 
 ```yaml
 description: 该技能应在 Agent 需要创建、验证、打包或迭代 Skill 时使用。覆盖 SKILL.md 结构规范、scripts/references/assets 资源组织、Tool Wrapper / Generator / Reviewer / Inversion / Pipeline 五大模式选择、init-skill 初始化。触发短语：创建技能、写技能、Skill Spec、frontmatter、5 大模式、init-skill、验证技能、打包技能、迭代技能。不适用：一次性 prompt / 临时记录 / 仅补 API 知识。
@@ -555,6 +555,6 @@ description: 该技能应在 Agent 需要处理文档、生成报告、分析数
 | **EASBot plugin 项目级元数据**（顶层）    | `scope`                                                                                                              | 上下文模式 `general` / `coder` / `all`；与 plugin command/hook 顶层保持统一；**EASBot 产品 plugin 管理属性**，非通用 skill 属性 |
 | **本项目扩展**（metadata 块内，**强制**） | `category` / `version` / `author` / `compatibility` / `tags`                                                         | EASBot 内部组织；不影响外部 Agent；**禁止出现在顶层**（quick-validate.ts 白名单已移除）                                         |
 
-> **规范生效**: 本分层策略已通过 [0012 跨技能决策](file:///e:/work/apps/eas/agent-skills/docs/decisions/0012-cross-skill-decision-frontmatter-metadata-normalize.md) 确立；任何 `category` / `version` / `tags` / `author` / `compatibility` 出现在顶层视为 P0 违规，quick-validate 直接拒绝。
+> **规范生效**: 本分层策略已通过 [0012 跨技能决策](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0012-cross-skill-decision-frontmatter-metadata-normalize.md) 确立；任何 `category` / `version` / `tags` / `author` / `compatibility` 出现在顶层视为 P0 违规，quick-validate 直接拒绝。
 
 > **关于 `compatibility`**：**本项目实践**（`[实现细节]` quick-validate 白名单当前未收录 `compatibility` 顶层字段）—— `compatibility` 暂放入 `metadata` 块；AgentSkills 规范允许作为顶层字段，待 quick-validate 扩展白名单后可上提。

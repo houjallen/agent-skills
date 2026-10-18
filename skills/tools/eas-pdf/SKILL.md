@@ -244,4 +244,4 @@ bash <skillPath>/scripts/make.sh demo    # 生成示例 PDF
 - [overview.md](references/overview.md) —— 文档类型清单、架构、依赖、content.json schema 速查
 - 脚本 README（如有）—— `scripts/` 目录内各脚本的细节参数
 
-> **设计选择归档**：本技能的设计取舍（token-based 设计系统、Playwright + reportlab + pypdf 三件套、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 2](file:///e:/work/apps/eas/agent-skills/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。
+> **设计选择归档**：本技能的设计取舍（token-based 设计系统、Playwright + reportlab + pypdf 三件套、模式组合等）已迁出至 [docs/decisions/0008-decision-sediment-tools-office.md § 2](https://github.com/houjallen/agent-skills/blob/main/docs/decisions/0008-decision-sediment-tools-office.md)，不在 SKILL.md 末尾重复。
