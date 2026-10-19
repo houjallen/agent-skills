@@ -1,6 +1,6 @@
 ---
 name: eas-skill-using
-description: 该技能应在 Agent 不确定该加载哪个 EASBot builtin 技能、需要查看能力清单或场景映射时使用。作为 builtin 技能生态的中央导航与上下文提供者，覆盖能力索引、场景映射、决策辅助、Skill vs Agent vs Tool 概念区分。触发短语：加载哪个技能、能力清单、场景映射、技能导航、生态全景、Skill vs Tool。不适用：已指定技能名直接调用 / tools 类技能（由 description 自行匹配）/ 业务任务执行。
+description: 该技能应在 Agent 需要确认该加载哪个 EASBot builtin 技能、需要查看能力清单或场景映射时使用。作为 builtin 技能生态的中央导航与上下文提供者，覆盖能力索引、场景映射、决策辅助、Skill vs Agent vs Tool 概念区分。触发短语：加载哪个技能、能力清单、场景映射、技能导航、生态全景、Skill vs Tool。不适用：已指定技能名直接调用 / tools 类技能（由 description 自行匹配）/ 业务任务执行。
 license: MIT
 metadata:
   category: builtin
@@ -78,12 +78,13 @@ tool.execute({ name: 'eas-skill-using' });
 - **不做什么**：不教如何创建新技能、不教如何与已装技能协作
 - **入口命令**：`easbot skills find [query] [--owner <owner>]`
 
-### 2. eas-skill-creator —— 技能创建与构建
+### 2. eas-skill-creator —— 技能创建、构建与评审
 
-- **何时用**：Agent 需要为某个领域设计、创建、构建一个新的 EASBot 技能（含 SKILL.md + scripts/ + references/ + assets/）
-- **做什么**：教技能结构规范、5 大模式（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、bundled resources 原则、init / validate / package 工作流
-- **不做什么**：不教"何时创建 vs 复用现有技能"（那是 `eas-skill-find` 的事）；不教具体领域内容
+- **何时用**：Agent 需要为某个领域设计、创建、构建、评审一个新的 EASBot 技能（含 SKILL.md + scripts/ + references/ + assets/）
+- **做什么**：教技能结构规范、5 大模式（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、bundled resources 原则、init / validate / package 工作流、五维度评审与修正
+- **不做什么**：不教"何时创建 vs 复用现有技能"（那是 `eas-skill-find` 的事）；不教具体领域内容；不评代码（那是 `eas-dev-review`）
 - **核心脚本**：`scripts/init-skill.ts`、`scripts/quick-validate.ts`、`scripts/package-skill.ts`
+- **评审规范**：`references/review-spec.md` + 报告模板 `references/templates/00NN-review.md`
 
 ### 3. eas-agent-creation —— 技能生命周期管理
 
@@ -115,7 +116,7 @@ tool.execute({ name: 'eas-skill-using' });
 
 ### 7. eas-research —— 通用调研分析
 
-- **何时用**：用户说"调研 / 研究 / 对比 / 查资料 / 写报告 / 分析趋势 / 竞品分析 / 技术选型 / 文献综述"
+- **何时用**：Agent 收到用户"调研 / 研究 / 对比 / 查资料 / 写报告 / 分析趋势 / 竞品分析 / 技术选型 / 文献综述"类请求
 - **做什么**：通用研究 / 分析能力（Pattern 模式 + orchestrator）；按"源层级 → 证据收集 → 路由到子 reference → 冲突解决"四步产出带引用、有置信度的研究报告；调度 2 个子 reference：`research-report`（默认单交付物研究）/ `comparison-analysis`（多实体对比）
 - **不做什么**：不写代码 / 不做架构设计 / 不写软件 spec / 不调试软件 bug / 不做软件 PR 评审 / 不替代领域专家意见；软件代码层内部调研由 dev 包覆盖（`eas-dev-spec` / `eas-dev-design` / `eas-dev-diagnose` / `eas-dev-review`）
 - **覆盖场景**：商业调研 / 技术调研（含代码外部：库对比 / 框架选型 / 趋势）/ 学术文献 / 政策分析 / 趋势预测 / 竞品对比 / 根因调研

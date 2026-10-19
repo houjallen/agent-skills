@@ -109,7 +109,7 @@ last_failure:
 3. 重新调用 `eas-dev-implement`
 4. Pipeline 从失败点继续（**不重做已通过的任务**）
 
-### 重试规则（§13.6.2 Missing Failure Handling）
+### 重试规则（Missing Failure Handling）
 
 ```
 if action_failed:
@@ -120,7 +120,7 @@ if action_failed:
 
 - 同一任务失败后 → 必报错；用户决策后才可重试
 - 不同任务失败 → 各自处理
-- 必不"自动重试 3 次"（违反 §13.6.2 反模式）
+- 必不"自动重试 3 次"（违反 Missing Failure Handling 反模式）
 
 ## 进度回报 (Progress Reporting)
 

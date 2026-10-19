@@ -124,7 +124,7 @@ Add dark mode toggle to settings page with theme persistence.
 
 ### 3. 压缩/总结模板 (Compaction/Summary Template)
 
-参考：[`packages/agent/src/agent/prompt/compaction.txt`](../../packages/agent/src/agent/prompt/compaction.txt)（相对仓库根路径；不在文档中硬编码绝对路径，遵守 eas-skill-creator "脚本调用路径规范"）。
+参考：[`packages/agent/src/agent/prompt/compaction.txt`](https://github.com/houjallen/easbot/blob/main/packages/agent/src/agent/prompt/compaction.txt)（相对仓库根路径；不在文档中硬编码绝对路径，遵守 eas-skill-creator "脚本调用路径规范"）。
 
 ````markdown
 ## Output Template

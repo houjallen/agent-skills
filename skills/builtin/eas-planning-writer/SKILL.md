@@ -52,7 +52,7 @@ metadata:
 | 核心脚本       | `scripts/init-planning-session.ts`（初始化） / `scripts/check-complete.ts`（完成度检查）                         |
 | 触发场景       | 跨 session + 需 Review / 文档化的复杂任务；多日推进 / 多阶段实施 / 决策追溯                                      |
 | 不适用场景     | 单次工具调用可完成的简单任务；Agent 内部 `todo` 工具即可管理的子任务                                             |
-| 决策文档落档   | 跨技能决策 → `docs/decisions/00NN-{topic}.md`（按 §11）                                                          |
+| 决策文档落档   | 跨技能决策 → `docs/decisions/00NN-{topic}.md`（按宿主项目决策目录约定）                                          |
 | 路径放置禁忌   | 严禁放入 `docs/`（避免污染项目级发布文档）                                                                       |
 | 与其它工具边界 | 不替代 `task` / `scheduler.*` / Agent 内部 `todo` 工具；仅当满足"跨 session + Review + 文档化"三要素时使用本技能 |
 

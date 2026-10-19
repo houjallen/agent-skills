@@ -66,6 +66,14 @@
 | ADR       | 架构型（11 章节）             | 跨模块影响        |
 | ADR       | 执行型（8 章节）              | 阶段收尾          |
 
+### Step 3.5：决策类文档路径（RFC → ADR）
+
+> **关系路径**：跨团队评议的大方案先写 **RFC**（`docs/decisions/00NN-{topic}.md` 或 `docs/rfcs/00NN-{topic}.md`），评议通过后再沉淀为 **ADR**（同路径）。
+>
+> **状态机**：`draft → reviewing → accepted → ADR (confirmed)`；`rejected` / `withdrawn` 保留备查。
+>
+> 详见 [templates/rfc.md §生命周期](templates/rfc.md#rfc-%E4%B8%8E-adr-%E7%9A%84%E5%8C%BA%E5%88%AB) 与 [templates/adr.md §状态机](templates/adr.md#%E7%8A%B6%E6%80%81%E6%9C%BA-status-machine)。
+
 ## 反模式警告
 
 | 用户行为                     | 问题                     | 建议                                                             |

@@ -1,6 +1,6 @@
 ---
 name: eas-dev-align
-description: 该技能应在用户提出新需求、新想法或新功能（"我想做一个 X" / "我有个想法" / "先对齐" / "我要加个功能"）时使用。在写代码或 spec 之前，以 3 阶段访谈对齐意图与术语，产出"对齐笔记"，避免下游技能基于误解的假设工作。
+description: 该技能应在 Agent 收到用户提出的新需求、新想法或新功能请求时（"我想做一个 X" / "我有个想法" / "先对齐" / "我要加个功能"）使用。在写代码或 spec 之前，以 3 阶段访谈对齐意图与术语，产出"对齐笔记"，避免下游技能基于误解的假设工作。
 mode: Inversion
 composition: standalone
 scope: coder
@@ -91,10 +91,10 @@ metadata:
 
 | 项              | 内容                                                                                                                                                                                          |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 模式            | Inversion（§13.3.3 安全/不可逆操作决策树映射：澄清歧义 = 不可逆操作前置）                                                                                                                     |
+| 模式            | Inversion（安全 / 不可逆操作决策树映射：澄清歧义 = 不可逆操作前置）                                                                                                                           |
 | 触发器          | `behavior.gate.phases` 3 个必答（背景 / 范围 / 验收）                                                                                                                                         |
 | 必答顺序        | phase-1-background → phase-2-scope → phase-3-acceptance（**NEVER 跳过 phase-1**）                                                                                                             |
-| 每题选项        | 2-4 个互斥选项 + "其他" 预留（§13.3.3 / eas-skill-creator Inversion 规范）                                                                                                                    |
+| 每题选项        | 2-4 个互斥选项 + "其他" 预留（eas-skill-creator Inversion 规范）                                                                                                                              |
 | 输入契约        | 用户原始意图描述（自然语言 / 草稿 / 链接）                                                                                                                                                    |
 | 输出契约        | `alignment.md`（5 章节 frontmatter + Markdown）                                                                                                                                               |
 | 必读 references | [phase-1-background.md](references/phase-1-background.md) / [phase-2-goal-scope.md](references/phase-2-goal-scope.md) / [phase-3-terms-acceptance.md](references/phase-3-terms-acceptance.md) |
@@ -157,7 +157,7 @@ metadata:
 | **项目级（推荐）** | `<cwd>/.easbot/knowledge/docs/dev/<topic>/alignment.md` |
 | **临时 / 探索性**  | `<cwd>/.easbot/state/dev-scratch-<topic>-alignment.md`  |
 
-**禁止路径**（会污染版本控制或与既有 §11 冲突）：
+**禁止路径**（会污染版本控制，或与宿主项目既有目录约定冲突）：
 
 - ❌ `<cwd>/alignment.md`（仓库根，会入仓）
 - ❌ `<cwd>/.easbot/alignments/...`（与新规范路径层级不一致）

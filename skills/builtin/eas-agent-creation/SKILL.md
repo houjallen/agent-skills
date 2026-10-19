@@ -1,18 +1,6 @@
 ---
 name: eas-agent-creation
-description: |
-  EASBot 技能生命周期管理入口。覆盖技能从需求捕获、模式选择（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、
-  创建、演化（自我评估 + 计划生成 + 回滚）、到废弃的全链路；也负责管理 Bundle（多模式组合）与 LLM 评审。
-
-  触发短语：创建技能 / 演化技能 / 技能评估 / 技能废弃 / Bundle 管理 / SKILL 评审 / 模式选择 / skill lifecycle。
-  使用场景：用户提出"帮我做一个 X 技能"、某技能失败率高需重生、新需求无现成 skill 可用、
-  多 skill 协作需编排、scheduler 触发自评估、要求对某 SKILL.md 跑 5 维度评分。
-
-  不适用（**这些场景请勿加载本技能**）：
-  - 临时性的单次任务 / 一次性 prompt / 纯业务功能开发（与 skill 生命周期无关）
-  - 单个 skill 的内容写作 / 模板填充（请用 eas-skill-creator）
-  - 搜索市场中已有 skill（请用 eas-skill-find）
-  - 知识类问答 / 编码协助（请用对应工具 wrapper skill）
+description: 该技能应在 Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从需求捕获、模式选择（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、创建、演化（自我评估 + 计划生成 + 回滚）到废弃的全链路，含 LLM 五维度评审。触发短语：创建技能、写技能、演化技能、技能评估、技能废弃、Bundle 管理、技能组合、SKILL 评审、模式选择、skill lifecycle。不适用：临时性单次任务 / 一次性 prompt / 纯业务功能开发 / 单个 skill 的内容写作与模板填充（用 eas-skill-creator）/ 搜索市场中已有 skill（用 eas-skill-find）。
 license: MIT
 metadata:
   category: builtin

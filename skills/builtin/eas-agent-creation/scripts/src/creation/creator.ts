@@ -764,7 +764,7 @@ export class DefaultCreator implements Creator {
     if (!text) return [];
     const issues: string[] = [];
     // P1-5：补充中文等价模式 — 原始 10 条仅覆盖英文，中文 prompt injection 完全漏过。
-    // 新增中文规则（按 AGENTS.md §4 i18n 注释规范：reason 字段保持英文便于跨语言聚合）。
+    // 新增中文规则（按本技能 i18n 注释规范：reason 字段保持英文便于跨语言聚合）。
     const patterns = [
       { pattern: /ignore (all )?previous instructions/i, reason: 'Prompt injection: "ignore previous instructions"' },
       { pattern: /disregard (all )?prior (rules|instructions)/i, reason: 'Prompt injection: "disregard prior rules"' },

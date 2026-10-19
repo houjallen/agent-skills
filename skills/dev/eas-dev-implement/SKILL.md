@@ -1,6 +1,6 @@
 ---
 name: eas-dev-implement
-description: 该技能应在用户要求基于 tasks.md 自动调度执行（"按计划实现" / "execute" / "开始干" / "implement" / "自动跑任务"）时使用。Pipeline 模式：调度单任务级 plan → tdd → review 闭环。内部委托 `eas-dev-plan` / `eas-dev-tdd` / `eas-dev-review` 完成执行，自身仅做调度与失败处理。
+description: 该技能应在 Agent 收到用户要求基于 tasks.md 自动调度执行的请求时（"按计划实现" / "execute" / "开始干" / "implement" / "自动跑任务"）使用。Pipeline 模式：调度单任务级 plan → tdd → review 闭环。内部委托 `eas-dev-plan` / `eas-dev-tdd` / `eas-dev-review` 完成执行，自身仅做调度与失败处理。
 mode: Pipeline
 composition: standalone
 scope: coder
@@ -108,7 +108,7 @@ metadata:
 **反模式**：
 
 - ❌ "一次跑完所有任务"（无反馈 = 无质量保证）
-- ❌ "失败时静默重试"（违反 §13.6.2 Missing Failure Handling）
+- ❌ "失败时静默重试"（违反 Missing Failure Handling 反模式）
 - ❌ "跳过 review 直接下一任务"（P0 可能进入主分支）
 
 ## 4 步调度序列 (Four-Step Sequence)

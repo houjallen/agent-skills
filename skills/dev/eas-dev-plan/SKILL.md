@@ -1,6 +1,6 @@
 ---
 name: eas-dev-plan
-description: 该技能应在用户要求基于 spec / design 拆任务（"拆任务" / "写计划" / "排期" / "怎么分步" / "2-5 分钟颗粒度"）时使用。基于 `eas-dev-spec` / `eas-dev-design` 产出，把工作拆为 2-5 分钟颗粒度的可执行任务列表 `tasks.md`，每个任务含 id / 标题 / 前置 / 验收步骤 / 代码路径 / 估计时间 / 风险 7 字段。
+description: 该技能应在 Agent 收到用户要求基于 spec / design 拆任务的请求时（"拆任务" / "写计划" / "排期" / "怎么分步" / "2-5 分钟颗粒度"）使用。基于 `eas-dev-spec` / `eas-dev-design` 产出，把工作拆为 2-5 分钟颗粒度的可执行任务列表 `tasks.md`，每个任务含 id / 标题 / 前置 / 验收步骤 / 代码路径 / 估计时间 / 风险 7 字段。
 mode: Generator
 composition: standalone
 scope: coder
@@ -135,10 +135,10 @@ metadata:
 | **项目级（推荐）** | `<cwd>/.easbot/knowledge/docs/dev/<topic>/tasks.md` |
 | **临时 / 探索性**  | `<cwd>/.easbot/state/dev-scratch-<topic>-tasks.md`  |
 
-**禁止路径**（会污染版本控制或与既有 §11 冲突）：
+**禁止路径**（会污染版本控制，或与宿主项目既有目录约定冲突）：
 
 - ❌ `<cwd>/tasks.md`（仓库根，会入仓）
-- ❌ `<cwd>/tasks/...`（仓库根平级，会入仓；**且**与 AGENTS.md §11 `<cwd>/.easbot/knowledge/tasks/<task-name>/` 冲突）
+- ❌ `<cwd>/tasks/...`（仓库根平级，会入仓；**且**可能与宿主项目既有任务目录约定冲突）
 
 **`<topic>` 命名**：kebab-case，≤ 64 字符。
 

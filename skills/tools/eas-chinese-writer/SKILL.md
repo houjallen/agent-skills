@@ -1,6 +1,6 @@
 ---
 name: eas-chinese-writer
-description: 该技能应在需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。
+description: 该技能应在 Agent 需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。
 license: MIT
 metadata:
   category: tools
@@ -206,4 +206,4 @@ async function loginUser(credentials: Credentials): Promise<UserSession> {
 ## 与其他技能的关系 (Relationships with Other Skills)
 
 - **eas-skill-using** — EASBot builtin 技能生态中央导航；本技能作为 `tools/` 类技能不在 builtin 索引中，由 Agent 按 frontmatter description 自行匹配；概念边界（Skill vs Agent）见 `eas-skill-using` §关键概念（按 `Skill` 工具按 name 加载）
-- **eas-chinese-writer 不进入 `eas-skill-using` 能力索引**：根据 AGENTS.md §6.1 规则，仅 `builtin` 类技能进入 `eas-skill-using` 索引；`tools/` 类技能由 Agent 按 frontmatter description 触发
+- **eas-chinese-writer 不进入 `eas-skill-using` 能力索引**：按宿主项目索引约定，仅 `builtin` 类技能进入 `eas-skill-using` 索引；`tools/` 类技能由 Agent 按 frontmatter description 触发

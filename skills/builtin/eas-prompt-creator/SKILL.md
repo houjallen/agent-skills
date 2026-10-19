@@ -1,6 +1,6 @@
 ---
 name: eas-prompt-creator
-description: 该技能应在为 EASBot 创建、规范化或审核提示词（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）时使用，覆盖 RFC 2119 边界关键字与 frontmatter 模板决策。
+description: 该技能应在 Agent 需要创建、规范化或审核提示词（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）时使用，覆盖 RFC 2119 边界关键字与 frontmatter 模板决策。
 license: MIT
 metadata:
   category: builtin

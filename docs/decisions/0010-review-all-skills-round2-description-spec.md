@@ -62,7 +62,7 @@
 
 #### 修订 1：`eas-agent-creation`
 
-- **修订前**：`该技能应在 EASBot Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从创建到废弃的完整生命周期。`（76 字）
+- **修订前**：`该技能应在 Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从创建到废弃的完整生命周期。`（76 字）
 - **修订后**：补 WHAT 细节「Create / Evolve / Deprecate」+ 5 触发短语（创建技能、演化技能、技能组合、Bundle 管理、技能废弃）+ 反场景（临时单文件脚本 / 一次性 prompt / 纯业务任务）
 - **关联文件**：[SKILL.md](https://github.com/houjallen/agent-skills/blob/main/skills/builtin/eas-agent-creation/SKILL.md) / [marketplace.json](https://github.com/houjallen/agent-skills/blob/main/.claude-plugin/marketplace.json)
 

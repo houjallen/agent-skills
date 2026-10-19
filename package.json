@@ -10,7 +10,6 @@
     "build": "tsup --env.NODE_ENV production",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:clean": "tsx scripts/clean-test-fixtures.ts",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:report": "biome check --reporter=summary .",
@@ -28,6 +27,7 @@
     "docs:sync": "npx tsx ./scripts/docs_sync_automation.ts",
     "docs:validate": "npx tsx ./scripts/docs_sync_automation.ts --validate",
     "plugin:generate": "npx tsx ./scripts/generate-plugin.ts .claude-plugin",
+    "skill:validate": "npx tsx skills/builtin/eas-skill-creator/scripts/quick-validate.ts",
     "well-known:generate": "npx tsx ./scripts/generate-well-known.ts --validate",
     "well-known:validate": "node ./docs/schemas/agent-skills/validate-v1.cjs"
   },

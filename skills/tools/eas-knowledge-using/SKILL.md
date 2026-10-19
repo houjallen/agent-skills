@@ -1,6 +1,6 @@
 ---
 name: eas-knowledge-using
-description: 该技能应在 Agent 或用户需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。
+description: 该技能应在 Agent 需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。不适用：纯业务代码编写 / 不涉及 CLI 的知识库概念问答。
 license: MIT
 mode: pipeline
 composition: single

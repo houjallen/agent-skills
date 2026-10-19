@@ -1,4 +1,4 @@
-﻿# 依赖 (Dependencies)
+# 依赖 (Dependencies)
 
 > 本技能栈全部依赖清单。
 
@@ -63,9 +63,9 @@ apt install poppler-utils   # Debian/Ubuntu
 | 格式转换（.doc → .docx） | —           | —                      | ✓ 必装      | —      | —       |
 | 预览截图（.docx → 图片） | —           | —                      | ✓ 必装      | —      | ✓ 必装  |
 
-## 项目级依赖白名单 (§12.7)
+## 项目级依赖白名单
 
-注意：项目级 `package.json` 严格限制第三方依赖（§12.7 白名单：仅 `js-yaml` / `jszip` / `@easbot/agent`）。
+注意：项目级 `package.json` 严格限制第三方依赖（白名单仅含 `js-yaml` / `jszip` / `@easbot/agent`）。
 
 `docx-js` / `defusedxml` / `pandoc` / `LibreOffice` / `Poppler` **不在白名单**，因此**不入仓**——由调用方环境自行安装。
 

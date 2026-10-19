@@ -4,7 +4,7 @@
  * `docs/schemas/agent-skills/index.v1.json`.
  *
  * Why hand-rolled (no ajv / js-yaml):
- *   - AGENTS.md §12.7 限制 scripts/ 依赖白名单为 js-yaml / jszip / @easbot/agent
+ *   - AGENTS.md §12 限制 scripts/ 依赖白名单为 js-yaml / jszip / @easbot/agent
  *   - ajv 若已通过传递依赖存在于 node_modules，pnpm 隔离下 require 不到
  *   - 本校验只覆盖 v1 必需字段与正则约束，零外部依赖
  *
@@ -129,10 +129,7 @@ function validate(doc) {
           // 确保 store 物化时 subpath 与 lock / def.skillPath 语义一致
           const expectedSuffix = '/' + sk.name;
           const expectedPrefix = 'skills/';
-          const hasExpectedShape =
-            sk.skillPath.startsWith(expectedPrefix) &&
-            sk.skillPath.endsWith(expectedSuffix) &&
-            !sk.skillPath.slice(expectedPrefix.length, -expectedSuffix.length).includes('/');
+          const hasExpectedShape = sk.skillPath.startsWith(expectedPrefix) && sk.skillPath.endsWith(expectedSuffix) && !sk.skillPath.slice(expectedPrefix.length, -expectedSuffix.length).includes('/');
           if (!hasExpectedShape) {
             err(`${base}/skillPath`, 'must be skills/<category>/<name> with name matching', {
               got: sk.skillPath,

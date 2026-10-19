@@ -93,13 +93,13 @@ export interface SkillReview {
 /**
  * Reviewer system prompt (English).
  *
- * 遵循 AGENTS.md §13 提示词规范 + `eas-prompt-creator/references/prompt-validation.md`：
- *  - Identity 在最顶部（U 型曲线，§13.5.5）
+ * 遵循 `eas-prompt-creator/references/prompt-validation.md` 提示词规范：
+ *  - Identity 在最顶部（U 型曲线）
  *  - IMPORTANT 边界控制放在 identity 之后（boundary-control.md）
- *  - 评审维度对齐 AGENTS.md §14.1 五维度（Best Practice / Clear Goals / Concise / Distinct / Non-conflicting / Unambiguous / Clear Steps / Actionable）
+ *  - 评审维度对齐 AgentSkills 五维度（Best Practice / Clear Goals / Concise / Distinct / Non-conflicting / Unambiguous / Clear Steps / Actionable）
  *  - 评分 rubric 给出可判定的阈值（"5-7 = adequate", "8-10 = strong"），避免模型给随机分
  *  - 末尾 Reminders 复述 MUST 输出契约（U 型曲线 recency 效应）
- *  - 总 token < 800（远低于 §13.5.5 自定义部分 < 6,000 上限）
+ *  - 总 token < 800（远低于自定义部分 < 6,000 上限）
  */
 export const REVIEW_SYSTEM_PROMPT = `# Identity
 
@@ -121,7 +121,7 @@ You are the EASBot skill reviewer. Evaluate one SKILL.md against the EASBot ecos
 - Invent fields not in the schema. Do not echo the prompt back. Do not include the SKILL.md text.
 - Score without citing a concrete deficiency or strength in the \`comment\` field.
 
-# Review Criteria (EASBot §14.1 Five Dimensions)
+# Review Criteria (AgentSkills Five Dimensions)
 
 Score each criterion 0-10 using the rubric below. Anchor every score in a concrete observation.
 

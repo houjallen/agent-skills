@@ -127,7 +127,7 @@ PR 必须通过 CI：
 ### 3. 评审 (Review)
 
 - 至少 1 名 Maintainer 评审通过
-- 评审标准（详见 [AGENTS.md §评审规范](./AGENTS.md)）：
+- 评审标准（详见 [AGENTS.md §评审规范](./AGENTS.md)或宿主等效文件）：
   - 命名规范
   - 测试覆盖
   - 文档同步
@@ -175,13 +175,13 @@ PR 必须通过 CI：
 - ✅ 修改配置项 → 更新 `docs/configuration.md`
 - ✅ 重大决策 → 写 ADR (`docs/decisions/00NN-xxx.md`)
 
-详见 [AGENTS.md § 文档同步](./AGENTS.md)。
+详见 [AGENTS.md § 文档同步](./AGENTS.md)（或宿主等效文件）。
 
 ## 发布流程 (Release Process)
 
 （仅 Maintainer 适用）
 
-- 版本管理：详见 `AGENTS.md § 版本管理`
+- 版本管理：详见宿主项目 `AGENTS.md` § 版本管理（或宿主等效文件）
 - 发布：通过 CI 自动发布
 - 每次发布必须更新 `CHANGELOG.md`
 

@@ -2,7 +2,7 @@
  * packages/agent/src/creation/types.ts
  * Creation 服务全部类型定义
  *
- * 遵循命名规范（AGENTS.md）：
+ * 遵循 EASBot 命名规范（[eas-skill-creator] skill-spec §9 + 项目级命名约定）：
  * - 类：PascalCase
  * - 函数/变量：camelCase
  * - 常量：UPPER_SNAKE
