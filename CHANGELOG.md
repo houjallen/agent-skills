@@ -1,5 +1,29 @@
 # EASBot Agent Skills 更新日志
 
+## 0.3.31
+
+_2026-10-19_
+
+**影响技能 (2)**：`eas-dev-docs`、`eas-prompt-creator`
+
+### ♻️ 重构
+
+- **[skill:eas-prompt-creator]** refactor: align structure per review (P0/P1/P2 fixed) ([8c6249e](https://github.com/houjallen/agent-skills/commit/8c6249e))
+
+### 📝 文档
+
+- **[skill:eas-dev-docs]** docs: add eas-dev-docs per review 0025 (P0 fix-closure) ([3fe6c8e](https://github.com/houjallen/agent-skills/commit/3fe6c8e))
+- **[repo]** docs: normalize file:// links to https://github.com across docs/ and skills/ ([5ade3bd](https://github.com/houjallen/agent-skills/commit/5ade3bd))
+
+### 🔧 构建/工具
+
+- **[repo]** chore(sync): 同步版本 ([4ca5660](https://github.com/houjallen/agent-skills/commit/4ca5660))
+- **[repo]** chore(sync): project-level entry for eas-dev-docs + normalize internal links ([9e6bcb1](https://github.com/houjallen/agent-skills/commit/9e6bcb1))
+- **[repo]** chore: remove AGENTS.md from package.json files field ([104a1d0](https://github.com/houjallen/agent-skills/commit/104a1d0))
+- **[repo]** chore: refresh lockfiles + workspace + sub-package metadata ([7ecd5d1](https://github.com/houjallen/agent-skills/commit/7ecd5d1))
+
+
+
 ## 0.3.28
 
 _2026-09-27_
