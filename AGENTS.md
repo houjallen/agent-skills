@@ -99,11 +99,11 @@ agent-skills/
 2. **禁止附带 README/INSTALL/QUICK_REFERENCE 等独立文档**；说明全部内联在 `SKILL.md` + `references/`。
 3. 正文 MUST 包含「何时使用 (When to Use)」+「快速参考 (Quick Reference)」。
 4. 详细说明拆到 `references/`，避免 `SKILL.md` 过长（参考样例：`skills/builtin/eas-skill-using/SKILL.md`）。
-5. **禁止在 `SKILL.md` 末尾追加「决策记录 (Decision Sediment)」节反向引用评审报告 / 决策文档** —— `SKILL.md` 仅承载技能本体内容；评审报告与决策文档按 §11 / §14.7 独立落档（`docs/decisions/00NN-*.md`），反向引用会污染 Agent 加载技能时的上下文（违反 §4.2 "禁止附带冗余文档"）。
+5. **禁止在 `SKILL.md` 末尾追加「决策记录 (Decision Sediment)」节反向引用评审报告 / 决策文档** —— `SKILL.md` 仅承载技能本体内容；评审报告与决策文档按 §11 / §14.7 独立落档（`docs/decisions/00NN-*.md`），反向引用会污染 Agent 加载技能时的上下文（违反 §4 列表项 2「禁止附带冗余文档」）。
 
 ## 5. 可用命令（脚本）
 
-所有脚本通过 `npx tsx` 在仓库根调用。`scripts/` 依赖策略详见 §12.7。
+所有脚本通过 `npx tsx` 在仓库根调用。`scripts/` 依赖策略详见 §12「scripts/ 依赖白名单」。
 
 ### 5.1 项目维护脚本（根 `scripts/`）
 
@@ -177,7 +177,7 @@ done
 - **项目级同步**：
   - frontmatter `description` 改了 → 同步 `README*.md` 表格描述。
   - 若是 `builtin` 技能：额外同步 `eas-skill-using` 的能力索引 + 决策辅助流程图 + 场景映射（`tools` 类技能不进入 eas-skill-using 索引）。
-  - 新增 `scripts/*.ts` → §5.2 表格追加一行；引入新外部依赖 → §12.7 末尾追加说明。
+  - 新增 `scripts/*.ts` → §5.2 表格追加一行；引入新外部依赖 → §12「scripts/ 依赖白名单」末尾追加说明。
 
 ### 6.3 废弃（Deprecate）
 
@@ -331,7 +331,7 @@ git log -1                                            # 验证
 - [ ] 技能目录下无 `README.md` / `INSTALLATION_GUIDE.md` / `QUICK_REFERENCE.md`。
 - [ ] `references/` 链接用标准 Markdown 相对路径（**禁止 `@` 路径引用**）。
 - [ ] 用 §5.2 顶部全量循环跑过一次 `quick-validate`。
-- [ ] `scripts/*.ts` 第三方 import 仅限白名单（§12.7：基础工具 `js-yaml` / `jszip`；builtin skill 通用 `@easbot/utils` / `@easbot/llm` / `@easbot/plugin`；评审显式豁免：`ai` / `@ai-sdk/provider` 仅 `eas-agent-creation/scripts/llm.ts`）。
+- [ ] `scripts/*.ts` 第三方 import 仅限白名单（§12「scripts/ 依赖白名单」：基础工具 `js-yaml` / `jszip`；builtin skill 通用 `@easbot/utils` / `@easbot/llm` / `@easbot/plugin`；评审显式豁免：`ai` / `@ai-sdk/provider` 仅 `eas-agent-creation/scripts/llm.ts`）。
 - [ ] 提交标题遵循 §7.1 三种合法前缀之一。
 - [ ] 跨技能决策按 §11 落档（先于 commit）。
 - [ ] 内容评审遵循 §14 五维度清单（结构 / 内容 / 语义 / 规范 / 落地），所有 P0/P1 项必须为 0。
@@ -344,7 +344,7 @@ git log -1                                            # 验证
 
 - **单技能决策** → `<skill-name>/0001-<topic>.md`（数字递增），与该技能同生命周期。
 - **跨技能决策** → `docs/decisions/00NN-<topic>.md`（`docs/` 不存在则新建），由相关技能共同引用。
-- **评审报告** → `docs/decisions/00NN-review-{topic}.md`（项目级惯例，沿用既有 `0001-review-*.md` 命名；详见 §14.7「落档路径决策」）。**禁止在被评审 `SKILL.md` 末尾追加反向引用节**（污染技能内容，违反 §4.2）。
+- **评审报告** → `docs/decisions/00NN-review-{topic}.md`（项目级惯例，沿用既有 `0001-review-*.md` 命名；详见 §14.7「落档路径决策」）。**禁止在被评审 `SKILL.md` 末尾追加反向引用节**（污染技能内容，违反 §4 列表项 2）。
 - **长任务 / 多步骤实施规划** → `<cwd>/.easbot/knowledge/tasks/<task-name>/`（`.gitignore` 忽略，**不**入仓）。
 - **初始化协议模板**：`skills/builtin/eas-agent-evolution/assets/BOOTSTRAP.md` 是 Agent 自初始化协议来源，**勿**手动编辑。
 
@@ -369,7 +369,7 @@ git log -1                                            # 验证
   - `js-yaml` — 仅 `quick-validate.ts` / `package-skill.ts`。
   - `jszip` — 仅 `package-skill.ts`。
 
-  **builtin skill 常用白名单补充**（与 §5.1 / §5.2 表格实际使用对齐；本表与 §12.7 评审 0024 同步）：
+  **builtin skill 常用白名单补充**（与 §5.1 / §5.2 表格实际使用对齐；本表与评审 0024 同步）：
   - `@easbot/utils` — Log / Filesystem / Identifier 等基础设施工具；多个 builtin skill 使用。
   - `@easbot/llm` — LLM bootstrap + ProviderOptions 推导；用于 builtin skill 内 LLM 评审。
   - `@easbot/plugin` — ToolDefinition 接口；用于 `@easbot/llm` 注入工具。
@@ -536,16 +536,10 @@ return ReactDOMServer.renderToStaticMarkup(
 - 外层用 4+ 反引号 ` ``` ` 包裹，内层用 3 反引号 ` ``` `。
 - 例：
 
-`````markdown
 ````markdown
-外层语言标记
-
 ```javascript
 内层代码;
 ```
-````
-`````
-
 ````
 
 > 4 反引号外层 + 3 反引号内层 = prettier 安全识别。
@@ -569,13 +563,13 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 
 `npm run` 会把脚本字符串原样传给 shell + 命令进程，但**brace expansion `**/*.{md,mdx}` 在不同 shell 下行为不一致**：
 
-| Shell / 进程       | `**/*.{md,mdx}` 行为                                 |
-| ------------------ | ----------------------------------------------------- |
-| bash (Unix)        | brace expansion 生效 → 等价于 `**/*.md` + `**/*.mdx`  |
-| PowerShell         | brace expansion **部分生效**，双星 `**` 常被退化为 `*` |
-| globby (prettier)  | brace expansion 生效                                  |
-| globby (biome)     | **部分场景报错**（Windows 路径下 os error 123）       |
-| micromatch (lint-staged) | brace expansion 生效                            |
+| Shell / 进程             | `**/*.{md,mdx}` 行为                                   |
+| ------------------------ | ------------------------------------------------------ |
+| bash (Unix)              | brace expansion 生效 → 等价于 `**/*.md` + `**/*.mdx`   |
+| PowerShell               | brace expansion **部分生效**，双星 `**` 常被退化为 `*` |
+| globby (prettier)        | brace expansion 生效                                   |
+| globby (biome)           | **部分场景报错**（Windows 路径下 os error 123）        |
+| micromatch (lint-staged) | brace expansion 生效                                   |
 
 **强制**：
 
@@ -593,14 +587,14 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 
 ### 13.1 人称与语气
 
-- `description` 用第三人称"该技能应在…"（§4.1）。
+- `description` 用第三人称"该技能应在…"（§4 列表项 1）。
 - 正文指令可用第二人称（"你应当…" / "MUST…"）；**避免**「我们」「咱们」等带入式表达。
 - 禁用「非常好」「极其强大」等主观评价；用事实和场景描述代替。
 - 禁用「可能」「大概」做关键结论；推测语境显式标注"推测 / 假设"。
 
 ### 13.2 中英文混排
 
-- 正文中文；**专有名词保留英文**（§12.5 列表 + 补充：KV-cache / ADR / HOC）。
+- 正文中文；**专有名词保留英文**（§12「文档语言」列表项 + 补充：KV-cache / ADR / HOC）。
 - 代码 / 命令 / 文件名 / 路径始终英文。
 - 所有 `##` / `###` 标题用双语 `中文 (English)` 形式，如 `## 概述 (Overview)`。
 - 首次出现的中文术语可附英文括注一次，后续不再重复。
@@ -666,7 +660,7 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 
 **可选**：`## 核心模式 (Core Pattern)` / `## 实现 (Implementation)` / `## 常见错误 (Common Mistakes)` / `## 进阶参考 (Advanced References)` / `## 决策沉淀 (Decision Sediment)`。
 
-> **注意**：上述可选节标题是**提示词层通用模板**（§13.5 适用于本项目所有提示词）；但具体到 builtin 技能，**禁止使用「决策沉淀 / Decision Sediment」节反向引用评审报告**（按 §4.5 / §11 / §14.7 评审报告应独立落档到 `docs/decisions/`，反向引用会污染技能上下文）。
+> **注意**：上述可选节标题是**提示词层通用模板**（§13.5 适用于本项目所有提示词）；但具体到 builtin 技能，**禁止使用「决策沉淀 / Decision Sediment」节反向引用评审报告**（按 §4 列表项 5 / §11 / §14.7，评审报告应独立落档到 `docs/decisions/`，反向引用会污染技能上下文）。
 
 > 「如何使用本技能」不要放首屏（§4）。
 
@@ -679,7 +673,7 @@ git diff HEAD -- <file>.md | grep -E '^-[^-].*$' | head -50
 | 范围                                   | 上限                                              | 来源                   |
 | -------------------------------------- | ------------------------------------------------- | ---------------------- |
 | 系统提示词（自定义部分，不含工具定义） | **< 6,000 tokens**                                | prompt-validation §2.3 |
-| Skill SKILL.md 主体                    | **< 500 行**                                      | §13.6 / §4.3           |
+| Skill SKILL.md 主体                    | **< 500 行**                                      | §13.6 / §4 列表项 4    |
 | description                            | **≤ 500 字符**（SHOULD）/ **≤ 1024 字符**（MUST） | skill-spec §9.3.2      |
 
 #### 上下文衰减曲线（必须知晓）
@@ -758,165 +752,158 @@ LLM 注意力呈 U 型分布——开头最高、中间最低、结尾次高（p
 - [ ] 专有名词（Agent / Skill / Script 等）保留英文
 - [ ] 无主观评价词（"非常好" / "极其强大"）
 - [ ] 无 6 类提示词生成反模式（§13.6.2）
-- [ ] `eas-prompt-creator` 生成的所有 prompt 主体内容**全部英文**（§12.5）
+- [ ] `eas-prompt-creator` 生成的所有 prompt 主体内容**全部英文**（§12「提示词主体语言」列表项）
 - [ ] 通过 §10 验证清单
 
 ## 14. 评审规范 (Review Specification)
 
-本节约束**如何评审一份技能 / 一份提示词 / 一组仓库级变更**：评审的目标、范围、入口、流程、五维度清单、严重度分级与产出物。§10 是「自检」（开发者本人提交前快速过一遍），§14 是「评审」（多视角、按清单、有产出、可追溯）。**两者不可互相替代**。
+> **[MUST] 权威源优先级**：本仓库的技能评审按根技能规范 [`review-spec.md` §1.3](./skills/builtin/eas-skill-creator/references/review-spec.md) 的规则执行——**宿主规范（本文件 §14）优先于根技能缺省基线**。
+>
+> **判据本体只有一份**：检查项 / 通过条件 / 检查方法 / 判级 / 报告结构 / 修正流程，一律以 [`review-spec.md`](./skills/builtin/eas-skill-creator/references/review-spec.md)（54 项判据 + 机械预检 + 报告模板 + 修正复验）与 [`trusted-sources.md`](./skills/builtin/eas-skill-creator/references/trusted-sources.md)（豁免清单）为准。
+>
+> 本节只做三件事：① 声明权威源优先级与章节映射；② 记录本仓库的**专属约定**（落档路径、项目级同步面、宿主专有判据）；③ 提供历史评审报告的引用锚点。
+>
+> **MUST NOT** 在本节复制或改写根技能规范的判据表——判据只有一份，在 `review-spec.md`；此处重复即产生漂移（历史上已发生：两者判级与检查项不一致）。宿主专属约定 MUST 只做两件事：**收紧判级**（本仓库更严）+ **补充本仓库专有项**；MUST NOT 另立判据、放宽根技能要求。
+
+本节约束**如何评审一份技能 / 一份提示词 / 一组仓库级变更**。**执行方法、判据、检查命令、报告格式一律以根技能规范为准**；§10 是「自检」（开发者本人提交前快速过一遍），§14 是「评审」（多视角、按清单、有产出、可追溯），**两者不可互相替代**。
+
+**章节映射**（本节 §14.1~§14.10 ↔ 根技能规范）：
+
+| 本节             | 根技能规范对应位置                                                                                   | 关系                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| §14.1 评审目标   | [`review-spec.md` §7](./skills/builtin/eas-skill-creator/references/review-spec.md) 五维度判据       | 目标由判据推导，MUST NOT 另立一套  |
+| §14.2 评审范围   | [`review-spec.md` §1.1](./skills/builtin/eas-skill-creator/references/review-spec.md)                | 本节补充本仓库分类                 |
+| §14.3 评审入口   | [`review-spec.md` §4.1 R0](./skills/builtin/eas-skill-creator/references/review-spec.md)             | 加载序列以根技能为准               |
+| §14.4 评审流程   | [`review-spec.md` §4 R0~R6](./skills/builtin/eas-skill-creator/references/review-spec.md)            | 流程与阶段边界以根技能为准         |
+| §14.5 五维度     | [`review-spec.md` §7](./skills/builtin/eas-skill-creator/references/review-spec.md)（**54 项判据**） | **判据唯一来源在根技能**           |
+| §14.6 严重度     | [`review-spec.md` §8](./skills/builtin/eas-skill-creator/references/review-spec.md)                  | 级别与结论判定以根技能为准         |
+| §14.7 产出物     | [`review-spec.md` §9](./skills/builtin/eas-skill-creator/references/review-spec.md) + 模板           | 模板唯一来源在根技能               |
+| §14.8 修正与复验 | [`review-spec.md` §11](./skills/builtin/eas-skill-creator/references/review-spec.md)                 | 流程以根技能为准                   |
+| §14.9 反模式     | [`review-spec.md` §12](./skills/builtin/eas-skill-creator/references/review-spec.md)                 | 以根技能为准（本节仅列宿主专有项） |
+| §14.10 关系      | 本节专属                                                                                             | 项目级章节关系说明                 |
 
 ### 14.1 评审目标 (Review Goals)
 
-| #   | 目标             | 通过条件                                                                      |
-| --- | ---------------- | ----------------------------------------------------------------------------- |
-| 1   | **符合最佳实践** | 命中 §4 SKILL.md 规约 + §5 命令约定 + §12 编码基线 + §13 提示词规范           |
-| 2   | **目标明确**     | `description` 仅描述触发条件；正文首段能让 Agent 在 30 秒内判断「该不该加载」 |
-| 3   | **内容简洁**     | `SKILL.md` < 500 行；`description` ≤ 500 字符（硬上限 1024）；无冗余、无套话  |
-| 4   | **不混淆**       | 概念边界清晰：Skill vs Tool vs Task vs Agent；与其他技能职责无重叠            |
-| 5   | **不冲突**       | 与 `AGENTS.md` 已有章节、CI 契约、`quick-validate` 规则三者无矛盾             |
-| 6   | **语义明确**     | MUST / SHOULD / MAY 按 §13.3 使用；不存在「可能」「大概」做关键结论           |
-| 7   | **步骤清晰**     | Pipeline 类技能步骤序列 + Gate 三要素齐全；Reviewer 类检查项按严重度分级      |
-| 8   | **能够落地**     | 给出的指令可被 Agent 直接执行；脚本路径遵循 §5.2 规范；不依赖 CI 兜底         |
+> **[MUST] 目标由判据推导，MUST NOT 另立一套**：判据唯一来源在根技能规范 [`review-spec.md` §7](./skills/builtin/eas-skill-creator/references/review-spec.md)（54 项）。本节只列「本次评审要证明什么」及其对应判据组，**通过条件 MUST 以根技能规范为准**。
+
+| #   | 目标             | 对应判据组（根技能规范）                  |
+| --- | ---------------- | ----------------------------------------- |
+| 1   | **符合最佳实践** | ST / CF 全部项 + 宿主 §4 / §5 / §12 / §13 |
+| 2   | **目标明确**     | CN-001 / CN-002 / CN-004                  |
+| 3   | **内容简洁**     | ST-008 / ST-010 / CN-006                  |
+| 4   | **不混淆**       | SE-006 / SE-007                           |
+| 5   | **不冲突**       | ST-007 / CF-001 + 与宿主章节无矛盾        |
+| 6   | **语义明确**     | SE-001 ~ SE-005                           |
+| 7   | **步骤清晰**     | AC-002 / AC-003 / AC-004                  |
+| 8   | **能够落地**     | AC-001 / AC-005 / AC-008                  |
+
+> **MUST NOT 裁剪维度**：五维度 MUST 全跑（根技能规范 §1.1）；仅允许在维度**内部**把本次不适用的检查项记为「不适用（附理由）」。
 
 ### 14.2 评审范围 (Review Scope)
 
-| 范围             | 评审对象                                                                    | 评审者                                    |
-| ---------------- | --------------------------------------------------------------------------- | ----------------------------------------- |
-| **新增技能**     | `SKILL.md` + `scripts/` + `references/` + `assets/` 全量                    | 走 `eas-skill-creator` + 加载对应领域技能 |
-| **演化现有技能** | `description` / frontmatter / 必填节 / `scripts/` 增量                      | 走 `eas-skill-creator`                    |
-| **提示词变更**   | Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型 | 走 `eas-prompt-creator`                   |
-| **项目级变更**   | `AGENTS.md` / `README*` / `marketplace.json` / `package.json` / `scripts/`  | 走 `eas-skill-using` 选技能组合           |
-| **跨技能决策**   | `docs/decisions/00NN-*.md`                                                  | 走 `eas-planning-writer` 决策沉淀         |
+> 评审对象范围以根技能规范 [`review-spec.md` §1.1](./skills/builtin/eas-skill-creator/references/review-spec.md) 为准（技能 / 技能增量 / 提示词 / 项目级文件）。本节只补充**本仓库的评审者绑定**。
+
+| 范围             | 评审对象                                                                      | 评审者 / 必加载技能                       |
+| ---------------- | ----------------------------------------------------------------------------- | ----------------------------------------- |
+| **新增技能**     | `SKILL.md` + `scripts/` + `references/` + `assets/` 全量                      | `eas-skill-using` → `eas-skill-creator`   |
+| **演化现有技能** | `description` / frontmatter / 必填节 / `scripts/` 增量                        | `eas-skill-using` → `eas-skill-creator`   |
+| **提示词变更**   | Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型   | 上述 + **条件**加载 `eas-prompt-creator`  |
+| **项目级变更**   | `AGENTS.md` / `README*` / `marketplace.json` / `package.json` / 根 `scripts/` | `eas-skill-using` → `eas-skill-creator`   |
+| **跨技能决策**   | `docs/decisions/00NN-*.md`                                                    | 上述 + **条件**加载 `eas-planning-writer` |
 
 ### 14.3 评审入口 (Review Entry)
 
-> **[MUST] 任何评审 MUST 按下表顺序在评审执行前完成技能加载；未完成加载即开始评审视为违反本规范。**
-> 即使评审者已熟悉全部规范或被评审对象为单个技能文件，仍 MUST 走完本节规定的加载序列——目的是保证上下文含有"生态全局视图 + 结构规范"两套事实，避免凭记忆评审。
+> **[MUST] 任何评审 MUST 先完成 R0 入口加载再开始评审**（根技能规范 [`review-spec.md` §4.1](./skills/builtin/eas-skill-creator/references/review-spec.md)）。
+> 即使评审者已熟悉全部规范或被评审对象为单个技能文件，仍 MUST 走完本节加载序列——目的是保证上下文含「生态全局视图 + 结构规范 + 宿主规范」三套事实，避免凭记忆评审。
 
 #### 14.3.1 强制加载序列 (Mandatory Load Sequence)
 
-按**从广到专**的顺序依次加载，每次加载后等待技能主体进入上下文后再执行下一步：
+| 步骤          | 加载对象（本仓库绑定）                                              | 对应根技能 R0 | 不可跳过理由                                                                   |
+| ------------- | ------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------ |
+| **1**         | `Use Skill: eas-skill-using`（生态导航）                            | R0-1          | 确认被评审对象在生态中的位置：是否已被废弃 / 已被替代 / 与其他技能职责是否重叠 |
+| **2**         | `Use Skill: eas-skill-creator`（结构规范 + 判据来源）               | R0-2          | 五维度判据与机械预检命令的**唯一来源**；不加载则判据无权威依据                 |
+| **3**         | 本文件 §14（宿主评审规范）                                          | R0-3          | 权威源优先级（根技能规范 §1.3）：宿主规则优先于缺省基线                        |
+| **4（条件）** | 提示词类 → `eas-prompt-creator`；跨技能决策 → `eas-planning-writer` | R0-4          | 对应维度（语义 / 落地）的判据来源与落档路径判据                                |
 
-| 步骤          | 命令                                                         | 目的                                                                                            | 不可跳过理由                                                                                 |
-| ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **1**         | `Use Skill: eas-skill-using`                                 | 拿到 builtin 技能生态的能力索引与场景映射                                                       | 评审者须确认被评审对象在生态中的位置：是否已被废弃 / 已被新技能替代 / 与其他技能职责是否重叠 |
-| **2**         | `Use Skill: eas-skill-creator`                               | 拿到 SKILL.md 结构规范、5 大模式、frontmatter 约束、`scripts/` / `references/` / `assets/` 规则 | 评审维度 1（结构）+ 维度 4（规范）的判据来源；不加载此技能则维度清单的"通过条件"无权威依据   |
-| **3（条件）** | 评审对象为**提示词**时：`Use Skill: eas-prompt-creator`      | 拿到八大提示词类型规范 + 验证清单                                                               | 评审维度 3（语义）中"指令强度词 / 边界控制 / Token 预算"的判据来源                           |
-| **3（条件）** | 评审对象为**跨技能决策**时：`Use Skill: eas-planning-writer` | 拿到决策沉淀规范与三件套落地路径                                                                | 评审产出物 §14.7 落档路径的判据来源                                                          |
-| **4**         | 执行五维度评审（§14.5）                                      | —                                                                                               | 必须在步骤 1-3 全部加载完成后才允许开始                                                      |
-| **5**         | 产出评审报告（§14.7）                                        | —                                                                                               | 同上                                                                                         |
-
-> **顺序硬约束**：步骤 1 → 步骤 2 → 步骤 3 是单向链。**禁止**先加载 `eas-skill-creator` 再加载 `eas-skill-using`——后者负责"是否还要评这个对象"的前置判断，先加载结构规范会浪费上下文。
+> **加载方式**：`Skill` 工具按 `name` 调用；**MUST NOT** 用 `Read` 直接读 SKILL.md 路径替代（§8 列表项 3）。
+> **顺序硬约束**：步骤 1 → 4 是单向链。**禁止**先加载 `eas-skill-creator` 再加载 `eas-skill-using`——后者负责「是否还要评这个对象」的前置判断，先加载结构规范会浪费上下文。
+> **历史别名**：既有评审报告中的「§14.3.1 步骤 3 条件分支」= 本表**步骤 4（条件加载）**。
 
 #### 14.3.2 加载完成判定 (Load Completion Check)
 
-步骤 1-3 视为"已加载"必须同时满足：
+步骤 1~4 视为「已加载」必须同时满足：
 
-- [ ] 通过 `skill` 工具以 `name` 调用（**禁止**直接 `Read` SKILL.md 路径）
+- [ ] 通过 `Skill` 工具以 `name` 调用（**禁止**直接 `Read` SKILL.md 路径）
 - [ ] 上下文已包含该技能 SKILL.md 主体（`name + description` 不足以视为已加载）
 - [ ] 已阅读该技能 §「快速参考」或等效章节，确认其触发条件、核心脚本、必填字段
-- [ ] 加载后已将该技能的核心约束**回填**到本评审任务的内部 checklist（防止"加载了但没用来评判"）
+- [ ] 加载后已将该技能的核心约束**回填**到本评审任务的内部 checklist（防止「加载了但没用来评判」）
 
-> **反模式**：加载技能后直接跳到执行步骤 4，但未对照技能 §快速参考 做实际判据——属于"加载了但未使用"，按 §14.9 视为无效评审。
+> **反模式**：加载技能后直接跳到 R3 维度评审，但未对照技能 §快速参考 做实际判据——属于「加载了但未使用」，按 §14.9 视为无效评审。
 
 #### 14.3.3 例外与豁免 (Exceptions)
 
-- **不豁免场景**：评审任何 builtin / tools 技能、任何提示词、任何跨技能决策——均 MUST 加载 §14.3.1 全量。
+- **不豁免场景**：评审任何 builtin / tools / dev 技能、任何提示词、任何跨技能决策——均 MUST 加载 §14.3.1 全量。
 - **可豁免场景（仅限以下两类）**：
-  - **极小变更**：仅修改错别字、链接断链修复、单行 typo——此类变更无需评审，走 §10 自检即可；评审报告可显式声明"变更低于评审阈值，已豁免"。
+  - **极小变更**：仅修改错别字、链接断链修复、单行 typo——此类变更无需评审，走 §10 自检即可；评审报告可显式声明「变更低于评审阈值，已豁免」。
   - **纯文档 README 同步**：仅同步 `README*.md` / `marketplace.json` 中已被评审过的字段映射——仍 MUST 引用上游评审报告 ID。
-- **豁免申请方式**：评审报告 §豁免项（§14.7）中列出，附"未加载 X 技能"的明确理由；缺少理由的豁免按 §14.6 视为 P1。
+- **豁免申请方式**：评审报告 §豁免项中列出，附「未加载 X 技能」的明确理由；缺少理由的豁免按 §14.6 视为 P1。
 
 ### 14.4 评审流程 (Review Workflow)
 
-> **[MUST] 评审流程的第一阶段是「入口技能加载」而非「开始评审」。** 未完成 §14.3.1 强制加载序列即开始后续阶段，按 §14.6 视为 P0。
+> **[MUST] 流程与阶段边界以根技能规范 [`review-spec.md` §4](./skills/builtin/eas-skill-creator/references/review-spec.md) R0~R6 为准**，本表是本仓库的执行映射。
 
-```
-入口加载（§14.3 MUST） → 启动阶段 → 五维度并行评审（§14.5） → 严重度分级（§14.6） → 产出评审报告（§14.7） → 修复闭环（§14.8）
-```
+| 步骤 | 阶段     | 输入                      | 输出                              | 工具                                 | Gate（不通过即停在本步）                     |
+| ---- | -------- | ------------------------- | --------------------------------- | ------------------------------------ | -------------------------------------------- |
+| R0   | 入口加载 | 被评审对象（文件 / 路径） | 已加载的 §14.3.1 判据上下文       | `Skill` / `Read`                     | §14.3.2 全部勾选；缺一项 = 阻塞              |
+| R1   | 输入检查 | 宿主规范 + 文件清单       | 八项输入结论（根技能规范 §5）     | `Read` / `Glob` / `Grep`             | 八项全过；缺项 MUST 先补输入                 |
+| R2   | 机械预检 | 文件清单 + 占位符替换     | 预检命令与退出码（根技能规范 §6） | `quick-validate` / `rg` / `prettier` | 全部 `auto` 项跑完；失败项 MUST 记为 P0      |
+| R3   | 五维度   | 判据对照表 + 预检结果     | 每项「通过 / 不通过 + 证据」      | `Read` / `Grep`                      | 54 项逐条核查，MUST NOT 只跑 `auto` 项       |
+| R4   | 分级     | 发现项                    | P0 / P1 / P2 / P3 分类            | 人工判定（根技能规范 §8）            | 每条发现项 MUST 有 ID / 维度 / 严重度 / 证据 |
+| R5   | 产出报告 | 分级项 + 入口加载证据     | 评审报告                          | `Write`（复制 §14.7 模板填写）       | 模板 11 章节齐全；MUST NOT 自由结构          |
+| R6   | 修正复验 | 评审报告                  | 修复 + 复验结果回填               | `Edit` / `Write`                     | P0 清零 + 复跑预检 + 回填「修正与复验」      |
 
-| 阶段         | 输入                              | 输出                                     | 工具                                       | Gate（不通过则不可进入下一阶段）    |
-| ------------ | --------------------------------- | ---------------------------------------- | ------------------------------------------ | ----------------------------------- |
-| **入口加载** | 被评审对象（文件 / 路径）         | 已加载的 §14.3.1 序列技能上下文          | `skill` 工具                               | §14.3.2 全部勾选；缺一项 = 阻塞     |
-| **启动**     | 入口加载完成的上下文 + 被评审对象 | 评审 scope 边界（明确评什么 / 不评什么） | `Read` / `Grep` / `Glob`                   | 评审报告 §评审对象 已填写           |
-| **评审**     | scope 边界 + 维度清单 + 规范来源  | 每维度发现项（含严重度）                 | `Read` / `Grep` / `quick-validate`         | 五维度清单全跑，无维度遗漏          |
-| **分级**     | 发现项                            | P0 / P1 / P2 / P3 分类                   | 人工判定（按 §14.6）                       | 每条发现项 MUST 有严重度            |
-| **产出**     | 分级后发现项 + 入口加载证据       | 评审报告（§14.7）                        | `Write` 到 PR 描述 / 评论                  | 报告 §五维度评分 + §入口加载 已填写 |
-| **闭环**     | 评审报告                          | 修复 commit                              | `git commit -m "[skill: <name>] fix: ..."` | 所有 P0 = 0；P1 = 0 或全部豁免      |
-
-> **Gate 强制**：表中每行「Gate」列是 MUST 通过条件。任何 Gate 未通过即视为评审未完成，不得进入下一阶段，也不得提交评审报告。
-> **入口加载是第一个 Gate**：评审者在对话中未实际加载 §14.3.1 序列技能，产出的评审报告按 §14.6 直接判 P0。
+> **阶段边界（MUST）**：
+>
+> - **R0~R5 属评审阶段**：只读被评审文件，唯一产出是评审报告。
+> - **R6 属修正阶段**：唯一允许修改被评审文件的步骤。
+> - R5 落档前 **MUST NOT** 已把修正写进被评审文件——否则报告的「证据（现状）」与实际状态不一致，结论不可复核。
+> - R0~R6 全序列顺序不可跳；任一 Gate 不通过即停在该步。
 
 ### 14.5 五维度评审清单 (Five-Dimension Checklist)
 
-#### 维度 1：结构 (Structure)
+> **[MUST] 判据唯一来源在根技能规范**：[`eas-skill-creator/references/review-spec.md`](./skills/builtin/eas-skill-creator/references/review-spec.md) §7（共 **54 项**判据，含 ID / 通过条件 / 检查方法 / 判级）。
+>
+> **MUST NOT** 在本节复制判据表——判据只有一份。评审时 MUST 加载根技能规范并逐条核查 §7。
 
-| 检查项           | 通过条件                                                                                                                                                                                                                                                                                   | 严重度 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| **入口技能加载** | 评审者 MUST 已按 §14.3.1 完成 `eas-skill-using` + `eas-skill-creator`（提示词评审加 `eas-prompt-creator`、跨技能决策加 `eas-planning-writer`）加载；§14.3.2 全部勾选                                                                                                                       | **P0** |
-| 技能目录结构正确 | 含 `SKILL.md`；可选 `scripts/` / `references/` / `assets/` 不混入根目录                                                                                                                                                                                                                    | P0     |
-| frontmatter 完整 | `name`（hyphen-case、≤64）/ `description`（第三人称、≤1024）；**顶层仅含白名单字段**（AgentSkills 标准 + 5 大模式 + `scope`）；**项目扩展字段**（`category` / `version` / `author` / `compatibility` / `tags`）MUST 进 `metadata:` 子键，**禁止**平铺到顶层（与 `quick-validate.ts` 同步） | P0     |
-| 必填节齐全       | 概述 / 何时使用 / 快速参考 齐全（§13.5）                                                                                                                                                                                                                                                   | P0     |
-| 无冗余文档       | 技能目录下无 `README.md` / `INSTALLATION_GUIDE.md` / `QUICK_REFERENCE.md`（§4.2）                                                                                                                                                                                                          | P0     |
-| `SKILL.md` 体量  | < 500 行；超过则拆 `references/`（§13.6）                                                                                                                                                                                                                                                  | P1     |
-| 章节层级合理     | 二级 = 双语标题；三级以下可只用中文                                                                                                                                                                                                                                                        | P2     |
-| references 链接  | 用相对路径 `[xxx.md](references/xxx.md)`（§13.4）                                                                                                                                                                                                                                          | P0     |
+**五维度与判据数速查**（详细判据 MUST 以根技能规范为准）：
 
-#### 维度 2：内容 (Content)
+| 维度    | 根技能规范位置                                                                        | 判据数 | 本仓库额外关注                       |
+| ------- | ------------------------------------------------------------------------------------- | ------ | ------------------------------------ |
+| 结构 ST | [`review-spec.md` §7.1](./skills/builtin/eas-skill-creator/references/review-spec.md) | 14 项  | 顶层字段须符合 §4 列表项 1 白名单    |
+| 内容 CN | [`review-spec.md` §7.2](./skills/builtin/eas-skill-creator/references/review-spec.md) | 10 项  | `description` 须符合 skill-spec §9.3 |
+| 语义 SE | [`review-spec.md` §7.3](./skills/builtin/eas-skill-creator/references/review-spec.md) | 12 项  | 指令强度词须符合 §13.3               |
+| 规范 CF | [`review-spec.md` §7.4](./skills/builtin/eas-skill-creator/references/review-spec.md) | 8 项   | 依赖白名单须符合 §12                 |
+| 落地 AC | [`review-spec.md` §7.5](./skills/builtin/eas-skill-creator/references/review-spec.md) | 10 项  | 项目级同步须符合 §6.1/§6.2/§6.3      |
 
-| 检查项                     | 通过条件                                      | 严重度 |
-| -------------------------- | --------------------------------------------- | ------ |
-| 概述准确                   | 1-3 句说清"是什么 / 解决什么"，无主观评价     | P1     |
-| 何时使用完整               | 触发条件 + 反场景；不少于 3 条                | P1     |
-| 快速参考可用               | 表格 / 列表，速查要点齐全                     | P2     |
-| `description` 触发条件充分 | 覆盖 5+ 触发短语 + 1+ 反场景；不总结过程      | P0     |
-| scripts 必要性             | 只在「重复 / 确定性可靠」时引入；非 demo 用例 | P1     |
-| references 信息不重复      | 信息在 SKILL.md 或 references 中只出现一次    | P1     |
+> **合计 54 项**：15 项 `auto`（命令可判定）+ 5 项 `glob` / `grep`（文件系统 / 文本可判定）+ 34 项 `manual`（MUST 人工核查）。**MUST NOT** 以「校验全绿」替代 `manual` 项核查。
 
-#### 维度 3：语义 (Semantics)
+**本仓库专属判级覆盖**（根技能规范给缺省基线，本仓库按下表收紧 / 补充）：
 
-| 检查项              | 通过条件                                                                                                                                | 严重度 |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 指令强度词规范      | 按 §13.3.1 7 级体系（CRITICAL / NEVER / MUST / ALWAYS / DO NOT / SHOULD / MAY）选用，优先级按 §13.3.2 排序，同一段不混用 MUST 与 SHOULD | P0     |
-| 安全/不可逆操作措辞 | 安全 / 不可逆操作 MUST 用 CRITICAL 或 NEVER / MUST NOT（§13.3.3 决策树）                                                                | P0     |
-| 双向约束            | 工具使用规则 MUST 同时含"做什么"+"不做什么"（§13.5.6）                                                                                  | P1     |
-| 关键内容位置        | 身份 + 安全 MUST 放顶部，关键提醒 MUST 放末尾（U 型曲线，§13.5.5）                                                                      | P1     |
-| 无歧义指令          | 不出现"可能 / 大概 / 建议试试"做关键结论；推测标注"推测 / 假设"                                                                         | P1     |
-| 无主观评价          | 不出现"非常好 / 极其强大 / 完美"                                                                                                        | P2     |
-| 人称规范            | `description` 第三人称；正文用第二人称（"你应当…" / "MUST…"）                                                                           | P1     |
-| 概念边界            | Skill / Tool / Task / Agent 区分清晰，不混淆（见 `eas-skill-using` §关键概念）                                                          | P0     |
-| 与其他技能不冲突    | 职责与既有 builtin 不重叠；若有重叠 MUST 在决策文档说明                                                                                 | P0     |
+| 判据         | 本仓库要求                                                                                 | 判级 |
+| ------------ | ------------------------------------------------------------------------------------------ | ---- |
+| 依赖白名单   | 仅 `js-yaml` / `jszip` / `@easbot/utils` / `@easbot/llm` / `@easbot/plugin`（§12）         | P0   |
+| 项目级同步   | 新增 / 演化 / 废弃 MUST 同步 `README*` / `marketplace.json` / `eas-skill-using` 索引（§6） | P0   |
+| 决策落档     | 跨技能决策 MUST 写入 `docs/decisions/00NN-*.md`（§11）                                     | P0   |
+| 提交前缀     | `[skill: <name>]` / `[repo]` / `[auto]` 之一（§7.1）                                       | P0   |
+| 反向引用禁令 | `SKILL.md` 末尾 MUST NOT 追加「决策记录」节（§4 列表项 5）                                 | P0   |
+| 全量校验     | §5.2 顶部全量循环零失败                                                                    | P0   |
+| 宿主耦合禁令 | 技能内 MUST NOT 引用宿主章节号 / 目录约定 / 项目名（根技能规范 §6.8.4 / ST-013）           | P0   |
 
-#### 维度 4：规范 (Compliance)
-
-| 检查项                | 通过条件                                                         | 严重度 |
-| --------------------- | ---------------------------------------------------------------- | ------ |
-| 命名规范              | `name` 全部小写 + 连字符；推荐 `eas-` 前缀（§4.1）               | P0     |
-| 标题双语              | 所有 `##` / `###` 用 `## 中文 (English)` 形式（§13.2）           | P1     |
-| 链接无 `@` 引用       | 不出现 `@references/...` 或 `[xxx](@references/xxx.md)`（§13.4） | P0     |
-| 代码块带语言标记      | ` ```ts ` / ` ```bash ` / ` ```yaml `；无裸 ` ``` `（§13.4）     | P1     |
-| scripts 依赖白名单    | 仅 `js-yaml` / `jszip` / `@easbot/agent`（§12.7）                | P0     |
-| 行尾 LF + 2 空格缩进  | 与 `.editorconfig` 一致（§12.1）                                 | P2     |
-| 中英文混排            | 正文中文；专有名词保留英文（§12.5 / §13.2）                      | P1     |
-| 通过 `quick-validate` | §5.2 顶部全量循环零失败                                          | P0     |
-| 提交前缀合法          | `[skill: <name>]` / `[repo]` / `[auto]` 之一（§7.1）             | P0     |
-
-#### 维度 5：落地 (Actionability)
-
-| 检查项                          | 通过条件                                                                                                                           | 严重度 |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 脚本路径规范                    | 默认 `scripts/xxx.ts`；模板/跨技能用 `<skillPath>/scripts/xxx.ts`；无硬编码绝对路径（§5.2 / `eas-skill-creator` 脚本调用路径规范） | P0     |
-| Pipeline Gate 完整              | 入口 / 出口 / 失败策略三要素齐全                                                                                                   | P1     |
-| Reviewer 检查项分级             | `references/checklist.md` 按严重度分级（P0/P1/P2）                                                                                 | P1     |
-| Inversion Gate 完整             | `behavior.gate.phases` ≤ 5 必答、每题 2-4 选项                                                                                     | P1     |
-| 失败处理可执行                  | Reviewer / Pipeline / Inversion 三类必须包含失败兜底（不依赖 Agent 自决）                                                          | P0     |
-| 上下文预算                      | name+description ≤ 1024 字符；SKILL.md < 500 行；references 单文件 < 10k 字                                                        | P2     |
-| Token 预算（如为 Agent 提示词） | 自定义部分 < 6,000 tokens；超出 MUST 拆 references/ 或工具调用按需加载（§13.5.5）                                                  | P1     |
-| 提示词主体语言                  | `eas-prompt-creator` 输出的 prompt 正文 MUST 全部英文（§12.5）                                                                     | P0     |
-| 项目级同步                      | 新增 / 演化 / 废弃技能按 §6.1 / §6.2 / §6.3 同步 README / marketplace / `eas-skill-using` 索引                                     | P0     |
-| 决策落档                        | 跨技能决策已写入 `docs/decisions/00NN-*.md`（§11）                                                                                 | P0     |
+**检查方法**：机械预检命令见 [`review-spec.md` §6](./skills/builtin/eas-skill-creator/references/review-spec.md)（含引用安全与豁免清单加载）；豁免清单见 [`trusted-sources.md`](./skills/builtin/eas-skill-creator/references/trusted-sources.md)。
 
 ### 14.6 严重度分级 (Severity Levels)
+
+> **判级与结论判定唯一来源**：[`review-spec.md` §8](./skills/builtin/eas-skill-creator/references/review-spec.md)（§8.1 四级定义 + §8.2 结论判定）。本节 MUST NOT 另立一套。
 
 | 级别   | 含义                                       | 处理                                                    |
 | ------ | ------------------------------------------ | ------------------------------------------------------- |
@@ -925,30 +912,40 @@ LLM 注意力呈 U 型分布——开头最高、中间最低、结尾次高（p
 | **P2** | 推荐：风格 / 美观 / 体量优化               | **SHOULD** 修复；可在后续 PR 中处理                     |
 | **P3** | 建议：锦上添花                             | **MAY** 修复；评审报告可选列出                          |
 
-> **通过条件**：所有 P0 项为 0；P1 项 = 0 或每项附豁免理由；P2/P3 不阻塞合入。
-> **冲突解决**：评审者与开发者对严重度有分歧时，**MUST** 在评审报告中给出依据，由项目维护者按 §13.3 指令强度词裁定。
+**结论判定**（根技能规范 §8.2）：
+
+| 结论           | 判定条件                                                   |
+| -------------- | ---------------------------------------------------------- |
+| **通过**       | P0 = 0 且 P1 = 0                                           |
+| **有条件通过** | P0 = 0 且 P1 > 0，但每项均附豁免理由（豁免 MUST 写入报告） |
+| **不通过**     | P0 > 0                                                     |
+
+> **冲突解决**：评审者与开发者对严重度有分歧时，**MUST** 在评审报告中记录双方依据，MUST NOT 静默降级。
 
 ### 14.7 评审产出物 (Review Deliverables)
 
-每次评审 MUST 产出**一份评审报告**，落地到以下位置之一：
+> **报告模板唯一来源**：[`eas-skill-creator/references/templates/00NN-review.md`](./skills/builtin/eas-skill-creator/references/templates/00NN-review.md)（11 章节，MUST 复制后填写，**禁止自由结构**）；落档路径优先级见 [`review-spec.md` §9.1](./skills/builtin/eas-skill-creator/references/review-spec.md)，必填章节见 §9.2。
 
-| 评审类型             | 落地位置                                                                                                                       | 模板                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| 技能评审（单技能内） | `<skill-name>/0001-review-{topic}.md` **或** `docs/decisions/00NN-review-{topic}.md`（项目级惯例优先；详见下方"落档路径决策"） | `<skill-name>/0001-review-{topic}.md` 自由结构，但 MUST 含下方 5 节 |
-| 跨技能评审           | `docs/decisions/00NN-review-{topic}.md`                                                                                        | 复用 `eas-planning-writer` 决策模板                                 |
-| PR 评审              | PR 描述 / 评论                                                                                                                 | 下方 Markdown 模板                                                  |
+每次评审 MUST 产出**一份评审报告**（frontmatter MUST 含且仅含 7 个键：`title` / `type: review` / `date` / `reviewer` / `scope` / `status` / `related`）：
+
+| 评审类型             | 落档位置（详见根技能 §9.1）                         | 模板                                                                                                 |
+| -------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 技能评审（单技能内） | 本仓库惯例：`docs/decisions/00NN-review-{topic}.md` | [`templates/00NN-review.md`](./skills/builtin/eas-skill-creator/references/templates/00NN-review.md) |
+| 跨技能评审           | `docs/decisions/00NN-review-{topic}.md`             | 同上                                                                                                 |
+| PR 评审              | PR 描述 / 评论（正文 MUST 引用报告路径 + 结论）     | 同上                                                                                                 |
 
 #### 落档路径决策 (Sediment Path Decision)
 
-> **[MUST] 单技能评审的落档路径由项目级惯例决定**：若仓库 `docs/decisions/` 下已存在评审报告（`0001-review-*.md` 系列），单技能评审 MUST 沿用 `docs/decisions/00NN-review-{topic}.md` 命名（数字递增 + frontmatter `type: review`）；否则按 §11 / 上表第二行第一列落在 `<skill-name>/0001-review-{topic}.md`。
+> **[MUST] 本仓库落档路径**：`docs/decisions/` 下已存在 `0001-review-*.md` 系列（本仓库惯例），故单技能评审 MUST 沿用 `docs/decisions/00NN-review-{topic}.md` 命名（数字递增 + frontmatter `type: review`）；仅当宿主规范另有规定时，按根技能 §9.1 优先级取档。
 
 **反模式（绝对禁止）**：
 
-- ❌ 在被评审的 `SKILL.md` 末尾追加「决策记录 (Decision Sediment)」节反向引用评审报告 —— 污染技能内容（§4.2 禁止附带冗余文档；§13.5 「决策沉淀」是 `eas-skill-creator` 推荐的可选节标题，**不是 builtin 通用约定**，评审引用属于噪音）
+- ❌ 在被评审的 `SKILL.md` 末尾追加「决策记录 (Decision Sediment)」节反向引用评审报告 —— 污染技能内容（§4 列表项 5）
 - ❌ 单技能评审报告同时落到 `<skill-name>/` 和 `docs/decisions/` 两处（重复落档）
 - ❌ 评审报告路径与 §11 既有 `docs/decisions/00NN-*.md`（`00NN` 数字递增）冲突
+- ❌ **自造报告结构**（MUST 复制根技能模板填写）
 
-**示例**（2026-08-03 时点 `docs/decisions/` 已有文件）：
+**示例**（`docs/decisions/` 现有文件）：
 
 ```
 docs/decisions/
@@ -957,86 +954,51 @@ docs/decisions/
 └── 0002-review-eas-skill-find.md             # 单技能评审（评 1 个技能，沿用 docs/decisions/）
 ```
 
-#### 评审报告最小结构
+#### 报告必填章节
 
-```markdown
-# 评审报告：{被评审对象}（{YYYY-MM-DD}）
+> **MUST** 报告 11 章节齐全（根技能规范 §9.2）：① 评审对象 ② 入口加载证据 ③ 评审输入检查 ④ 机械预检结果 ⑤ 五维度评分 ⑥ 发现项明细 ⑦ 豁免项 ⑧ 修正与复验 ⑨ 结论 ⑩ 回溯链接 ⑪ 修订记录。
+> **MUST NOT** 另起结构；模板缺项 MUST 在「修订记录」说明原因。
 
-### 评审对象
+### 14.8 修正与复验 (Fix and Re-verification)
 
-- 类型：技能 / 提示词 / 项目级 / 跨技能
-- 范围：列出文件清单
-- 评审者：<name or "Agent">
+> **流程唯一来源**：[`review-spec.md` §11](./skills/builtin/eas-skill-creator/references/review-spec.md)（§11.1 修复顺序 / §11.2 复验 / §11.3 重评触发）。本节只补本仓库的提交约定。
 
-### 入口加载证据（§14.3.2 MUST）
+**修复顺序**（根技能规范 §11.1）：P0 → P1 → P2/P3；**MUST NOT** 先修 P2 再修 P0。
 
-- [ ] `eas-skill-using` 已加载（`Use Skill:` 调用记录 / 时间戳）
-- [ ] `eas-skill-creator` 已加载
-- [ ] `eas-prompt-creator` 已加载（仅提示词评审）
-- [ ] `eas-planning-writer` 已加载（仅跨技能决策评审）
-- [ ] §14.3.2 四条勾选已逐条确认
-- 加载时间：{YYYY-MM-DD HH:MM}
-- 加载方式：`skill` 工具按 `name` 调用（**禁止**直接 `Read` SKILL.md 路径）
+| 评审结果       | 后续动作                                                             |
+| -------------- | -------------------------------------------------------------------- |
+| **通过**       | 直接 commit（遵循 §7.1 / §10 / §13.7）                               |
+| **有条件通过** | 在 commit 前补齐豁免列表；评审报告附在 PR 描述                       |
+| **不通过**     | 修复 P0/P1 项 → 复跑 `quick-validate` → 重新评审；**禁止**带 P0 合并 |
 
-### 五维度评分
+**复验要求**（根技能规范 §11.2）：修复后 MUST 复跑受影响的预检项（结构 → `quick-validate`；markdown → 格式检查；依赖 → 依赖检查；引用 → 引用格式检查），复验结果 MUST 回填报告「修正与复验」章节，**MUST NOT** 只在对话中口头声明。
 
-| 维度         | P0  | P1  | P2  | P3  | 备注                 |
-| ------------ | --- | --- | --- | --- | -------------------- |
-| **入口加载** | 0   | 0   | 0   | 0   | §14.5 维度 1 第 1 项 |
-| 结构         | 0   | 0   | 0   | 0   |                      |
-| 内容         | 0   | 0   | 0   | 0   |                      |
-| 语义         | 0   | 0   | 0   | 0   |                      |
-| 规范         | 0   | 0   | 0   | 0   |                      |
-| 落地         | 0   | 0   | 0   | 0   |                      |
+**重评触发**（根技能规范 §11.3）：以下任一情况 MUST 重跑评审（至少重跑受影响维度 + 机械预检）：
 
-### 发现项明细
-
-| #   | 维度 | 检查项 | 严重度 | 现状 | 建议修复 |
-| --- | ---- | ------ | ------ | ---- | -------- |
-
-### 豁免项（如有）
-
-| #   | 检查项 | 严重度 | 豁免理由 |
-| --- | ------ | ------ | -------- |
-
-### 结论
-
-- [ ] 通过（所有 P0 = 0，P1 = 0 或全部豁免）
-- [ ] 有条件通过（附豁免列表）
-- [ ] 不通过（必须修复 P0/P1）
-```
-
-### 14.8 修复闭环 (Fix Closure)
-
-| 评审结果       | 后续动作                                                               |
-| -------------- | ---------------------------------------------------------------------- |
-| **通过**       | 直接 commit（遵循 §7.1 / §10 / §13.7）                                 |
-| **有条件通过** | 在 commit 前补齐豁免列表；评审报告附在 PR 描述                         |
-| **不通过**     | 修复 P0/P1 项 → 重新跑 `quick-validate` → 重新评审；**禁止**带 P0 合并 |
-
-> **重新评审触发条件**：以下任一情况 MUST 重新评审：
->
-> - 修复 commit 涉及 §14.5 任一 P0/P1 项；
-> - 新增 scripts / references / assets；
-> - 修改 frontmatter `description`（影响触发条件）；
-> - 评审者对修复结果有疑问。
+- 修复涉及任一 P0 / P1 项；
+- 新增 / 删除 `scripts/` / `references/` / `assets/`；
+- 修改 frontmatter `description`（影响触发条件）；
+- 项目级同步文件（`README*` / `eas-skill-using` 索引 / `marketplace.json`）发生变更；
+- 评审者对修复结果存疑。
 
 ### 14.9 评审反模式 (Review Anti-Patterns)
+
+> 通用反模式以根技能规范 [`review-spec.md` §12](./skills/builtin/eas-skill-creator/references/review-spec.md) 为准；下表仅列**本仓库专属**项。
 
 | ❌ 不要                                                     | ✅ 应该                                                                                                                             |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | **跳过 §14.3.1 强制加载序列，直接开始评审**                 | MUST 按 §14.3.1 顺序加载 `eas-skill-using` → `eas-skill-creator`（必要时再加 `eas-prompt-creator` / `eas-planning-writer`）后再开始 |
 | **倒序加载（先 `eas-skill-creator` 后 `eas-skill-using`）** | 严格按 §14.3.1 顺序；中央导航必须是第一步                                                                                           |
 | **只加载元数据（`name + description`）就视为已加载**        | 必须把 SKILL.md 主体加载到上下文，并按 §14.3.2 第 3 条对照 §快速参考                                                                |
-| **加载后未对照技能约束做判据**（"加载了但没用来评判"）      | 加载后 MUST 将该技能的核心约束**回填**到本评审的内部 checklist（§14.3.2 第 4 条）                                                   |
+| **加载后未对照技能约束做判据**（「加载了但没用来评判」）    | 加载后 MUST 将该技能的核心约束**回填**到本评审的内部 checklist（§14.3.2 第 4 条）                                                   |
 | 跳过 `eas-skill-using` 直接评审                             | 先激活中央导航，确认对象在生态中的位置                                                                                              |
-| 只跑 `quick-validate` 就下结论                              | `quick-validate` 是 §14.5 维度 4 中的一项；其余 4 维度仍 MUST 人工评审                                                              |
-| 评审者直接 `Read` SKILL.md 路径                             | 通过 `Skill` 命名空间以 `name` 加载（§8.3）                                                                                         |
+| 只跑 `quick-validate` 就下结论                              | `quick-validate` 只覆盖 15 项 `auto` 判据；其余 `glob` / `grep` / `manual` 项仍 MUST 人工核查                                       |
+| 评审者直接 `Read` SKILL.md 路径                             | 通过 `Skill` 命名空间以 `name` 加载（§8 列表项 3）                                                                                  |
 | 把评审发现写在对话里不落档                                  | 评审报告 MUST 落到 §14.7 指定路径                                                                                                   |
 | P1 项无豁免理由直接放过                                     | P1 项必须 = 0 或附豁免理由，否则评审报告「不通过」                                                                                  |
-| 评审与 §10 自检混为一谈                                     | §10 = 自检（开发者本人）；§14 = 评审（多视角 + 报告 + 闭环）                                                                        |
+| 评审与 §10 自检混为一谈                                     | §10 = 自检（开发者本人）；§14 = 评审（多视角 + 报告 + 修正复验）                                                                    |
 | 跨技能评审仅在 PR 评论里写                                  | 必须落档到 `docs/decisions/00NN-*.md`（§11）                                                                                        |
-| 把"评审"等同于"找 bug"                                      | 评审目标 §14.1 的 8 项缺一不可；"符合最佳实践 + 语义明确 + 步骤清晰"是评审，不是 bug 排查                                           |
+| 把「评审」等同于「找 bug」                                  | 评审目标 §14.1 的 8 项缺一不可；「符合最佳实践 + 语义明确 + 步骤清晰」是评审，不是 bug 排查                                         |
 
 ### 14.10 与其他章节的关系 (Relationship with Other Sections)
 
@@ -1053,4 +1015,4 @@ docs/decisions/
 | §13 提示词规范     | 评审维度 3/4 的规则来源                                                       |
 
 > **一句话定位**：**§10 保证「能提交」，§14 保证「值得合入」。** 两者串联才能确保仓库质量。
-````
+> **与根技能的关系**：§14 是**宿主适配层**——方法与判据在根技能规范，本节只承载本仓库的专属约定（落档路径、项目级同步面、宿主专有判据）与历史报告锚点。

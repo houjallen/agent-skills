@@ -1,10 +1,10 @@
 ---
 name: eas-skill-creator
-description: 该技能应在 Agent 需要创建、验证、打包或迭代 Skill 时使用。覆盖 SKILL.md 结构规范、scripts/references/assets 资源组织、Tool Wrapper / Generator / Reviewer / Inversion / Pipeline 五大模式选择、init-skill 初始化。触发短语：创建技能、写技能、Skill Spec、frontmatter、5 大模式、init-skill、验证技能、打包技能、迭代技能。不适用：一次性 prompt / 临时记录 / 仅补 API 知识。
+description: 该技能应在 Agent 需要创建、评审、验证、打包或迭代 Skill 时使用。覆盖 SKILL.md 结构规范、scripts/references/assets 资源组织、Tool Wrapper / Generator / Reviewer / Inversion / Pipeline 五大模式选择、init-skill 初始化、五维度技能评审与修正。触发短语：创建技能、写技能、评审技能、审查 SKILL.md、skill review、Skill Spec、frontmatter、5 大模式、init-skill、验证技能、打包技能、迭代技能。不适用：代码变更评审 / 一次性 prompt / 临时记录 / 仅补 API 知识。
 license: MIT
 metadata:
   category: builtin
-  version: 1.0.4
+  version: 1.1.0
   author: EASBot
   compatibility: 'Requires Node.js >= 18, tsx (npx tsx). Zero external runtime deps; jszip bundled in package-skill.ts.'
   tags: [easbot, skill, creation, development, builder]
@@ -39,6 +39,9 @@ API文档、语法指南、工具文档
 - **工作流程**：请参阅 [workflows.md](references/workflows.md) 获取创建、验证、迭代的工作流程
 - **设计决策**：请参阅 [design-decisions.md](references/design-decisions.md) 获取核心设计原则和架构说明
 - **需求收集方法论**：请参阅 [requirements-gathering.md](references/requirements-gathering.md) 获取步骤 1 的苏格拉底式六维度、领域分支问句库、轮次策略与退出条件
+- **评审规范**：请参阅 [review-spec.md](references/review-spec.md) 获取步骤 8 的执行步骤、输入检查、五维度清单、检查方法、修正正范例与修正复验
+- **豁免清单**：请参阅 [trusted-sources.md](references/trusted-sources.md) 获取评审时完全豁免安全检查的站点与 GitHub 项目列表
+- **评审报告模板**：请参阅 [templates/00NN-review.md](references/templates/00NN-review.md) 获取统一格式的评审报告骨架
 - **脚本规范**：请参阅 [script-specification.md](references/script-specification.md) 获取脚本编写规范和最佳实践
 - **说服原则**：请参阅 [persuasion-principles.md](references/persuasion-principles.md) 了解如何在复杂技能中应用说服心理学原则
 - **翻译规范**：请参阅 [translation-guidelines.md](references/translation-guidelines.md) 了解哪些术语应保持英文原样
@@ -51,9 +54,9 @@ API文档、语法指南、工具文档
 ### 触发决策树
 
 ```
-用户提出"创建 / 重构 / 验证 / 打包一个技能"？
+用户提出"创建 / 重构 / 验证 / 评审 / 打包一个技能"？
 ├─ 是 → 是新建还是修改？
-│   ├─ 新建 → 加载本技能，按 7 步流程走
+│   ├─ 新建 → 加载本技能，按 8 步流程走
 │   └─ 修改现有技能 → 加载本技能走"步骤 7 迭代"或局部修改
 ├─ 仅需"补知识"（如 API 用法） → 不加载本技能，直接用 Tool Wrapper 类技能
 └─ 一次性提示词 / 临时方案 → 不加载本技能
@@ -63,6 +66,7 @@ API文档、语法指南、工具文档
 
 - 创建新的 EASBot 技能
 - 更新或重构现有技能的结构和内容
+- 评审技能文件质量（`SKILL.md` / `references/` / `scripts/`）并出报告
 - 为 Agent 设计包含脚本、参考资料和资产的技能包
 - 遵循 EASBot 最佳实践创建技能
 - EASBot Agent 主动创造技能
@@ -71,6 +75,7 @@ API文档、语法指南、工具文档
 
 - 临时解决方案的记录（一次性 prompt 模板即可）
 - 仅补 API/库知识（用 Tool Wrapper 类技能而非创建技能）
+- 代码变更评审（用 `eas-dev-review` 评代码）
 - 单次场景的特殊处理
 
 > 完整触发短语集、反场景清单与典型使用案例见 [usage-example.md](references/usage-example.md)。
@@ -79,15 +84,20 @@ API文档、语法指南、工具文档
 
 | 项目                 | 取值 / 说明                                                                                                                                                                                                      |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 核心职责             | 创建、构建、验证、打包 EASBot 技能                                                                                                                                                                               |
-| 核心脚本             | `scripts/init-skill.ts`（初始化） / `scripts/quick-validate.ts`（校验） / `scripts/package-skill.ts`（打包）                                                                                                     |
+| 核心职责             | 创建、构建、验证、打包、评审 EASBot 技能                                                                                                                                                                         |
+| 核心脚本             | `scripts/init-skill.ts`（初始化） / `scripts/quick-validate.ts`（校验 — 多技能分组输出，不落档） / `scripts/review.ts`（评审 — 聚合 5 个扫描器 + 落档到 `docs/auto_decisions/`） / `scripts/package-skill.ts`（打包） |
 | 技能目录模板         | `<skill-name>/` 下含 `SKILL.md` + 可选 `scripts/`、`references/`、`assets/`                                                                                                                                      |
 | **脚本调用路径规范** | 默认 `scripts/xxx.ts` 相对路径（技能内部脚本）；模板/跨技能场景用 `<skillPath>/scripts/xxx.ts` 占位符；**禁止**硬编码绝对路径（详见 [脚本调用路径规范](#脚本调用路径规范-script-invocation-path-specification)） |
+| **宿主耦合禁令**     | 技能 MUST 能独立分发到任意宿主——MUST NOT 写宿主章节号 / 目录约定 / 项目名；需引用宿主文件用 `<cwd>/...` 占位符（[review-spec.md](references/review-spec.md) §6.8.4）                                             |
 | 五大模式             | Tool Wrapper / Generator / Reviewer / Inversion / Pipeline                                                                                                                                                       |
 | 三类技能类型         | Technique / Pattern / Reference（与模式正交，可叠加）                                                                                                                                                            |
 | 必填 frontmatter     | `name`（hyphen-case，≤64）/ `description`（第三人称，≤1024）                                                                                                                                                     |
 | 必填正文节           | 概述 / 何时使用 / 快速参考                                                                                                                                                                                       |
-| 关联技能             | `eas-skill-using`（导航） / `eas-skill-find`（搜市场） / `eas-agent-creation`（生命周期）                                                                                                                        |
+| **评审五维度**       | 结构 ST / 内容 CN / 语义 SE / 规范 CF / 落地 AC（详见 [review-spec.md](references/review-spec.md)）                                                                                                              |
+| **评审严重度**       | P0 阻塞必修 / P1 必修或豁免 / P2 应修 / P3 可修；通过条件 = P0 为 0 且 P1 为 0 或全部豁免                                                                                                                        |
+| **豁免清单**         | [`references/trusted-sources.md`](references/trusted-sources.md)（评审时完全豁免安全检查的站点与 GitHub 项目）                                                                                                   |
+| **评审报告模板**     | [`references/templates/00NN-review.md`](references/templates/00NN-review.md)（MUST 复制后填写，禁止自由结构）                                                                                                    |
+| 关联技能             | `eas-skill-using`（导航） / `eas-skill-find`（搜市场） / `eas-agent-creation`（生命周期） / `eas-dev-review`（代码评审，与技能文件评审正交）                                                                     |
 | 概念边界             | Skill vs Agent vs Tool vs Task 见 `eas-skill-using` §关键概念（按 `Skill` 工具按 name 加载）                                                                                                                     |
 | 详细规范             | 详见 [references/skill-spec.md](references/skill-spec.md)                                                                                                                                                        |
 
@@ -220,7 +230,7 @@ _此处省略具体模板，因为它是说明性的示例，而非实际内容_
 创建技能遵循以下步骤：
 
 ```
-了解需求 → 确定模式 → 初始化结构 → 填充内容 → 验证 → 打包 → 迭代
+了解需求 → 确定模式 → 初始化结构 → 填充内容 → 验证 → 打包 → 迭代 → 评审修正
 ```
 
 ### 步骤 1：通过具体示例了解需求 (Understand Requirements)
@@ -285,11 +295,11 @@ _此处省略具体模板，因为它是说明性的示例，而非实际内容_
 - 复制 [`references/templates/00NN-requirement.md`](references/templates/00NN-requirement.md) 到落地路径
 - 填写 frontmatter + 9 章节（背景/需求画像/关键判断/备选方案/决策/依据/具体动作/影响/回溯链接）
 - 「需求画像」章节 MUST 100% 复制 `requirement_profile` 内容
-- **反向引用约定（按宿主项目决定）**：通用建议 = 依赖 `docs/decisions/` ADR 索引统一管理决策文档；本项目（EASBot agent-skills）按 §14.7 评审报告独立落档，**禁止**在 SKILL.md 末尾追加反向引用节。
+- **反向引用约定（按宿主项目决定）**：通用建议 = 依赖宿主项目的决策文档目录（如 `docs/decisions/`）统一管理决策文档；**禁止**在 SKILL.md 末尾追加反向引用节（会污染技能上下文）。
 
 **模板与规范文件**（自包含于本技能目录）：
 
-- 使用指南：[`references/templates/requirement-decision-guide.md`](references/requirement-decision-guide.md)
+- 使用指南：[`references/requirement-decision-guide.md`](references/requirement-decision-guide.md)
 - 决策模板：[`references/templates/00NN-requirement.md`](references/templates/00NN-requirement.md)
 
 **反模式**：
@@ -349,8 +359,12 @@ _此处省略具体模板，因为它是说明性的示例，而非实际内容_
 验证脚本与打包脚本的 CLI 用法、依赖策略、零外部依赖原则详见 [workflows.md](references/workflows.md) §验证流程 / §打包流程 / §核心脚本实现 节。SKILL.md 仅保留速查入口。
 
 ```bash
-# 验证技能结构
-tsx scripts/quick-validate.ts ./skills/<skill-name>
+# 校验技能（按技能分组输出，**不落档**）
+tsx scripts/quick-validate.ts ./skills/<skill-name>           # 单技能
+tsx scripts/quick-validate.ts ./skills --complete            # 多技能 + 完整模式
+
+# 评审技能（聚合 5 个扫描器 + 落档到 docs/auto_decisions/）
+tsx scripts/review.ts ./skills/<skill-name>
 
 # 打包技能
 tsx scripts/package-skill.ts ./skills/<skill-name>
@@ -366,6 +380,27 @@ tsx scripts/package-skill.ts ./skills/<skill-name>
 4. 重新验证（步骤 6）和重新打包
 
 > 详细依赖策略、CLI 参数、零外部依赖原则见 [workflows.md](references/workflows.md)。
+
+### 步骤 8：评审与修正 (Review and Fix)
+
+> **[MUST] 步骤 7 完成后 MUST 执行本步骤**——技能创建 / 演化完成不等于质量达标；未经评审的技能 MUST NOT 直接交付。
+> **[MUST] 宿主项目若已有评审规范，MUST 以宿主规范为准**；本步骤提供缺省基线与通用方法。
+
+评审执行步骤、输入检查、五维度清单、检查方法、修正正范例与报告模板详见 [review-spec.md](references/review-spec.md)。SKILL.md 仅保留速查入口：
+
+1. **R0** 入口加载：生态导航 + 本技能 + 宿主规范，判据摘录为对照表
+2. **R1** 评审输入检查：八项（判据 / 定位 / 清单 / 范围 / frontmatter / 体量 / 依赖 / 同步面）
+3. **R2** 机械预检：`quick-validate` + 体量 + 引用 + **引用安全** + **宿主耦合** + 代码块 + 占位符 + 依赖 + 格式
+4. **R3** 五维度评审：结构 ST / 内容 CN / 语义 SE / 规范 CF / 落地 AC，逐条给证据
+5. **R4** 严重度分级：P0 / P1 / P2 / P3；分歧 MUST 记录双方依据
+6. **R5** 产出报告：复制 [`templates/00NN-review.md`](references/templates/00NN-review.md) 填写后落宿主决策目录
+7. **R6** 修正与复验：按判级修复 → 复跑预检 → 回填「修正记录」→ P0 清零判定
+
+> **结论判定**：P0 = 0 且 P1 = 0 → 通过；P0 = 0 且 P1 全部豁免 → 有条件通过；P0 > 0 → 不通过。
+> **引用安全**：命中 [trusted-sources.md](references/trusted-sources.md) 豁免清单的引用**完全豁免**安全检查；白名单外禁止 `file://`、`../..` 越界、裸绝对路径。`<cwd>/...` 仅限本技能 ↔ 宿主项目，**跨技能引用 MUST 用 http/https 链接**（详见 [review-spec.md](references/review-spec.md) §6.8.2）。
+> **宿主耦合**：技能 MUST 能独立分发到任意宿主——MUST NOT 在技能内写宿主章节号 / 目录约定 / 项目名；需引用宿主文件时 MUST 用 `<cwd>/...` 占位符（详见 [review-spec.md](references/review-spec.md) §6.8.4）。
+> **落档**：宿主规范指定目录优先；无约定时 `<cwd>/docs/decisions/00NN-review-{topic}.md`。**MUST NOT** 在 `SKILL.md` 末尾追加决策记录节反向引用报告。
+> **能力边界**：技能**文件**评审用本步骤；代码变更评审用 `eas-dev-review`；立项决策用 `eas-agent-creation`。三者正交，MUST NOT 混用。
 
 ## 核心原则 (Core Principles)
 
@@ -434,7 +469,7 @@ tsx @skills/builtin/eas-skill-creator/scripts/init-skill.ts
 
 将具体程度与任务脆弱性和可变性相匹配：
 
-- **高自由度 (基于文本的指令)**: 当多种方法都有效、决策取决于上下文或启发式方法指导时使用。
+- **高自由度 (基于文本的指令)**: 当多种方法都有效，决策取决于上下文或启发式方法指导时使用。
 - **中等自由度 (带参数的伪代码或脚本)**: 当存在首选模式、某些变化可接受或配置影响行为时使用。
 - **低自由度 (特定脚本，少量参数)**: 当操作脆弱且容易出错、一致性至关重要或必须遵循特定序列时使用。
 
@@ -478,9 +513,9 @@ tsx @skills/builtin/eas-skill-creator/scripts/init-skill.ts
 
 - **纪律强化技能**：当需要确保Agent在压力下依然遵循特定实践时
 - **质量保证流程**：当需要确保关键验证步骤不被跳过时
-- **复杂多步骤工作流程**：当需要确保所有步骤都被正确执行时
+- **复杂多步骤工作流程**：当需要确保所有步骤被正确执行时
 
-这些原则基于对LLM行为的研究，可以帮助设计更有效的技能，确保它们在实际使用中被正确遵循。
+这些原则基于对LLM行为的研究，可以帮助设计出更有效的技能，确保它们在实际使用中被遵循。
 
 ## 技能创建规范 (Skill Creation Guidelines)
 
@@ -515,3 +550,17 @@ A: 根据任务的脆弱性和变化性来决定：稳定流程使用低自由�
 
 - **错误**: 使用 `@` 链接格式引用文件
 - **正确**: 使用标准 Markdown 链接 `[xxx.md](references/xxx.md)`， 必须使用相对于 skill 目录的相对路径，绝对不能使用 `@` 前缀
+
+<!-- 以下「常见错误」条目为反模式教学展示，其中的 `AGENTS.md §N` 字面量属规范禁止写法，非真实违规。自动化扫描工具应忽略本块。 -->
+
+- **错误**: 技能内写宿主章节号 / 目录约定 / 项目名（如 `按 AGENTS.md §14.5 判定`）
+- **正确**: 需求自述；确需引用宿主文件时用 `<cwd>/...` 占位符（详见 [review-spec.md](references/review-spec.md) §6.8.4）
+
+- **错误**: 技能写完直接交付，跳过评审
+- **正确**: 执行步骤 8，按 [review-spec.md](references/review-spec.md) 五维度评审并落报告，P0 清零后再交付
+
+- **错误**: 评审只跑 `quick-validate` 就下结论
+- **正确**: 校验只是结构维度的自动化部分；五维度 MUST 全跑并给证据
+
+- **错误**: 评审报告自由结构，或在 `SKILL.md` 末尾追加决策反向引用节
+- **正确**: 复制 [`templates/00NN-review.md`](references/templates/00NN-review.md) 填写，独立落宿主决策目录

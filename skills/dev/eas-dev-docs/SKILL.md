@@ -1,6 +1,6 @@
 ---
 name: eas-dev-docs
-description: 该技能应在用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档时使用。覆盖 12 类项目文档模板与通用项目文档评审清单（不绑死特定项目结构）。
+description: 该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（用 eas-knowledge-using）/ 单任务 spec（用 eas-dev-spec）。
 metadata:
   category: dev
   version: 1.0.1
@@ -19,7 +19,7 @@ metadata:
 # eas-dev-docs - 项目文档体系 (Project Documentation System)
 
 > **分类位置**：`skills/dev/`（独立 dev 分类，**不**进 `eas-skill-using` 索引）
-> **必填字段**（按 AGENTS.md §4 + `quick-validate.ts`）：`name`（hyphen-case、≤64）/ `description`（第三人称、≤1024）；扩展字段 MUST 进 `metadata:` 子键（`category` / `version` / `tags` 等）。
+> **必填字段**（按 AgentSkills 规范 + `quick-validate.ts`）：`name`（hyphen-case、≤64）/ `description`（第三人称、≤1024）；扩展字段 MUST 进 `metadata:` 子键（`category` / `version` / `tags` 等）。
 
 ---
 
@@ -30,8 +30,12 @@ metadata:
 > **范本来源说明**：
 >
 > - **适用**：TS / JS / Java / Python / Go / Rust / C++ 等任意语言；任何规模项目；任何目录结构。
-> - **不绑死**：monorepo vs 单包目录、版本号锚定段、双语 README 等**均非强制**——按项目需要 **MAY** 启用，**MUST NOT** 强制套用。
-> - **判断依据**：项目规模（< 50K LoC 单包即可）+ 团队习惯（是否需要 i18n）+ CI 需求（是否需要 bump-version 脚本）。无任何一项 → 双 README + 版本锚定段等可降级为可选。
+> - **不绑死**：monorepo vs 单包目录、版本号锚定段、双语 README 等**均非强制**——按项目需要 **MAY** 启用。
+> - **强制禁用**：以上可选结构**MUST NOT** 强制套用到所有项目；判定依据 = 项目规模（< 50K LoC 单包即可）+ 团队习惯（是否需要 i18n）+ CI 需求（是否需要 bump-version 脚本）。
+> - **判定细则**：
+>   - 项目规模 < 50K LoC 且团队无 i18n 需求 → 双 README + 版本锚定段均可降级为可选
+>   - CI 不含 `bump-version.ts` → 版本锚定段可省略（手工 bump）
+>   - 任一条件成立 → 启用对应结构；否则**MUST NOT** 套用
 >
 > **失效兜底（Fallback for Broken External Links）**：
 >
@@ -39,7 +43,10 @@ metadata:
 >
 > - 任意外链失效（github 重命名 / 私有化 / 归档）→ **降级为占位符**：将外链脚本视为「待项目实现」——参考其实现思路自行实现，或豁免该自动化。
 > - 不影响本技能主体内容：模板 / 评审维度 / 必填字段规则是**自有真值**，与外链脚本**正交**。
-> - **Agent 行为**：评审 / 生成时若外链 4xx/5xx，**MUST NOT** 中断；改用占位 + 标注「外链待恢复」。
+> - **Agent 行为**（评审 / 生成时）：
+>   - **MUST**：评审输出时若外链目标不可达，**MUST** 改用占位 + 标注「外链待恢复」；**MUST NOT** 中断评审流。
+>   - **SHOULD**：人工核对方式——Agent 在浏览器或本地缓存打开链接确认失效；本技能**不**提供自动化探测脚本（与 §5.3「不做什么」一致）。
+>   - **失效链接统一处理模板**：`⚠️ TODO: 链接 `https://github.com/houjallen/easbot/blob/main/scripts/<file>.ts` 待恢复；当前按占位处理，详见 [issue tracker]`。
 
 ---
 
@@ -197,7 +204,7 @@ metadata:
 
 > **CHANGELOG.md 不在 5 类必填清单中**——它由 [`generate-changelog.ts`](https://github.com/houjallen/easbot/blob/main/scripts/generate-changelog.ts) 在版本升级时**自动生成**（详见 [changelog.md 模板](references/templates/changelog.md)）。
 >
-> **强烈建议**：启用 Conventional Commits + `bump-version.ts` 自动化版本管理，CHANGELOG 自动产出；如果项目**未启用**自动化，则应在每次发布前**手动**按本模板生成 CHANGELOG。
+> **强烈建议**：启用 Conventional Commits + `bump-version.ts` 自动化版本管理，CHANGELOG 自动产出；如果项目**未启用**自动化，则应在每次发布前**手动**按本模板生成 CHANGELOG。版本锚定段的完整论述见 [references/templates/readme.md §固定版本段](references/templates/readme.md#%E5%AE%9A%E5%85%A8%E7%89%88%E6%9C%AC%E6%AE%B5-mandatory-top-anchor-version-section)。
 
 **反模式**：
 
@@ -280,25 +287,25 @@ metadata:
 
 ---
 
-## 3. 八项评审维度 (Review Dimensions) — 速查表
+## 3. 八项评审维度 (Review Dimensions) — 指针
 
-> **完整定义 + 一键复跑命令清单**：
-> [references/review-dimensions-details.md](references/review-dimensions-details.md)（按 AGENTS.md §14.5 维度 1 体量阈值拆出，含 8 维度 + 8 段判定 + 8 段检查命令 + 1 段完整审计策略）
+> **速查表 + 完整定义 + 一键复跑命令清单**：
+> [references/review-dimensions-details.md](references/review-dimensions-details.md)（按「主入口 < 500 行」体量阈值拆出，含 8 维度 + 8 段判定 + 8 段检查命令 + 1 段完整审计策略）
 >
-> **本节仅提供速查表**（评审前扫一眼即可定位命中维度）：
-
-| 维度               | 编号 | 通过条件摘要                                        | 严重度              |
-| ------------------ | ---- | --------------------------------------------------- | ------------------- |
-| frontmatter 完整性 | ①    | `name` / `description` 必填；扩展字段进 `metadata:` | P0                  |
-| 章节完整性         | ②    | 必填章节齐全；标题层级不跳级                        | P0 缺 / P1 跳级     |
-| 链接有效性         | ③    | 文档内链接目标存在；HTTP 4xx → P1                   | P0                  |
-| 命名一致性         | ④    | 同概念用同术语；引用规范文件名                      | P1                  |
-| 命令同步性         | ⑤    | 文档命令在 `package.json` scripts 真实存在          | P0 不存在 / P1 变更 |
-| 版本一致性         | ⑥    | 版本号与 `package.json` / `supersedes` 链一致       | P1                  |
-| i18n 一致性        | ⑦    | 双语章节结构对齐；术语保留英文                      | P0 结构 / P1 翻译   |
-| 与代码一致性       | ⑧    | API / CLI / 数据结构与代码同步                      | P0                  |
-
-> **指令强度词注**：表头 P0/P1 是**严重度**（§14.6），**不**是 MUST/SHOULD 混段；按 §13.3.1 P0 对应 MUST，P1 对应 MUST（含 MAY 豁免）。
+> **本节仅提供指针**（评审前跳到 references/ 看完整维度定义）：
+>
+> | #   | 维度               | 严重度              | references 章节 |
+> | --- | ------------------ | ------------------- | --------------- |
+> | ①   | frontmatter 完整性 | P0                  | §1 维度 ①       |
+> | ②   | 章节完整性         | P0 缺 / P1 跳级     | §2 维度 ②       |
+> | ③   | 链接有效性         | P0                  | §3 维度 ③       |
+> | ④   | 命名一致性         | P1                  | §4 维度 ④       |
+> | ⑤   | 命令同步性         | P0 不存在 / P1 变更 | §5 维度 ⑤       |
+> | ⑥   | 版本一致性         | P1                  | §6 维度 ⑥       |
+> | ⑦   | i18n 一致性        | P0 结构 / P1 翻译   | §7 维度 ⑦       |
+> | ⑧   | 与代码一致性       | P0                  | §8 维度 ⑧       |
+>
+> **指令强度词注**：表头 P0/P1 是**严重度**，**不**是 MUST/SHOULD 混段；P0 对应 MUST，P1 对应 MUST（含 MAY 豁免）。
 
 ---
 
@@ -491,9 +498,9 @@ interface ProjectMeta {
 | ❌ **SPEC 模块检查清单写成 30 条**             | 与任务列表混淆                                | ≤ 8 条 / 模块                                       |
 | ❌ ADR 与 dev-spec 混用                        | ADR 是「为什么这么选」，spec 是「必须怎么做」 | 按 `eas-planning-writer` 的 4 铁律判定              |
 | ❌ 文档只有 README 一份                        | 大项目只有 README 不够                        | 按 §2.1 矩阵，列出项目应有的全套文档                |
-| ❌ 中文 README 但标题中英混杂                  | i18n 不一致                                   | 双语版本章节结构完全对齐（§3.7）                    |
+| ❌ 中文 README 但标题中英混杂                  | i18n 不一致                                   | 双语版本章节结构完全对齐（维度 ⑦）                  |
 | ❌ 模板里硬编码 TS 特定命令                    | `pnpm build` 不适用于 Java 项目               | 用 `<pkg-manager>` 占位符，按项目元数据生成         |
-| ❌ 文档中命令在 package.json 不存在            | 命令失效，文档失去权威性                      | §3.5 命令同步性检查 + §4.4 自动审计                 |
+| ❌ 文档中命令在 package.json 不存在            | 命令失效，文档失去权威性                      | 命令同步性检查（维度 ⑤）+ 自动审计（§9.4）          |
 | ❌ ADR 不写备选方案                            | 决策失去「为什么」上下文                      | 架构型 ADR 必填备选方案（≥2 个）                    |
 | ❌ SPEC 不含评审维度 + 检查命令                | 规范文档失去可执行性                          | spec 完整闭环 6 要素（§2.4）+ 5 章节基线（§5.2）    |
 
@@ -508,7 +515,7 @@ interface ProjectMeta {
 **三大范本的共性特征（spec 文档的「范本三件套」+ 完整闭环 6 要素）**：
 
 - ✅ **规范定义**（必须 / 禁止）—— 每章含 ✅ 合规 + ❌ 违规代码示例
-- ✅ **真值源声明** —— 每节开头点明 `[<module-path>](file:///...)` 为唯一真值
+- ✅ **真值源声明** —— 每节开头点明 `[<module-path>](<relative-path>)` 为唯一真值（用相对路径或 http/https 链接；**禁止** `file://` 绝对路径）
 - ✅ **8-12 项扫描维度** —— 每项配 3 件套（命令 + 判定 + 修正模式）
 - ✅ **豁免清单** —— 明确每条豁免的依据（含 ADR 编号）
 - ✅ **模块检查清单** —— ≤ 8 条 / 模块，不是任务列表
@@ -579,5 +586,5 @@ interface ProjectMeta {
 
 ---
 
-> **决策追溯**：本技能的创建背景 / 设计决策 / 评审历史均落档于项目级决策目录（按 AGENTS.md §11），**不**在 SKILL.md 末尾列反向引用节。
-> 历史评审入口见 [docs/decisions/](https://github.com/houjallen/agent-skills/tree/main/docs/decisions) 下的 `00NN-review-*.md`（按 §14.7 / §14.10 落档规范）。
+> **决策追溯**：本技能的创建背景 / 设计决策 / 评审历史均落档于**宿主项目声明的决策目录**（宿主规范规定位置；宿主未规定时，常见为 `docs/decisions/00NN-{topic}.md`），**不**在 SKILL.md 末尾列反向引用节。
+> 评审报告按宿主规范独立落档；本文件**不**列举具体路径。

@@ -271,7 +271,9 @@ export async function initSkill(skillName: string, destPath: string, resources: 
 
   // Create SKILL.md from template
   const skillTitle = titleCaseSkillName(skillName);
-  const skillContent = skillTemplate.replace('{skill_name}', skillName).replace('{skill_title}', skillTitle);
+  // 注：模板里 {skill_name} 出现 2 次（name + tags）、{skill_title} 出现 1 次，
+  // 必须用 replaceAll（而非 replace）才能全部替换，否则 tags 行的占位符残留。
+  const skillContent = skillTemplate.replaceAll('{skill_name}', skillName).replaceAll('{skill_title}', skillTitle);
 
   const skillMdPath = path.join(skillDir, 'SKILL.md');
   try {

@@ -11,6 +11,39 @@ import JSZip from 'jszip';
 
 const MAX_SKILL_NAME_LENGTH = 64;
 
+/**
+ * 打包时跳过的目录 / 文件名（避免把 dev artifact 打进 skill 分发包）
+ *
+ * 设计要点：
+ * - .git：版本控制元数据，永远不进分发包
+ * - node_modules：第三方依赖（用户在 install 时自己装）
+ * - .DS_Store / Thumbs.db：macOS / Windows 平台遗留
+ * - dist / build / .next / .cache / .turbo：构建产物
+ * - __pycache__ / .pytest_cache / .mypy_cache：Python 缓存
+ * - .vscode / .idea：编辑器配置（用户专属，不应进 skill）
+ * - .skill：避免把之前打过的 .skill 包再嵌套
+ *
+ * 注意：未读取 .gitignore，因为 skill 仓库通常不带 .gitignore，且跨平台风格差异大。
+ */
+const IGNORED_NAMES = new Set([
+  '.git',
+  'node_modules',
+  '.DS_Store',
+  'Thumbs.db',
+  'dist',
+  'build',
+  '.next',
+  '.cache',
+  '.turbo',
+  '.parcel-cache',
+  '__pycache__',
+  '.pytest_cache',
+  '.mypy_cache',
+  '.vscode',
+  '.idea',
+  '.skill',
+]);
+
 export class SkillValidator {
   /**
    * 验证技能（类似 quick_validate.py 功能）
@@ -186,7 +219,7 @@ export class SkillPackager {
       }
 
       const stat = await fs.stat(skillPathObj);
-      if (!stat.isDirectory) {
+      if (!stat.isDirectory()) {
         return {
           success: false,
           message: `Path is not a directory: ${skillPathObj}`,
@@ -237,10 +270,11 @@ export class SkillPackager {
 
         const zip = new JSZip();
 
-        // 递归添加所有文件
+        // 递归添加所有文件（跳过 dev artifact，详见 IGNORED_NAMES 注释）
         const addToZip = async (dir: string, basePath: string = '') => {
           const dirents = await fs.readdir(dir, { withFileTypes: true });
           for (const dirent of dirents) {
+            if (IGNORED_NAMES.has(dirent.name)) continue;
             const fullPath = path.join(dir, dirent.name);
             const relPath = path.join(basePath, dirent.name).replace(/\\/g, '/'); // 确保使用正斜杠
 
