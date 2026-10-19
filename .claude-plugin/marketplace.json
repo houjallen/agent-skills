@@ -8,7 +8,12 @@
   "plugins": [
     {
       "name": "eas-agent-creation",
-      "description": "该技能应在 EASBot Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从创建到废弃的完整生命周期（Create / Evolve / Deprecate）。触发短语：创建技能、演化技能、技能组合、Bundle 管理、技能废弃。不适用：临时单文件脚本 / 一次性 prompt / 不涉及技能生命周期的纯业务任务。",
+      "description": [
+        "临时性的单次任务 / 一次性 prompt / 纯业务功能开发（与 skill 生命周期无关）",
+        "单个 skill 的内容写作 / 模板填充（请用 eas-skill-creator）",
+        "搜索市场中已有 skill（请用 eas-skill-find）",
+        "知识类问答 / 编码协助（请用对应工具 wrapper skill）"
+      ],
       "source": "./skills/builtin/eas-agent-creation",
       "category": "builtin",
       "version": "0.1.0",
@@ -41,7 +46,7 @@
     },
     {
       "name": "eas-prompt-creator",
-      "description": "该技能应在需要为 EASBot 创建、规范化或审核提示词时使用。覆盖完整的提示词分类体系（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）、规范化模板与质量控制流程。触发短语：创建提示词、写 prompt、提示词审核、提示词规范化、Agent prompt、Tool prompt、Task prompt、prompt 模板。不适用：业务需求文档 / 用户对话话术 / SKILL.md（SKILL.md 走 eas-skill-creator）。",
+      "description": "该技能应在为 EASBot 创建、规范化或审核提示词（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）时使用，覆盖 RFC 2119 边界关键字与 frontmatter 模板决策。",
       "source": "./skills/builtin/eas-prompt-creator",
       "category": "builtin",
       "version": "0.1.0",
@@ -128,6 +133,17 @@
       }
     },
     {
+      "name": "eas-dev-docs",
+      "description": "该技能应在用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档时使用。覆盖 12 类项目文档模板与通用项目文档评审清单（不绑死特定项目结构）。",
+      "source": "./skills/dev/eas-dev-docs",
+      "category": "dev",
+      "version": "0.1.0",
+      "author": {
+        "name": "houjallen",
+        "email": "houjallen@gmail.com"
+      }
+    },
+    {
       "name": "eas-dev-finish",
       "description": "该技能应在代码完成后进入收尾发布（\"合并\" / \"merge\" / \"发 PR\" / \"发布\" / \"finish\" / \"deploy\" / \"ship\"）时使用。Technique 模式：7 步收尾 checklist（测试全绿 → 评审通过 → 文档同步 → PR 创建 → merge → 部署 → 通知）。MUST 按顺序执行；任一步未完成 MUST 报错。",
       "source": "./skills/dev/eas-dev-finish",
@@ -205,17 +221,6 @@
       }
     },
     {
-      "name": "eas-dev-docs",
-      "description": "该技能应在用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档时使用。覆盖 12 类项目文档模板与通用项目文档评审清单（不绑死特定项目结构）。",
-      "source": "./skills/dev/eas-dev-docs",
-      "category": "dev",
-      "version": "1.0.1",
-      "author": {
-        "name": "houjallen",
-        "email": "houjallen@gmail.com"
-      }
-    },
-    {
       "name": "eas-chinese-writer",
       "description": "该技能应在需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。",
       "source": "./skills/tools/eas-chinese-writer",
@@ -230,6 +235,17 @@
       "name": "eas-docx",
       "description": "该技能应在 Agent 需要生成、修改或分析 Word 文档（.docx）时使用，覆盖三条路径：A-CREATE（docx-js 从零生成）/ B-EDIT（XML unpack/edit/pack 修改既有文档）/ C-ACCEPT-CHANGES（接受所有修订产出干净版）；底层栈为 docx-js + Python 助手脚本（unpack/pack/sanitize/comment/accept_changes）。触发短语：Word、docx、Word 文档、报告、合同、公文、提案、备忘录、tracked changes、review comments。不适用：PDF 输出（走 eas-pdf）/ PPT 演示（走 eas-pptx）/ Excel 表格（走 eas-xlsx）。",
       "source": "./skills/tools/eas-docx",
+      "category": "tools",
+      "version": "0.1.0",
+      "author": {
+        "name": "houjallen",
+        "email": "houjallen@gmail.com"
+      }
+    },
+    {
+      "name": "eas-knowledge-using",
+      "description": "该技能应在 Agent 或用户需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。",
+      "source": "./skills/tools/eas-knowledge-using",
       "category": "tools",
       "version": "0.1.0",
       "author": {
@@ -265,17 +281,6 @@
       "source": "./skills/tools/eas-xlsx",
       "category": "tools",
       "version": "0.1.0",
-      "author": {
-        "name": "houjallen",
-        "email": "houjallen@gmail.com"
-      }
-    },
-    {
-      "name": "eas-knowledge-using",
-      "description": "该技能应在 Agent 需要执行或解释知识库 CLI 操作（init / doctor / status / sync / index / search / forget / reset / consolidate 等）时使用，覆盖 codebase / note / memory 三个共享知识库的命令空间。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / CLI 操作知识库 / knowledge base CLI / 知识库重建。不适用：tool 已暴露的 search / ingest / recall / remember 等 op（走 tool 本体）/ 一次性脚本（用 bash）/ 单文件文档检索（走 note tool）。",
-      "source": "./skills/tools/eas-knowledge-using",
-      "category": "tools",
-      "version": "0.2.0",
       "author": {
         "name": "houjallen",
         "email": "houjallen@gmail.com"

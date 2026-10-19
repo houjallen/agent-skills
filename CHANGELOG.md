@@ -22,8 +22,6 @@ _2026-10-19_
 - **[repo]** chore: remove AGENTS.md from package.json files field ([104a1d0](https://github.com/houjallen/agent-skills/commit/104a1d0))
 - **[repo]** chore: refresh lockfiles + workspace + sub-package metadata ([7ecd5d1](https://github.com/houjallen/agent-skills/commit/7ecd5d1))
 
-
-
 ## 0.3.28
 
 _2026-09-27_
@@ -37,8 +35,6 @@ _2026-09-27_
 ### 🔧 构建/工具
 
 - **[repo]** chore: refresh lockfiles + workspace + sub-package metadata ([23c37df](https://github.com/houjallen/agent-skills/commit/23c37df))
-
-
 
 ## 0.3.27
 
@@ -54,8 +50,6 @@ _2026-09-27_
 
 - **[repo]** chore: bundle housekeeping changes (scripts / skills / config) ([184c236](https://github.com/houjallen/agent-skills/commit/184c236))
 - **[repo]** chore: bundle housekeeping changes (scripts / skills / config) ([caf45bd](https://github.com/houjallen/agent-skills/commit/caf45bd))
-
-
 
 ## 0.3.26
 
@@ -75,8 +69,6 @@ _2026-09-25_
 ### 🔧 构建/工具
 
 - **[repo]** chore: update CHANGELOG.md post prettier lint-staged ([4613b07](https://github.com/houjallen/agent-skills/commit/4613b07))
-
-
 
 ## 0.3.25
 

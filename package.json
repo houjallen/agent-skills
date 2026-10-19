@@ -56,8 +56,8 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@easbot/skills": "^0.3.28",
-    "@easbot/utils": "^0.3.28"
+    "@easbot/skills": "catalog:default",
+    "@easbot/utils": "catalog:default"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.5",

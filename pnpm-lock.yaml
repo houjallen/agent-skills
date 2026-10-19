@@ -11,6 +11,11 @@ overrides:
   '@agentclientprotocol/sdk': ^1.3.0
   '@biomejs/biome': 2.5.5
   '@types/node': ^25.9.5
+  '@easbot/llm': ^0.3.29
+  '@easbot/plugin': ^0.3.29
+  '@easbot/skills': ^0.3.29
+  '@easbot/terminal': ^0.3.29
+  '@easbot/utils': ^0.3.29
   ai: ^6.0.253
   commander: ^15.0.0
   esbuild: ^0.28.2
@@ -22,11 +27,11 @@ importers:
   .:
     dependencies:
       '@easbot/skills':
-        specifier: ^0.3.28
-        version: 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+        specifier: ^0.3.29
+        version: 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@easbot/utils':
-        specifier: ^0.3.28
-        version: 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+        specifier: ^0.3.29
+        version: 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
     devDependencies:
       '@biomejs/biome':
         specifier: 2.5.5
@@ -89,14 +94,14 @@ importers:
   skills/builtin/eas-agent-creation/scripts:
     dependencies:
       '@easbot/llm':
-        specifier: ^0.3.28
-        version: 0.3.28(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(graphql@16.14.2)(ws@8.22.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+        specifier: ^0.3.29
+        version: 0.3.29(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(graphql@16.14.2)(ws@8.22.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@easbot/plugin':
-        specifier: ^0.3.28
-        version: 0.3.28
+        specifier: ^0.3.29
+        version: 0.3.29
       '@easbot/utils':
-        specifier: ^0.3.28
-        version: 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+        specifier: ^0.3.29
+        version: 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       ai:
         specifier: ^6.0.253
         version: 6.0.292(zod@4.6.5)
@@ -114,8 +119,8 @@ importers:
         specifier: 2.5.5
         version: 2.5.5
       '@easbot/terminal':
-        specifier: ^0.3.28
-        version: 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+        specifier: ^0.3.29
+        version: 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@types/js-yaml':
         specifier: 4.0.9
         version: 4.0.9
@@ -136,6 +141,11 @@ importers:
         version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@25.9.8)(vite@8.3.1(@types/node@25.9.8)(esbuild@0.28.2)(tsx@4.23.12)(yaml@2.9.1))
 
 packages:
+
+  '@agentclientprotocol/sdk@1.9.0':
+    resolution: {integrity: sha512-saCOTPYBK1iqWqJFAYHXbg3+zCoFXyZZFoqQAwdTWkbrZZPpAETr80QOnYr2l+dzPwL0jpNhn3eDY8MoEIDbUA==}
+    peerDependencies:
+      zod: ^3.25.0 || ^4.0.0
 
   '@ai-sdk/alibaba@1.0.45':
     resolution: {integrity: sha512-xBkErp+wqJQ2EkzOQ2L6qReEWeiwyoRXKg80mrfw6zgLKDxNfMV1K1zp5rkyXHcoBiclB3n5d9lvlq1g/xPg2g==}
@@ -454,45 +464,54 @@ packages:
     resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}
     engines: {node: '>= 20.12.0'}
 
-  '@easbot/llm@0.3.28':
-    resolution: {integrity: sha512-MJ9gwEzDK6eeC1RkDu7EKjql4LZFpsq5VrdyFn4RP2p+AwZZZLDA8273c1MPHNkl37W4Ll0D87Wy+9B3yKmMKQ==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/local-model-sdk@0.3.28':
-    resolution: {integrity: sha512-vEc1tu8r9cVU7O2Vf71RSdEHNwqSmwPHOL4rHbzGN5ikHYQzalrU9rnDLI1htDwsoAxMmuQCApci3YBdnTV8MA==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/mcp@0.3.28':
-    resolution: {integrity: sha512-xg4IdjquNsXsyXM8dPjtaUCn9WqV9AKrkHN5D90NDPCAWOFlzOyZJ36k5ahct+AVL79lelTonB9RA4NHuKYjxQ==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/ollama-sdk@0.3.28':
-    resolution: {integrity: sha512-JYm65IcttD4y1PQa5kicN9I4b9yCDEJhw1eTDbm4gMaxiYN7A8AjXbu8QZ6F4px7N8AU52KR5ZUG1vzsTZPduQ==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/plugin@0.3.28':
-    resolution: {integrity: sha512-0U6p56HJ9g1DBUs9jmOJToFunSgRB/euJ92uwGcLt8XV69nDbw7UQw1in8VBCQSFA6jt2L5a85Wn07lIkMN1Rw==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/sdk@0.3.28':
-    resolution: {integrity: sha512-izVaNR+R40EBUatUdnRh7rg77hBRaz3l7JTjZo11W35egl9G84Cz4erJymnKlWZuznS4Gzeg63QgLPdrb5AfoA==}
-    engines: {node: '>=22.22.2'}
-
-  '@easbot/skills@0.3.28':
-    resolution: {integrity: sha512-/HShn+M3egAbYps+IPZL131d15+5S6J357o6wSd25zjRb3Q+vlYiYFcNYtU4HTSL45dNS3Wddbqy87JCerS6Zg==}
+  '@easbot/acp@0.3.29':
+    resolution: {integrity: sha512-OfCyCWjbJ0XdO8XUEWBeN9xLsN837yaaBuU/zFOgzlCEjfhaNwqzXN0lEtrtPHEiQqshlnhjL+y5amG9wDd02A==}
     engines: {node: '>=22.22.2'}
     hasBin: true
 
-  '@easbot/terminal@0.3.28':
-    resolution: {integrity: sha512-x+VXwVtuHg190BnKO9Upd8BBmugrIZwE0SpwPwoYYKamz6hi7ojDKfVfjZmQiwPthedbz6hHl9fWua27/ZgiDQ==}
+  '@easbot/gateway-sdk@0.3.29':
+    resolution: {integrity: sha512-PlYz9rHdnEbdPoQhrR0981uijmIonQpM630RQMy2OYsgx1IYJfisuRdQMXO8ou0basTeObZGxKB38owCV1wF3Q==}
     engines: {node: '>=22.22.2'}
 
-  '@easbot/types@0.3.28':
-    resolution: {integrity: sha512-V2M+s2NL7DN9xw4IhSXK+D0gnA84pczqM48KdBZgI9Bwo4WqnlKNHQOK+GylzeHBV2EZmYUGkhSEWkripq2Aow==}
+  '@easbot/llm@0.3.29':
+    resolution: {integrity: sha512-ve8gQQuMX9sCd0IkAFdiFi7Lmxms4kXtT3bcahxsHOXcHqx+aBeBwGZ1F/ySQzyBFbrrhCMH+QmcfQmrASqS7w==}
     engines: {node: '>=22.22.2'}
 
-  '@easbot/utils@0.3.28':
-    resolution: {integrity: sha512-XMyy/g8eHIfnJYtYTtqOLbGU3v9l/abXxEdyMftCdkFQedyZkf9e7TSsdCZmWlDQKoy+0perjxRPFNAZIKtHTw==}
+  '@easbot/local-model-sdk@0.3.29':
+    resolution: {integrity: sha512-+E2eiVELZFf+fqlUI6vbLx99pxza65IYil7S3tNS9wiunX8RxmiueXSkt1X17l3zezQ+vcLmO0kaP9GkE1/Gwg==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/mcp@0.3.29':
+    resolution: {integrity: sha512-exaF2CkHSlGnj1NTHxTmqlX7+MehRYNZqaKFro3Q0lsCpYCy68CskelvPD+ClbKAMxN9uWe33jIDhxup8Xtijw==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/ollama-sdk@0.3.29':
+    resolution: {integrity: sha512-xLRg+8RYH2VNu1MTZ5xfHrp9cFRDpalSvOohYO3kyQgroDe7hSvBn2KpI/OWxEqYvYsZXRKAgUgcp8I6wGCa4Q==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/plugin@0.3.29':
+    resolution: {integrity: sha512-mkgxpSmuPvZ67SCObahTO0HDwu+DB0rRnaWI5HFgn6HbdacdX8MaxXw4EYIy9CQJ4gGoZxOQek88B36JOA/IGQ==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/sdk@0.3.29':
+    resolution: {integrity: sha512-k32NU6PHOMxApO+qrg3OGQ6ecZgQM53XA4vt2KGUMd80NLv0Nf48sxJMPTNhd7be+9IpgKMM29+WjLUJ8phIvQ==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/skills@0.3.29':
+    resolution: {integrity: sha512-xv2YzyNjY0sPACLM291oVDw75g6PI8geNG+8ajxzW5Ve8fSLiIhF8ILYglekKe5VyGOBgSdD8mBzz7EMSbnZLA==}
+    engines: {node: '>=22.22.2'}
+    hasBin: true
+
+  '@easbot/terminal@0.3.29':
+    resolution: {integrity: sha512-qJ1k0p11gJR3Yz7mnHLPf/36CC4owU83k+gKOuP1iQxVidCdXgG5bjee78OBqkZ/OJcWWxBl3NZCWcCq70HVYw==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/types@0.3.29':
+    resolution: {integrity: sha512-ImuqxoiXUgqJ7DcdokgxaOif62qCgTuf0TTYebVpeDDLa9E7VDLfDHzOzy+u2pJuuRCKNrHnb+f1qgsstQ6Zww==}
+    engines: {node: '>=22.22.2'}
+
+  '@easbot/utils@0.3.29':
+    resolution: {integrity: sha512-UQ7u3+2iHI0fW1LXzg+bFCn6bQ+z1z70IsAUt6ihXSFY3gu/MYedQBinRatdfr6ipWwmxIE/qDQLsiGPWFQuMQ==}
     engines: {node: '>=22.22.2'}
 
   '@emnapi/runtime@1.11.3':
@@ -1173,8 +1192,8 @@ packages:
   '@simple-git/args-pathspec@1.0.4':
     resolution: {integrity: sha512-EtMX6XjRWSastG2SdkmSQByPtJ9dx/NIjnHbpQPCYt62j4RmSx5rgLTGpw0YCjF5h191gZOmBfheOT23cRSFdw==}
 
-  '@simple-git/argv-parser@1.1.1':
-    resolution: {integrity: sha512-Q9lBcfQ+VQCpQqGJFHe5yooOS5hGdLFFbJ5R+R5aDsnkPCahtn1hSkMcORX65J2Z5lxSkD0lQorMsncuBQxYUw==}
+  '@simple-git/argv-parser@2.0.1':
+    resolution: {integrity: sha512-M++IaVWrN+vYalilOHfwvT2IL3wYZtVEBQpmX6DLSOJLtxbZ+SUeIDE3IiPogzhPACLajwtxfa5rp+ZX1FczzQ==}
 
   '@smithy/core@3.35.0':
     resolution: {integrity: sha512-zRMhfkByhT2snNdr1si24vJitU6Cr9ix2MikUfWmkAgp4jrNP0GcKSP5YvwQ+TlI8AZXER5QOGJn3JsVtSD9/A==}
@@ -1518,6 +1537,10 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
+  diff@9.0.0:
+    resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
+    engines: {node: '>=0.3.1'}
+
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
@@ -1601,6 +1624,9 @@ packages:
   expect-type@1.4.0:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
+
+  expr-eval@2.0.2:
+    resolution: {integrity: sha512-4EMSHGOPSwAfBiibw3ndnP0AvjDWLsMvGOvWEZ2F96IGk0bIVdjQisOHxReSkE13mHcfbuCiXw+G4y0zv6N8Eg==}
 
   express-rate-limit@8.7.0:
     resolution: {integrity: sha512-hOwV7WOxXfjRpAM1DSJWZDXx3GhplwD8IfwuwvogD8i1Qnkgosw/H45s4ZnFAUHDAhPjlY9hLBvJhKmGMyY26g==}
@@ -1855,6 +1881,9 @@ packages:
   json-schema@0.4.0:
     resolution: {integrity: sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA==}
 
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+
   jszip@3.10.1:
     resolution: {integrity: sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==}
 
@@ -2038,6 +2067,10 @@ packages:
   node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
 
+  node-addon-api@8.9.2:
+    resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
+    engines: {node: ^18 || ^20 || >= 21}
+
   node-domexception@1.0.0:
     resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
     engines: {node: '>=10.5.0'}
@@ -2055,6 +2088,10 @@ packages:
   node-fetch@3.3.2:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
+  node-gyp-build@4.8.4:
+    resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
+    hasBin: true
 
   node-pty@1.1.0:
     resolution: {integrity: sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==}
@@ -2322,8 +2359,8 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
-  simple-git@3.36.0:
-    resolution: {integrity: sha512-cGQjLjK8bxJw4QuYT7gxHw3/IouVESbhahSsHrX97MzCL1gu2u7oy38W6L2ZIGECEfIBG4BabsWDPjBxJENv9Q==}
+  simple-git@4.0.2:
+    resolution: {integrity: sha512-l0sIsv9VrPwovKELFDBOj/lhmIcbMvxBk2B+hRhsMM4/VL3gKtuZvYnBNixVo+N/0HnqQx2cBdLvxnAbygHpqA==}
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
@@ -2408,6 +2445,22 @@ packages:
   tree-kill@1.2.2:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
+
+  tree-sitter-bash@0.25.1:
+    resolution: {integrity: sha512-7hMytuYIMoXOq24yRulgIxthE9YmggZIOHCyPTTuJcu6EU54tYD+4G39cUb28kxC6jMf/AbPfWGLQtgPTdh3xw==}
+    peerDependencies:
+      tree-sitter: ^0.25.0
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
+
+  tree-sitter-powershell@0.26.4:
+    resolution: {integrity: sha512-5RwNW/qN/cKArZY0znvTOG+OWSau7Agel5K0A8KQ5Nubw/4SyZ5KC02RKCaYcA2ur5UQ8esyxe9+6yXup2MXkw==}
+    peerDependencies:
+      tree-sitter: ^0.25.0
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
 
   ts-algebra@2.0.0:
     resolution: {integrity: sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==}
@@ -2575,6 +2628,9 @@ packages:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
     engines: {node: '>= 8'}
 
+  web-tree-sitter@0.26.13:
+    resolution: {integrity: sha512-5bUZ7vbQ1kcondet96wzP974+JfCZDeQ7bTpacICm2nnvHpa5cO0ByRsoMcAhUP+743vpkb4m0BFlVSm+Ye9VA==}
+
   webidl-conversions@3.0.1:
     resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
 
@@ -2643,6 +2699,10 @@ packages:
     resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
 
 snapshots:
+
+  '@agentclientprotocol/sdk@1.9.0(zod@4.6.5)':
+    dependencies:
+      zod: 4.6.5
 
   '@ai-sdk/alibaba@1.0.45(zod@4.6.5)':
     dependencies:
@@ -3058,7 +3118,38 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
 
-  '@easbot/llm@0.3.28(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(graphql@16.14.2)(ws@8.22.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/acp@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+    dependencies:
+      '@agentclientprotocol/sdk': 1.9.0(zod@4.6.5)
+      '@easbot/sdk': 0.3.29
+      '@easbot/terminal': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      diff: 9.0.0
+      ws: 8.22.0
+      zod: 4.6.5
+    transitivePeerDependencies:
+      - '@standard-schema/spec'
+      - '@valibot/to-json-schema'
+      - arktype
+      - bufferutil
+      - effect
+      - sury
+      - tree-sitter
+      - typebox
+      - utf-8-validate
+      - valibot
+      - zod-openapi
+      - zod-to-json-schema
+
+  '@easbot/gateway-sdk@0.3.29':
+    dependencies:
+      '@easbot/types': 0.3.29
+      commander: 15.0.0
+      events: 3.3.0
+      zod: 4.6.5
+
+  '@easbot/llm@0.3.29(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(graphql@16.14.2)(ws@8.22.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
       '@ai-sdk/alibaba': 1.0.45(zod@4.6.5)
       '@ai-sdk/amazon-bedrock': 4.0.153(zod@4.6.5)
@@ -3082,12 +3173,13 @@ snapshots:
       '@ai-sdk/vercel': 2.0.69(zod@4.6.5)
       '@ai-sdk/xai': 3.0.120(zod@4.6.5)
       '@aws-sdk/credential-providers': 3.1110.0
-      '@easbot/local-model-sdk': 0.3.28(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(zod-to-json-schema@3.25.2(zod@4.6.5))
-      '@easbot/ollama-sdk': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
-      '@easbot/plugin': 0.3.28
-      '@easbot/sdk': 0.3.28
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/acp': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/local-model-sdk': 0.3.29(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/ollama-sdk': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/plugin': 0.3.29
+      '@easbot/sdk': 0.3.29
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@openrouter/ai-sdk-provider': 2.10.0(ai@6.0.292(zod@4.6.5))(zod@4.6.5)
       ai: 6.0.292(zod@4.6.5)
       ai-gateway-provider: 3.2.0(@ai-sdk/openai-compatible@2.0.70(zod@4.6.5))(@ai-sdk/provider-utils@4.0.54(zod@4.6.5))(@ai-sdk/provider@3.0.17)(ai@6.0.292(zod@4.6.5))(zod@4.6.5)
@@ -3110,6 +3202,7 @@ snapshots:
       - graphql
       - supports-color
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
@@ -3117,14 +3210,12 @@ snapshots:
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/local-model-sdk@0.3.28(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/local-model-sdk@0.3.29(@standard-schema/spec@1.1.0)(@types/node@25.9.8)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
-      '@ai-sdk/anthropic': 3.0.110(zod@4.6.5)
-      '@ai-sdk/openai-compatible': 2.0.70(zod@4.6.5)
       '@ai-sdk/provider': 3.0.17
       '@ai-sdk/provider-utils': 4.0.54(zod@4.6.5)
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@huggingface/transformers': 4.3.0(@types/node@25.9.8)
       ai: 6.0.292(zod@4.6.5)
       onnxruntime-node: 1.30.0
@@ -3137,16 +3228,17 @@ snapshots:
       - bufferutil
       - effect
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/mcp@0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/mcp@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       '@modelcontextprotocol/sdk': 1.30.1(zod@4.6.5)
       ai: 6.0.292(zod@4.6.5)
       zod: 4.6.5
@@ -3159,18 +3251,19 @@ snapshots:
       - effect
       - supports-color
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/ollama-sdk@0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/ollama-sdk@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
       '@ai-sdk/provider': 3.0.17
       '@ai-sdk/provider-utils': 4.0.54(zod@4.6.5)
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       ai: 6.0.292(zod@4.6.5)
       zod: 4.6.5
     transitivePeerDependencies:
@@ -3180,31 +3273,32 @@ snapshots:
       - bufferutil
       - effect
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/plugin@0.3.28':
+  '@easbot/plugin@0.3.29':
     dependencies:
-      '@easbot/sdk': 0.3.28
-      '@easbot/types': 0.3.28
+      '@easbot/sdk': 0.3.29
+      '@easbot/types': 0.3.29
       zod: 4.6.5
 
-  '@easbot/sdk@0.3.28':
+  '@easbot/sdk@0.3.29':
     dependencies:
       commander: 15.0.0
       events: 3.3.0
       zod: 4.6.5
 
-  '@easbot/skills@0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/skills@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
-      '@easbot/mcp': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
-      '@easbot/terminal': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
-      simple-git: 3.36.0
+      '@easbot/mcp': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/terminal': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      simple-git: 4.0.2
       xdg-basedir: 5.1.0
       yaml: 2.9.1
       zod: 4.6.5
@@ -3217,18 +3311,20 @@ snapshots:
       - effect
       - supports-color
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/terminal@0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/terminal@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
       '@clack/prompts': 1.8.1
-      '@easbot/types': 0.3.28
-      '@easbot/utils': 0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
+      '@easbot/types': 0.3.29
+      '@easbot/utils': 0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))
       chalk: 6.0.0
+      zod: 4.6.5
     transitivePeerDependencies:
       - '@standard-schema/spec'
       - '@valibot/to-json-schema'
@@ -3236,34 +3332,44 @@ snapshots:
       - bufferutil
       - effect
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
       - zod-openapi
       - zod-to-json-schema
 
-  '@easbot/types@0.3.28':
+  '@easbot/types@0.3.29':
     dependencies:
       '@ai-sdk/provider': 3.0.17
       '@ai-sdk/provider-utils': 4.0.54(zod@4.6.5)
-      '@easbot/sdk': 0.3.28
+      '@easbot/sdk': 0.3.29
       ai: 6.0.292(zod@4.6.5)
       zod: 4.6.5
 
-  '@easbot/utils@0.3.28(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
+  '@easbot/utils@0.3.29(@standard-schema/spec@1.1.0)(zod-to-json-schema@3.25.2(zod@4.6.5))':
     dependencies:
-      '@easbot/types': 0.3.28
+      '@agentclientprotocol/sdk': 1.9.0(zod@4.6.5)
+      '@easbot/gateway-sdk': 0.3.29
+      '@easbot/plugin': 0.3.29
+      '@easbot/types': 0.3.29
       '@hono/node-server': 2.1.1(hono@4.13.9)
       '@hono/node-ws': 1.3.1(@hono/node-server@2.1.1(hono@4.13.9))(hono@4.13.9)
       '@hono/standard-validator': 0.4.0(@standard-schema/spec@1.1.0)(hono@4.13.9)
       '@hono/zod-validator': 0.9.1(hono@4.13.9)(zod@4.6.5)
       dotenv: 17.4.2
+      expr-eval: 2.0.2
       glob: 13.0.6
       gray-matter: 4.0.3
       hono: 4.13.9
       hono-openapi: 1.3.3(hono@4.13.9)(zod-to-json-schema@3.25.2(zod@4.6.5))(zod@4.6.5)
+      jsonc-parser: 3.3.1
       markdown-it: 14.3.2
+      remeda: 2.50.0
+      tree-sitter-bash: 0.25.1
+      tree-sitter-powershell: 0.26.4
       undici: 8.11.2
+      web-tree-sitter: 0.26.13
       ws: 8.22.0
       xdg-basedir: 5.1.0
       zod: 4.6.5
@@ -3274,6 +3380,7 @@ snapshots:
       - bufferutil
       - effect
       - sury
+      - tree-sitter
       - typebox
       - utf-8-validate
       - valibot
@@ -3710,7 +3817,7 @@ snapshots:
 
   '@simple-git/args-pathspec@1.0.4': {}
 
-  '@simple-git/argv-parser@1.1.1':
+  '@simple-git/argv-parser@2.0.1':
     dependencies:
       '@simple-git/args-pathspec': 1.0.4
 
@@ -4022,6 +4129,8 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
+  diff@9.0.0: {}
+
   dotenv@17.4.2: {}
 
   dunder-proto@1.0.1:
@@ -4114,6 +4223,8 @@ snapshots:
       eventsource-parser: 3.1.1
 
   expect-type@1.4.0: {}
+
+  expr-eval@2.0.2: {}
 
   express-rate-limit@8.7.0(express@5.2.1):
     dependencies:
@@ -4450,6 +4561,8 @@ snapshots:
 
   json-schema@0.4.0: {}
 
+  jsonc-parser@3.3.1: {}
+
   jszip@3.10.1:
     dependencies:
       lie: 3.3.0
@@ -4607,6 +4720,8 @@ snapshots:
 
   node-addon-api@7.1.1: {}
 
+  node-addon-api@8.9.2: {}
+
   node-domexception@1.0.0: {}
 
   node-fetch@2.7.0:
@@ -4618,6 +4733,8 @@ snapshots:
       data-uri-to-buffer: 4.0.1
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
+
+  node-gyp-build@4.8.4: {}
 
   node-pty@1.1.0:
     dependencies:
@@ -4949,12 +5066,12 @@ snapshots:
 
   siginfo@2.0.0: {}
 
-  simple-git@3.36.0:
+  simple-git@4.0.2:
     dependencies:
       '@kwsites/file-exists': 1.1.1
       '@kwsites/promise-deferred': 1.1.1
       '@simple-git/args-pathspec': 1.0.4
-      '@simple-git/argv-parser': 1.1.1
+      '@simple-git/argv-parser': 2.0.1
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
@@ -5035,6 +5152,16 @@ snapshots:
   tr46@0.0.3: {}
 
   tree-kill@1.2.2: {}
+
+  tree-sitter-bash@0.25.1:
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+
+  tree-sitter-powershell@0.26.4:
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
 
   ts-algebra@2.0.0: {}
 
@@ -5147,6 +5274,8 @@ snapshots:
   vscode-jsonrpc@8.2.1: {}
 
   web-streams-polyfill@3.3.3: {}
+
+  web-tree-sitter@0.26.13: {}
 
   webidl-conversions@3.0.1: {}
 

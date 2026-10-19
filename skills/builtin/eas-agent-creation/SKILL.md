@@ -191,14 +191,14 @@ Skill Evolved
 
 每个 Skill 必须自检以下交付项（`SkillSpecSchema.deliveryChecklist` 全部 6 项必填）：
 
-| Item             | Description             | 默认值推断 |
-| ---------------- | ----------------------- | ---------- |
-| developmentGuide | 何时用/不用、典型用法   | body 含"使用"/"When to Use"/"Quick Start" → `true` |
-| pitfallTable     | 已知坑 + 反模式         | body 含"Pitfall"/"常见错误" → `true` |
-| reviewProcess    | 准入准出清单            | body 含"Review"/"Checklist" → `true` |
+| Item             | Description             | 默认值推断                                                                                 |
+| ---------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
+| developmentGuide | 何时用/不用、典型用法   | body 含"使用"/"When to Use"/"Quick Start" → `true`                                         |
+| pitfallTable     | 已知坑 + 反模式         | body 含"Pitfall"/"常见错误" → `true`                                                       |
+| reviewProcess    | 准入准出清单            | body 含"Review"/"Checklist" → `true`                                                       |
 | deploymentGuide  | 安装/卸载/升级命令      | **默认 `false`** — 部署细节需要上下文，本技能无法自动判断（用户可在二次编辑时改为 `true`） |
-| observability    | 日志、metrics、调试入口 | body 含"Log"/"日志" → `true` |
-| scripts          | 自动化辅助脚本          | body 含`scripts/`/`npx tsx` → `true` |
+| observability    | 日志、metrics、调试入口 | body 含"Log"/"日志" → `true`                                                               |
+| scripts          | 自动化辅助脚本          | body 含`scripts/`/`npx tsx` → `true`                                                       |
 
 > **注意**：`deploymentGuide: false` 是合法默认值，**不**影响 SKILL.md 落地（仅作为下游"是否需要二次补 deployment 文档"的信号）。当 Skill 实际包含安装 / 升级 / 卸载命令时，由用户二次编辑改为 `true`。
 

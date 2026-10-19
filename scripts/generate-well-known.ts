@@ -362,6 +362,11 @@ function scanSkillFiles(skillDir: string): string[] {
 
 /**
  * 把 srcDir 整棵树复制到 outDir/skills/ 下（保留目录结构）。
+ *
+ * `dereference: true` 把所有 symlink 解析为真实文件后再拷贝，避免 Windows
+ * 普通用户权限下 cpSync 尝试重建 `node_modules/@biomejs` 这类跨包链接时
+ * 被防病毒 / OneDrive 拦截报 EPERM（operation not permitted, symlink ...）。
+ * 输出仍是物理文件，前端加载器无需关心源是 link 还是真实文件。
  */
 function copySkillsTree(srcDir: string, outDir: string): void {
   const dest = join(outDir, SKILL_BUNDLE_DIR);
@@ -373,6 +378,7 @@ function copySkillsTree(srcDir: string, outDir: string): void {
   // 过滤掉 macOS / Windows 噪声文件
   cpSync(srcDir, dest, {
     recursive: true,
+    dereference: true,
     filter: (src) => {
       const base = src.split(sep).pop() ?? '';
       return base !== '.DS_Store' && base !== 'Thumbs.db';

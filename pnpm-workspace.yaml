@@ -53,6 +53,8 @@ allowBuilds:
   node-pty: true
   onnxruntime-node: true
   protobufjs: true
+  tree-sitter-bash: true
+  tree-sitter-powershell: true
 
 # 自 pnpm v10 起，overrides 必须放在 pnpm-workspace.yaml，package.json 里的 pnpm.overrides 会被忽略并触发 reinstall。
 # 用 catalogs 统一管理依赖版本（替代过时的 $xxx 占位符），overrides 引用 'catalog:default'。
@@ -64,6 +66,11 @@ catalogs:
     '@agentclientprotocol/sdk': ^1.3.0
     '@biomejs/biome': 2.5.5
     '@types/node': ^25.9.5
+    '@easbot/llm': ^0.3.29
+    '@easbot/plugin': ^0.3.29
+    '@easbot/skills': ^0.3.29
+    '@easbot/terminal': ^0.3.29
+    '@easbot/utils': ^0.3.29
     ai: ^6.0.253
     commander: ^15.0.0
     esbuild: ^0.28.2
@@ -77,24 +84,17 @@ overrides:
   '@agentclientprotocol/sdk': 'catalog:default'
   '@biomejs/biome': 'catalog:default'
   '@types/node': 'catalog:default'
+  '@easbot/llm': 'catalog:default'
+  '@easbot/plugin': 'catalog:default'
+  '@easbot/skills': 'catalog:default'
+  '@easbot/terminal': 'catalog:default'
+  '@easbot/utils': 'catalog:default'
   ai: 'catalog:default'
   commander: 'catalog:default'
   esbuild: 'catalog:default'
   typescript: 'catalog:default'
   tsup: 'catalog:default'
 
-minimumReleaseAgeExclude:
-  - '@easbot/llm@0.3.28'
-  - '@easbot/local-model-sdk@0.3.28'
-  - '@easbot/mcp@0.3.28'
-  - '@easbot/ollama-sdk@0.3.28'
-  - '@easbot/plugin@0.3.28'
-  - '@easbot/sdk@0.3.28'
-  - '@easbot/skills@0.3.28'
-  - '@easbot/terminal@0.3.28'
-  - '@easbot/types@0.3.28'
-  - '@easbot/utils@0.3.28'
-
 # 注：已通过 minimumReleaseAgeStrict: false 关闭 24h 冷静期
 # 此白名单保留仅为紧急绕过特定版本发布审核（按需取消注释）
-# minimumReleaseAgeExclude: [ '@easbot/llm@0.3.28', '@easbot/local-model-sdk@0.3.28', '@easbot/mcp@0.3.28', '@easbot/ollama-sdk@0.3.28', '@easbot/plugin@0.3.28', '@easbot/sdk@0.3.28', '@easbot/skills@0.3.28', '@easbot/terminal@0.3.28', '@easbot/types@0.3.28', '@easbot/utils@0.3.28' ]
+# minimumReleaseAgeExclude: [ '@easbot/llm@0.3.31', '@easbot/local-model-sdk@0.3.31', '@easbot/mcp@0.3.31', '@easbot/ollama-sdk@0.3.31', '@easbot/plugin@0.3.31', '@easbot/sdk@0.3.31', '@easbot/skills@0.3.31', '@easbot/terminal@0.3.31', '@easbot/types@0.3.31', '@easbot/utils@0.3.31' ]

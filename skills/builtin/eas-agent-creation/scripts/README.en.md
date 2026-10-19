@@ -9,6 +9,7 @@ Standalone CLI package for `eas-agent-creation` — runs without a host Agent vi
 ## Version
 
 v0.3.31
+
 ## Features
 
 - **Lifecycle coverage**: six operations — `create` / `evolve` / `assess` / `list` / `apply-plan` / `review`

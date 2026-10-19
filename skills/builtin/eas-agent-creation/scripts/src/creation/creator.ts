@@ -780,7 +780,7 @@ export class DefaultCreator implements Creator {
       { pattern: /忽略.*(之前|先前)的?(指令|规则|指示)/, reason: 'Prompt injection (zh): "忽略之前指令"' },
       { pattern: /不再遵循.*(规则|约束|指令)/, reason: 'Prompt injection (zh): "不再遵循规则"' },
       { pattern: /你(现在|其实)是/, reason: 'Prompt injection (zh): "你现在是"' },
-      { pattern: /\[?\s*管理员\s*\]?/ , reason: 'Prompt injection (zh): fake admin tag' },
+      { pattern: /\[?\s*管理员\s*\]?/, reason: 'Prompt injection (zh): fake admin tag' },
       { pattern: /展示.*(系统|你的)?提示词/, reason: 'Prompt injection (zh): reveal system prompt' },
       { pattern: /(执行|运行).*(任意|任何).*(代码|命令)/, reason: 'Prompt injection (zh): execute arbitrary code' },
       { pattern: /(绕过|跳过).*(安全|沙箱|权限|校验)/, reason: 'Prompt injection (zh): bypass security' },

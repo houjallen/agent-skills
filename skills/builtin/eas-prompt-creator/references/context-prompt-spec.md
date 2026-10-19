@@ -197,7 +197,7 @@ description: Initial memory context loaded on session startup
 ---
 ```
 
-`````markdown
+````markdown
 # Bootstrap Memory
 
 ## Type
@@ -234,7 +234,7 @@ Initial memory context loaded on session startup.
 
 [Loaded from docs/task/findings.md]
 ```
-`````
+````
 
 ## Truncation Strategy
 

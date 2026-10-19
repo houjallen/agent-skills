@@ -23,7 +23,6 @@
  *   - 确保代码已推送到远程，避免版本冲突
  */
 
-/// <reference types="node" />
 import { readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -254,11 +253,7 @@ function syncReadmeVersion(filePath: string, newVersion: string, lang: ReadmeLan
     const newBlock = `${cfg.heading}\n\n${cfg.bodyLine(newVersion)}`;
 
     // 替换：保持后续内容的缩进（不剥离尾部空行）
-    const newLines = [
-      ...lines.slice(0, headingIdx),
-      ...newBlock.split('\n'),
-      ...lines.slice(endIdx),
-    ];
+    const newLines = [...lines.slice(0, headingIdx), ...newBlock.split('\n'), ...lines.slice(endIdx)];
     writeFileSync(filePath, newLines.join('\n'), 'utf-8');
 
     result = {
@@ -326,6 +321,90 @@ export function syncAllReadmes(newVersion: string): ReadmeSyncResult[] {
   return results;
 }
 
+// 仅同步 catalogs.default 段下名字以 @easbot/ 开头的条目（如 @easbot/llm）。
+// overrides 段下的 @easbot/* 全部是 'catalog:default' 引用，pnpm 会自动跟随
+// catalog，无需也不应该在这里替换——直接动它们会破坏 catalog 抽象。
+// 这里采用「兼容版本号」语义（带 ^ 前缀），与 catalog 段内其它第三方依赖（如
+// @ai-sdk/provider: ^3.0.15）的写法保持一致；pnpm 解析 ^x.y.z 时允许吃
+// 同主版本下的 patch/minor 升级，与 overrides 段的语义对齐。
+//
+// 包名字符类可包含单引号 `'` 是为了兼容 YAML 里 `@easbot/llm` 用单引号包裹的形式
+// （catalogs.default 段强制要求包名加引号）。生成时直接复用捕获到的 name 字符串，
+// 即可保留原引号风格。
+const EASBOT_CATALOG_REGEX = /^(\s+)(@easbot\/[a-z0-9-]+|'@easbot\/[a-z0-9-]+'):\s*\^?(\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?)\s*$/;
+
+interface CatalogSyncResult {
+  oldVersion: string | undefined;
+  newVersion: string;
+  updated: boolean;
+}
+
+/**
+ * 把 pnpm-workspace.yaml 的 catalogs.default 段下所有 @easbot/* 行的版本号
+ * 同步成 ^<newVersion>（兼容版本号，与同段第三方依赖保持一致）。
+ *
+ * 实现要点：
+ *   - 用极简行级正则（见上方 EASBOT_CATALOG_REGEX）做行级替换，保留缩进。
+ *   - 只动 `catalogs:` 顶下 `default:` 内的行；命中后一律写成 `<name>: ^<newVersion>`。
+ *   - 其它 catalog key（ai、typescript、tsup 等第三方依赖）一律不动。
+ *   - overrides 段不扫描——里面全是 'catalog:default' 字面量，pnpm 会自动跟 catalog 走。
+ *   - 文件不存在或没有 catalogs.default 段时静默跳过（仓库根目录以外的运行环境兜底）。
+ */
+export function syncCatalogEasbotPackages(yamlPath: string, newVersion: string): CatalogSyncResult {
+  const result: CatalogSyncResult = { oldVersion: undefined, newVersion, updated: false };
+
+  if (!existsSync(yamlPath)) {
+    return result;
+  }
+
+  const content = readFileSync(yamlPath, 'utf-8');
+  const lines = content.split('\n');
+
+  // 定位 catalogs: → default: 段的起止行（兼容顶层缩进 2 空格 + 子缩进 4 空格的 YAML 布局）
+  const catalogsIdx = lines.findIndex((line) => /^catalogs:\s*$/.test(line));
+  if (catalogsIdx < 0) return result;
+
+  const defaultIdx = lines.findIndex((line, i) => i > catalogsIdx && /^\s*default:\s*$/.test(line));
+  if (defaultIdx < 0) return result;
+
+  // 段结束 = 下一个顶级 key（行首非空、不是空格/制表符开头） / EOF / `overrides:` 之前
+  let endIdx = lines.length;
+  for (let i = defaultIdx + 1; i < lines.length; i++) {
+    const line = lines[i] ?? '';
+    if (line.length === 0) continue;
+    // 段内允许 4 空格缩进；遇到非缩进行说明已跳出 default 段
+    if (!/^\s/.test(line)) {
+      endIdx = i;
+      break;
+    }
+  }
+
+  // 段内行级替换：只命中 @easbot/* 行，保留缩进与 `^` 前缀
+  let firstOldVersion: string | undefined;
+  const newLines = lines.map((line, i) => {
+    if (i <= defaultIdx || i >= endIdx) return line;
+    const m = line.match(EASBOT_CATALOG_REGEX);
+    if (!m) return line;
+    const indent = m[1] ?? '';
+    const name = m[2] ?? '';
+    const oldVer = m[3] ?? '';
+    if (firstOldVersion === undefined) firstOldVersion = oldVer;
+    // 兼容版本号：与 catalog 段内其它第三方依赖（如 ^3.0.15）保持一致写法
+    return `${indent}${name}: ^${newVersion}`;
+  });
+
+  result.oldVersion = firstOldVersion;
+  // 只有 oldVersion 与 newVersion 不同且确实改动了行时，才视为 updated
+  if (firstOldVersion !== undefined && firstOldVersion !== newVersion) {
+    result.updated = newLines.some((l, i) => l !== lines[i]);
+    if (result.updated) {
+      writeFileSync(yamlPath, newLines.join('\n'), 'utf-8');
+    }
+  }
+
+  return result;
+}
+
 /**
  * 主函数
  */
@@ -390,22 +469,22 @@ function main(): void {
   console.log(`\n📝 同步 README 版本锚定段...`);
   const readmeResults = syncAllReadmes(newVersion);
   for (const r of readmeResults) {
-    const tagIcon =
-      r.action === 'updated'
-        ? '✏️  updated'
-        : r.action === 'inserted'
-          ? '➕ inserted'
-          : r.action === 'unchanged'
-            ? '✅ unchanged'
-            : '⏭️  skipped';
-    const verInfo =
-      r.action !== 'skipped-no-file'
-        ? r.oldVersion
-          ? ` (${r.oldVersion} → ${r.newVersion})`
-          : ` → v${r.newVersion}`
-        : '';
+    const tagIcon = r.action === 'updated' ? '✏️  updated' : r.action === 'inserted' ? '➕ inserted' : r.action === 'unchanged' ? '✅ unchanged' : '⏭️  skipped';
+    const verInfo = r.action !== 'skipped-no-file' ? (r.oldVersion ? ` (${r.oldVersion} → ${r.newVersion})` : ` → v${r.newVersion}`) : '';
     const relPath = relative(process.cwd(), r.file).replace(/\\/g, '/');
     console.log(`   ${tagIcon} ${relPath}${verInfo}`);
+  }
+
+  // 同步 pnpm-workspace.yaml 的 catalogs.default 段下 @easbot/* 行到 ^<newVersion>（兼容版本）
+  console.log(`\n📝 同步 pnpm-workspace.yaml 中 @easbot/* catalog 版本...`);
+  const catalogResult = syncCatalogEasbotPackages(join(process.cwd(), 'pnpm-workspace.yaml'), newVersion);
+  const catalogRelPath = relative(process.cwd(), 'pnpm-workspace.yaml').replace(/\\/g, '/');
+  if (catalogResult.oldVersion === undefined) {
+    console.log(`   ⏭️  ${catalogRelPath} (未命中 @easbot/* catalog 行，跳过)`);
+  } else if (catalogResult.updated) {
+    console.log(`   ✏️  ${catalogRelPath} (${catalogResult.oldVersion} → ^${catalogResult.newVersion})`);
+  } else {
+    console.log(`   ✅ ${catalogRelPath} (已是 ^${catalogResult.newVersion}，无需更新)`);
   }
 
   // 生成 CHANGELOG.md
@@ -426,11 +505,14 @@ function main(): void {
   }
 
   // 提交所有同步过的 README
-  const readmePathsToAdd = readmeResults
-    .filter((r) => r.action !== 'skipped-no-file')
-    .map((r) => relative(process.cwd(), r.file).replace(/\\/g, '/'));
+  const readmePathsToAdd = readmeResults.filter((r) => r.action !== 'skipped-no-file').map((r) => relative(process.cwd(), r.file).replace(/\\/g, '/'));
   for (const readmePath of readmePathsToAdd) {
     git(`add ${readmePath}`);
+  }
+
+  // 提交同步过的 pnpm-workspace.yaml（catalog 真正有更新才 add）
+  if (catalogResult.updated) {
+    git(`add pnpm-workspace.yaml`);
   }
 
   const commitMessage = `[auto] chore(release): easbot-skills@${newVersion}`;
@@ -446,9 +528,7 @@ function main(): void {
   console.log(`   版本: ${oldVersion} -> ${newVersion}`);
   console.log(`   Tag: ${tag}`);
   console.log(`   Commit: ${git('rev-parse --short HEAD')}`);
-  console.log(
-    `   同步的 README 数: ${readmeResults.filter((r) => r.action !== 'skipped-no-file').length} / ${readmeResults.length}`,
-  );
+  console.log(`   同步的 README 数: ${readmeResults.filter((r) => r.action !== 'skipped-no-file').length} / ${readmeResults.length}`);
   console.log(`\n推送到远程仓库:`);
   console.log(`   git push`);
   console.log(`   git push --tags`);
