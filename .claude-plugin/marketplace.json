@@ -8,12 +8,7 @@
   "plugins": [
     {
       "name": "eas-agent-creation",
-      "description": [
-        "临时性的单次任务 / 一次性 prompt / 纯业务功能开发（与 skill 生命周期无关）",
-        "单个 skill 的内容写作 / 模板填充（请用 eas-skill-creator）",
-        "搜索市场中已有 skill（请用 eas-skill-find）",
-        "知识类问答 / 编码协助（请用对应工具 wrapper skill）"
-      ],
+      "description": "该技能应在 Agent 需要按应用场景创建新技能、演化现有技能、或管理技能组合（Bundle）时使用。覆盖技能从需求捕获、模式选择（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、创建、演化（自我评估 + 计划生成 + 回滚）到废弃的全链路，含 LLM 五维度评审。触发短语：创建技能、写技能、演化技能、技能评估、技能废弃、Bundle 管理、技能组合、SKILL 评审、模式选择、skill lifecycle。不适用：临时性单次任务 / 一次性 prompt / 纯业务功能开发 / 单个 skill 的内容写作与模板填充（用 eas-skill-creator）/ 搜索市场中已有 skill（用 eas-skill-find）。",
       "source": "./skills/builtin/eas-agent-creation",
       "category": "builtin",
       "version": "0.1.0",
@@ -46,7 +41,7 @@
     },
     {
       "name": "eas-prompt-creator",
-      "description": "该技能应在为 EASBot 创建、规范化或审核提示词（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）时使用，覆盖 RFC 2119 边界关键字与 frontmatter 模板决策。",
+      "description": "该技能应在 Agent 需要创建、规范化或审核提示词（Agent / Tool / Task / Command / Mode / Session / Feature / Context 八大类型）时使用，覆盖 RFC 2119 边界关键字与 frontmatter 模板决策。",
       "source": "./skills/builtin/eas-prompt-creator",
       "category": "builtin",
       "version": "0.1.0",
@@ -57,7 +52,7 @@
     },
     {
       "name": "eas-research",
-      "description": "该技能应在用户需要做调研 / 分析 / 对比 / 查证 / 趋势预测时（\"调研 X\" / \"对比 A 和 B\" / \"为什么 Y\" / \"2025 年 Z 趋势\" / \"查一下 W\" / \"技术选型\" / \"竞品分析\" / \"市场调研\" / \"文献综述\" / \"根因调研\"）使用。覆盖商业 / 技术 / 学术 / 政策 / 趋势 / 竞品等多类场景；产出带引用、有置信度、可追溯的研究报告。不适用：实施性活动（写代码 / 修 bug） / 领域专家判断 / 简单事实速答 / 项目级决策 / 元层管理。",
+      "description": "该技能应在 Agent 收到用户调研 / 分析 / 对比 / 查证 / 趋势预测请求时（\"调研 X\" / \"对比 A 和 B\" / \"为什么 Y\" / \"2025 年 Z 趋势\" / \"查一下 W\" / \"技术选型\" / \"竞品分析\" / \"市场调研\" / \"文献综述\" / \"根因调研\"）使用。覆盖商业 / 技术 / 学术 / 政策 / 趋势 / 竞品等多类场景；产出带引用、有置信度、可追溯的研究报告。不适用：实施性活动（写代码 / 修 bug） / 领域专家判断 / 简单事实速答 / 项目级决策 / 元层管理。",
       "source": "./skills/builtin/eas-research",
       "category": "builtin",
       "version": "0.1.0",
@@ -68,7 +63,7 @@
     },
     {
       "name": "eas-skill-creator",
-      "description": "该技能应在 Agent 需要创建、验证、打包或迭代 Skill 时使用。覆盖 SKILL.md 结构规范、scripts/references/assets 资源组织、Tool Wrapper / Generator / Reviewer / Inversion / Pipeline 五大模式选择、init-skill 初始化。触发短语：创建技能、写技能、Skill Spec、frontmatter、5 大模式、init-skill、验证技能、打包技能、迭代技能。不适用：一次性 prompt / 临时记录 / 仅补 API 知识。",
+      "description": "该技能应在 Agent 需要创建、评审、验证、打包或迭代 Skill 时使用。覆盖 SKILL.md 结构规范、scripts/references/assets 资源组织、Tool Wrapper / Generator / Reviewer / Inversion / Pipeline 五大模式选择、init-skill 初始化、五维度技能评审与修正。触发短语：创建技能、写技能、评审技能、审查 SKILL.md、skill review、Skill Spec、frontmatter、5 大模式、init-skill、验证技能、打包技能、迭代技能。不适用：代码变更评审 / 一次性 prompt / 临时记录 / 仅补 API 知识。",
       "source": "./skills/builtin/eas-skill-creator",
       "category": "builtin",
       "version": "0.1.0",
@@ -90,7 +85,7 @@
     },
     {
       "name": "eas-skill-using",
-      "description": "该技能应在 Agent 不确定该加载哪个 EASBot builtin 技能、需要查看能力清单或场景映射时使用。作为 builtin 技能生态的中央导航与上下文提供者，覆盖能力索引、场景映射、决策辅助、Skill vs Agent vs Tool 概念区分。触发短语：加载哪个技能、能力清单、场景映射、技能导航、生态全景、Skill vs Tool。不适用：已指定技能名直接调用 / tools 类技能（由 description 自行匹配）/ 业务任务执行。",
+      "description": "该技能应在 Agent 需要确认该加载哪个 EASBot builtin 技能、需要查看能力清单或场景映射时使用。作为 builtin 技能生态的中央导航与上下文提供者，覆盖能力索引、场景映射、决策辅助、Skill vs Agent vs Tool 概念区分。触发短语：加载哪个技能、能力清单、场景映射、技能导航、生态全景、Skill vs Tool。不适用：已指定技能名直接调用 / tools 类技能（由 description 自行匹配）/ 业务任务执行。",
       "source": "./skills/builtin/eas-skill-using",
       "category": "builtin",
       "version": "0.1.0",
@@ -101,7 +96,7 @@
     },
     {
       "name": "eas-dev-align",
-      "description": "该技能应在用户提出新需求、新想法或新功能（\"我想做一个 X\" / \"我有个想法\" / \"先对齐\" / \"我要加个功能\"）时使用。在写代码或 spec 之前，以 3 阶段访谈对齐意图与术语，产出\"对齐笔记\"，避免下游技能基于误解的假设工作。",
+      "description": "该技能应在 Agent 收到用户提出的新需求、新想法或新功能请求时（\"我想做一个 X\" / \"我有个想法\" / \"先对齐\" / \"我要加个功能\"）使用。在写代码或 spec 之前，以 3 阶段访谈对齐意图与术语，产出\"对齐笔记\"，避免下游技能基于误解的假设工作。",
       "source": "./skills/dev/eas-dev-align",
       "category": "dev",
       "version": "0.1.0",
@@ -112,7 +107,7 @@
     },
     {
       "name": "eas-dev-design",
-      "description": "该技能应在用户要求基于 spec 设计模块架构（\"设计架构\" / \"deep modules\" / \"怎么组织\" / \"接口怎么定\" / \"模块边界\"）时使用。基于 `eas-dev-spec` 产出，按 John Ousterhout \"Deep Modules\" 哲学 + 4 个核心问题，产出包含模块图 / 接口契约 / 数据流 / 测试策略的 `design.md`。",
+      "description": "该技能应在 Agent 收到用户要求基于 spec 设计模块架构的请求时（\"设计架构\" / \"deep modules\" / \"怎么组织\" / \"接口怎么定\" / \"模块边界\"）使用。基于 `eas-dev-spec` 产出，按 John Ousterhout \"Deep Modules\" 哲学 + 4 个核心问题，产出包含模块图 / 接口契约 / 数据流 / 测试策略的 `design.md`。",
       "source": "./skills/dev/eas-dev-design",
       "category": "dev",
       "version": "0.1.0",
@@ -123,7 +118,7 @@
     },
     {
       "name": "eas-dev-diagnose",
-      "description": "该技能应在用户报告 bug / 需要诊断时（\"有 bug\" / \"调试\" / \"诊断\" / \"复现\" / \"debug\" / \"investigate\" / \"线上问题\"）使用。Technique 模式：4 阶段根因分析（复现 → 定位 → 修复 → 回归）。NEVER 跳过复现；NEVER 直接给方案；根因未明不许动手。",
+      "description": "该技能应在 Agent 收到用户报告的 bug 或诊断请求时（\"有 bug\" / \"调试\" / \"诊断\" / \"复现\" / \"debug\" / \"investigate\" / \"线上问题\"）使用。Technique 模式：4 阶段根因分析（复现 → 定位 → 修复 → 回归）。NEVER 跳过复现；NEVER 直接给方案；根因未明不许动手。",
       "source": "./skills/dev/eas-dev-diagnose",
       "category": "dev",
       "version": "0.1.0",
@@ -134,7 +129,7 @@
     },
     {
       "name": "eas-dev-docs",
-      "description": "该技能应在用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档时使用。覆盖 12 类项目文档模板与通用项目文档评审清单（不绑死特定项目结构）。",
+      "description": "该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（用 eas-knowledge-using）/ 单任务 spec（用 eas-dev-spec）。",
       "source": "./skills/dev/eas-dev-docs",
       "category": "dev",
       "version": "0.1.0",
@@ -145,7 +140,7 @@
     },
     {
       "name": "eas-dev-finish",
-      "description": "该技能应在代码完成后进入收尾发布（\"合并\" / \"merge\" / \"发 PR\" / \"发布\" / \"finish\" / \"deploy\" / \"ship\"）时使用。Technique 模式：7 步收尾 checklist（测试全绿 → 评审通过 → 文档同步 → PR 创建 → merge → 部署 → 通知）。MUST 按顺序执行；任一步未完成 MUST 报错。",
+      "description": "该技能应在 Agent 需要对已完成代码进入收尾发布时（\"合并\" / \"merge\" / \"发 PR\" / \"发布\" / \"finish\" / \"deploy\" / \"ship\"）使用。Technique 模式：7 步收尾 checklist（测试全绿 → 评审通过 → 文档同步 → PR 创建 → merge → 部署 → 通知）。MUST 按顺序执行；任一步未完成 MUST 报错。",
       "source": "./skills/dev/eas-dev-finish",
       "category": "dev",
       "version": "0.1.0",
@@ -156,7 +151,7 @@
     },
     {
       "name": "eas-dev-implement",
-      "description": "该技能应在用户要求基于 tasks.md 自动调度执行（\"按计划实现\" / \"execute\" / \"开始干\" / \"implement\" / \"自动跑任务\"）时使用。Pipeline 模式：调度单任务级 plan → tdd → review 闭环。内部委托 `eas-dev-plan` / `eas-dev-tdd` / `eas-dev-review` 完成执行，自身仅做调度与失败处理。",
+      "description": "该技能应在 Agent 收到用户要求基于 tasks.md 自动调度执行的请求时（\"按计划实现\" / \"execute\" / \"开始干\" / \"implement\" / \"自动跑任务\"）使用。Pipeline 模式：调度单任务级 plan → tdd → review 闭环。内部委托 `eas-dev-plan` / `eas-dev-tdd` / `eas-dev-review` 完成执行，自身仅做调度与失败处理。",
       "source": "./skills/dev/eas-dev-implement",
       "category": "dev",
       "version": "0.1.0",
@@ -167,7 +162,7 @@
     },
     {
       "name": "eas-dev-loop",
-      "description": "该技能应在用户明确要求\"一站式全流程\"时（\"一站式开发\" / \"全自动流程\" / \"loop\" / \"从头到尾跑一遍\"）使用。Pipeline 编排器：按顺序调用 align → spec → design → plan → implement → review → finish 全套技能，跑完整开发闭环。**默认不加载**；仅在用户**明确**要求时启用（避免 mattpocock 反模式警告\"全流程托管\"）。",
+      "description": "该技能应在 Agent 收到用户明确要求\"一站式全流程\"的请求时（\"一站式开发\" / \"全自动流程\" / \"loop\" / \"从头到尾跑一遍\"）使用。Pipeline 编排器：按顺序调用 align → spec → design → plan → implement → review → finish 全套技能，跑完整开发闭环。**默认不加载**；仅在用户**明确**要求时启用（避免 mattpocock 反模式警告\"全流程托管\"）。",
       "source": "./skills/dev/eas-dev-loop",
       "category": "dev",
       "version": "0.1.0",
@@ -178,7 +173,7 @@
     },
     {
       "name": "eas-dev-plan",
-      "description": "该技能应在用户要求基于 spec / design 拆任务（\"拆任务\" / \"写计划\" / \"排期\" / \"怎么分步\" / \"2-5 分钟颗粒度\"）时使用。基于 `eas-dev-spec` / `eas-dev-design` 产出，把工作拆为 2-5 分钟颗粒度的可执行任务列表 `tasks.md`，每个任务含 id / 标题 / 前置 / 验收步骤 / 代码路径 / 估计时间 / 风险 7 字段。",
+      "description": "该技能应在 Agent 收到用户要求基于 spec / design 拆任务的请求时（\"拆任务\" / \"写计划\" / \"排期\" / \"怎么分步\" / \"2-5 分钟颗粒度\"）使用。基于 `eas-dev-spec` / `eas-dev-design` 产出，把工作拆为 2-5 分钟颗粒度的可执行任务列表 `tasks.md`，每个任务含 id / 标题 / 前置 / 验收步骤 / 代码路径 / 估计时间 / 风险 7 字段。",
       "source": "./skills/dev/eas-dev-plan",
       "category": "dev",
       "version": "0.1.0",
@@ -189,7 +184,7 @@
     },
     {
       "name": "eas-dev-review",
-      "description": "该技能应在代码完成后、提交 PR 前调用（\"评审\" / \"code review\" / \"审查\" / \"review\" / \"PR 检查\"）时使用。基于 spec / design 产出两轴评审（标准轴 / spec 轴），按 P0/P1/P2 分级输出 `review.md`。P0 阻止提交；P1 必须修复或显式豁免；P2 后续处理。",
+      "description": "该技能应在 Agent 需要评审已完成代码、且代码即将提交 PR 前调用时（\"评审\" / \"code review\" / \"审查\" / \"review\" / \"PR 检查\"）使用。基于 spec / design 产出两轴评审（标准轴 / spec 轴），按 P0/P1/P2 分级输出 `review.md`。P0 阻止提交；P1 必须修复或显式豁免；P2 后续处理。",
       "source": "./skills/dev/eas-dev-review",
       "category": "dev",
       "version": "0.1.0",
@@ -200,7 +195,7 @@
     },
     {
       "name": "eas-dev-spec",
-      "description": "该技能应在用户要求把对齐笔记 / 草稿想法转化为可执行规格（\"基于 alignment 写 spec\" / \"把这个想法写成可执行规格\" / \"需求文档\" / \"写个 spec\"）时使用。基于 `eas-dev-align` 产出，生成包含背景 / 目标 / 接口 / 验收 / 范围外 5 章节的 `spec.md`，作为下游 `eas-dev-design` / `eas-dev-plan` / `eas-dev-review` 的契约基线。",
+      "description": "该技能应在 Agent 收到用户要求把对齐笔记 / 草稿想法转化为可执行规格的请求时（\"基于 alignment 写 spec\" / \"把这个想法写成可执行规格\" / \"需求文档\" / \"写个 spec\"）使用。基于 `eas-dev-align` 产出，生成包含背景 / 目标 / 接口 / 验收 / 范围外 5 章节的 `spec.md`，作为下游 `eas-dev-design` / `eas-dev-plan` / `eas-dev-review` 的契约基线。",
       "source": "./skills/dev/eas-dev-spec",
       "category": "dev",
       "version": "0.1.0",
@@ -211,7 +206,7 @@
     },
     {
       "name": "eas-dev-tdd",
-      "description": "该技能应在用户按 TDD 方式实现单个任务（\"TDD\" / \"红-绿-重构\" / \"写测试先行\" / \"tdd\"）时使用。基于 `eas-dev-plan` 的单个任务，严格执行红-绿-重构循环：1) 写失败测试（MUST 失败）；2) 写最小实现代码（MUST 让测试通过）；3) 重构（MUST 不破坏测试）。含测试反模式库（私有状态 / 过度 mock / 不测实现 / 测试替身等）。",
+      "description": "该技能应在 Agent 收到用户按 TDD 方式实现单个任务的要求时（\"TDD\" / \"红-绿-重构\" / \"写测试先行\" / \"tdd\"）使用。基于 `eas-dev-plan` 的单个任务，严格执行红-绿-重构循环：1) 写失败测试（MUST 失败）；2) 写最小实现代码（MUST 让测试通过）；3) 重构（MUST 不破坏测试）。含测试反模式库（私有状态 / 过度 mock / 不测实现 / 测试替身等）。",
       "source": "./skills/dev/eas-dev-tdd",
       "category": "dev",
       "version": "0.1.0",
@@ -222,7 +217,7 @@
     },
     {
       "name": "eas-chinese-writer",
-      "description": "该技能应在需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。",
+      "description": "该技能应在 Agent 需要编写中文文档、翻译英文内容到中文、或在代码中添加规范的中文注释（JSDoc）时使用。覆盖文档中文化、技术术语保留英文、JSDoc 中文注释、i18n 输出规范（中英双 key + 统一日志器）。触发短语：中文文档、中文化、翻译、JSDoc 注释、i18n、术语规范、中英混排。不适用：纯英文文档 / 用户对话话术 / 营销文案。",
       "source": "./skills/tools/eas-chinese-writer",
       "category": "tools",
       "version": "0.1.0",
@@ -244,7 +239,7 @@
     },
     {
       "name": "eas-knowledge-using",
-      "description": "该技能应在 Agent 或用户需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。",
+      "description": "该技能应在 Agent 需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。不适用：纯业务代码编写 / 不涉及 CLI 的知识库概念问答。",
       "source": "./skills/tools/eas-knowledge-using",
       "category": "tools",
       "version": "0.1.0",
@@ -255,7 +250,7 @@
     },
     {
       "name": "eas-pdf",
-      "description": "该技能应在视觉品质与设计识别度成为 PDF 输出的关键诉求时使用，覆盖三条路径：CREATE（从零生成报告 / 提案 / 简历等成品 PDF）、FILL（向既有 PDF 填写表单字段而不改动版式）、REFORMAT（将已有 Markdown / 文本 / PDF 解析后套用设计 token 重新排版）。触发短语：PDF、PDF 生成、设计驱动、报告、提案、简历、作品集、学术文档、模板、make a PDF、beautiful PDF。不适用：纯数据 PDF（走 eas-xlsx 转 CSV）/ Word 文档（走 eas-docx）/ PPT 演示（走 eas-pptx）。",
+      "description": "该技能应在 Agent 需要生成 PDF 且视觉品质与设计识别度成为关键诉求时使用，覆盖三条路径：CREATE（从零生成报告 / 提案 / 简历等成品 PDF）、FILL（向既有 PDF 填写表单字段而不改动版式）、REFORMAT（将已有 Markdown / 文本 / PDF 解析后套用设计 token 重新排版）。触发短语：PDF、PDF 生成、设计驱动、报告、提案、简历、作品集、学术文档、模板、make a PDF、beautiful PDF。不适用：纯数据 PDF（走 eas-xlsx 转 CSV）/ Word 文档（走 eas-docx）/ PPT 演示（走 eas-pptx）。",
       "source": "./skills/tools/eas-pdf",
       "category": "tools",
       "version": "0.1.0",

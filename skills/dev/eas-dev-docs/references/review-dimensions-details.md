@@ -1,6 +1,6 @@
 # 八项评审维度详解 (Eight Review Dimensions)
 
-> **来源**：本节原为 `eas-dev-docs/SKILL.md` §3 + §4（评审维度 + 可执行检查清单）；按 AGENTS.md §14.5 维度 1 "`< 500 行`" 阈值（如 SKILL.md 体量仍 > 500 行）下沉到 references。
+> **来源**：本节原为 `eas-dev-docs/SKILL.md` §3 + §4（评审维度 + 可执行检查清单）；按「主入口 < 500 行」体量阈值（如 SKILL.md 体量仍 > 500 行）下沉到 references。
 >
 > **加载时机**：用户明确要求"文档评审 / 8 项维度 / 检查清单 / 跑 §命令"时 **MUST** 加载；编写文档时按需选 1-2 项加载。
 
@@ -12,14 +12,14 @@
 | -------------------- | ------------------------------------------------------ | ----------------------------- |
 | 1 frontmatter 完整性 | name / description 必填；扩展字段进 `metadata:`        | P0                            |
 | 2 章节完整性         | 必填章节齐全；标题层级不跳级                           | P0 缺 / P1 跳级               |
-| 3 链接有效性         | 文档内链接目标存在（相对路径 / `file://`）             | P0 链路断 / P1 HTTP 404       |
+| 3 链接有效性         | 文档内链接目标存在（相对路径 / http/https）            | P0 链路断 / P1 HTTP 404       |
 | 4 命名一致性         | 同概念用同术语；引用规范文件名                         | P1                            |
 | 5 命令同步性         | 文档中命令在 `package.json` scripts 等真实存在         | P0 不存在 / P1 行为变更       |
 | 6 版本一致性         | 版本号与 `package.json` / 当前 ADR `supersedes` 链一致 | P1                            |
 | 7 i18n 一致性        | 双语文档章节结构一致；术语保留英文                     | P0 结构不一致 / P1 翻译未同步 |
 | 8 与代码一致性       | API / CLI / 数据结构与代码同步                         | P0                            |
 
-> **指令强度词注**：以上 P0/P1 是**严重度标注**（§14.5/§14.6），**不**是 MUST/SHOULD 混段；按 §13.3.1 关键词体系 P0 对应 **MUST**，P1 对应 **MUST / SHOULD MAY 豁免**。
+> **指令强度词注**：以上 P0/P1 是**严重度标注**，**不**是 MUST/SHOULD 混段；P0 对应 **MUST**，P1 对应 **MUST / SHOULD MAY 豁免**。
 
 ---
 
@@ -31,7 +31,7 @@
 - ✅ `description`（第三人称"该技能应在…时使用"、≤ 1024 字符）必填
 - ✅ 扩展字段进 `metadata:` 子键（`category` / `version` / `tags`）—— **MUST NOT** 平铺顶层
 - ❌ 缺 `name` 或 `description` → P0
-- ❌ 顶层平铺扩展字段 → P0（违反 AGENTS.md §4.1 + `quick-validate.ts`）
+- ❌ 顶层平铺扩展字段 → P0（违反 AgentSkills frontmatter 规范 + `quick-validate.ts`）
 
 ### 检查命令（一键复跑）
 
@@ -88,11 +88,11 @@ rg "^(#+)\s+.*" docs/ --type md -r '$1' | sort | uniq -c
 ### 判定（量化）
 
 - ✅ 文档内链接目标存在
-- ✅ 跨文档引用使用相对路径或 `file://` 协议
+- ✅ 跨文档引用使用相对路径或 http/https 链接
 - ✅ 失效链接已标注 `⚠️ TODO 修复`（与 issue tracker 关联）
 - ❌ 链接到不存在文件（`rg` 输出非空）→ P0
 - ❌ HTTP 链接 4xx/5xx（`curl -I` 返回错误）→ P1
-- ❌ 链接含 `@` 前缀（如 `@references/xxx.md`）→ P0（违反 §13.4）
+- ❌ 链接含 `@` 前缀（如 `@references/xxx.md`）→ P0（违反「禁止 `@` 路径引用」）
 
 ### 检查命令
 
@@ -130,14 +130,14 @@ rg --type md "\b(模块|组件|包)\b" docs/ | sort | uniq -c | sort -rn
 
 ## 5. 维度 ⑤ 命令同步性 (Command Sync)
 
-> **指令强度词注**：本节"必须同步更新文档"按 §13.3.1 关键词体系属 **MUST** 范畴（非 MUST/SHOULD 混段）。
+> **指令强度词注**：本节"必须同步更新文档"属 **MUST** 范畴（非 MUST/SHOULD 混段）。
 
 ### 判定（量化）
 
 - ✅ 文档中所有命令在 `package.json` scripts 或 Makefile / build.gradle 等真实存在
 - ✅ 命令执行结果与文档描述一致
 - ❌ 文档写命令但脚本里找不到（`grep "<cmd>:" package.json` 非零退出）→ P1
-- ❌ 命令存在但行为变更 → **MUST** 同步更新文档（P0，§13.3.1）
+- ❌ 命令存在但行为变更 → **MUST** 同步更新文档（P0）
 
 ### 检查命令
 
@@ -182,7 +182,7 @@ rg "^supersedes:" docs/decisions/ --type md -n
 
 - ✅ 主语言文档 + 关键翻译版本一致
 - ✅ 同一文件不混用语言（如同一段两个版本语言混杂）
-- ✅ 技术术语保留英文（按 AGENTS.md §13.2）
+- ✅ 技术术语保留英文（按「专有名词保留英文」要求）
 - ✅ 翻译版本与原版**同章节结构**（`diff` 抓取 `^#+` 行应输出空）
 - ❌ 主语言文档更新但翻译未同步（`git diff` 跨版本差异）→ P1
 - ❌ 章节结构不一致（`diff <(grep "^#+" README.md) <(grep "^#+" README.en.md)` 非空）→ P0

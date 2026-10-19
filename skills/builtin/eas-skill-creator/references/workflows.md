@@ -113,7 +113,7 @@ tsx scripts/package-skill.ts ./skills/<skill-name>
 > | ----------- | ------------------------------- | --------------------------------- |
 > | §1 入口检查 | 待审对象是否就绪、范围是否明确  | 提交 PR 时附 description          |
 > | §2 结构检查 | 文件结构 / frontmatter / 必填节 | `SKILL.md` 存在；frontmatter 完整 |
-> | §3 语义检查 | 指令强度 / 概念边界 / 无歧义    | MUST / SHOULD 按 §13.3 使用       |
+> | §3 语义检查 | 指令强度 / 概念边界 / 无歧义    | MUST / SHOULD 分级使用            |
 > | §4 规范检查 | 命名 / 链接 / 代码块 / 中英混排 | 无 `@` 路径引用                   |
 > | §5 出口检查 | 产出报告 / 闭环动作             | 输出结构化 JSON                   |
 >
@@ -122,11 +122,15 @@ tsx scripts/package-skill.ts ./skills/<skill-name>
 > ```json
 > {
 >   "passed": true | false,
+>   "verdict": "通过" | "有条件通过" | "不通过",
 >   "failed": ["C-001", "C-005"],
 >   "severity": ["P0", "P1"],
+>   "exemptions": [{ "id": "C-005", "reason": "豁免理由" }],
 >   "comments": { "C-001": "缺 frontmatter" }
 > }
 > ```
+>
+> > **严重度取值 MUST 用 P0~P3**（与 [skill-spec.md](skill-spec.md) §4.3 / [review-spec.md](review-spec.md) §8.1 一致），MUST NOT 混用 `critical` / `high` / `medium` / `low`。
 
 ### Inversion 流程 (Inversion Process)
 
