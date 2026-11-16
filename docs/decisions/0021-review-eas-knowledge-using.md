@@ -6,10 +6,10 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/tools/eas-knowledge-using (SKILL.md + references/{codebase,note,memory}.md)
 status: 通过（P0 = 0，P1 = 1 已修复，P2 = 0，P3 = 0）
 related:
-  - [AGENTS.md §11 决策文档与规划持久化](../../AGENTS.md)
-  - [AGENTS.md §14 评审规范](../../AGENTS.md)
-  - [eas-skill-creator/scripts/quick-validate.ts](../../skills/builtin/eas-skill-creator/scripts/quick-validate.ts)
-  - [eas-knowledge-using/SKILL.md](../../skills/tools/eas-knowledge-using/SKILL.md)
+  - '[AGENTS.md §11 决策文档与规划持久化](../../AGENTS.md)'
+  - '[AGENTS.md §14 评审规范](../../AGENTS.md)'
+  - '[eas-skill-creator/scripts/quick-validate.ts](../../skills/builtin/eas-skill-creator/scripts/quick-validate.ts)'
+  - '[eas-knowledge-using/SKILL.md](../../skills/tools/eas-knowledge-using/SKILL.md)'
 ---
 
 # 评审报告：eas-knowledge-using 单技能评审（2026-09-25）

@@ -6,18 +6,18 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-agent-creation (SKILL.md + references/* + scripts/**)
 status: 不通过（P0 = 6，P1 = 7，P2 = 5，P3 = 2；本轮走完整 5 维度扫描 + 文档-实现一致性核对）
 related:
-  - [AGENTS.md §14 评审规范](../../../AGENTS.md)
-  - [AGENTS.md §4 SKILL.md 规约](../../../AGENTS.md)
-  - [AGENTS.md §13 提示词规范](../../../AGENTS.md)
-  - [eas-skill-creator/references/skill-spec.md](../../builtin/eas-skill-creator/references/skill-spec.md)
-  - [eas-skill-creator/scripts/quick-validate.ts](../../builtin/eas-skill-creator/scripts/quick-validate.ts)
-  - [eas-agent-creation/SKILL.md](../../builtin/eas-agent-creation/SKILL.md)
-  - [eas-agent-creation/references/cli.md](../../builtin/eas-agent-creation/references/cli.md)
-  - [eas-agent-creation/references/skill-spec.md](../../builtin/eas-agent-creation/references/skill-spec.md)
-  - [eas-agent-creation/references/modes.md](../../builtin/eas-agent-creation/references/modes.md)
-  - [eas-agent-creation/references/validation.md](../../builtin/eas-agent-creation/references/validation.md)
-  - [eas-agent-creation/references/evolution.md](../../builtin/eas-agent-creation/references/evolution.md)
-  - [docs/decisions/0023-review-eas-agent-creation.md](./0023-review-eas-agent-creation.md)（上一轮 CLI 入口修订评审）
+  - '[AGENTS.md §14 评审规范](../../../AGENTS.md)'
+  - '[AGENTS.md §4 SKILL.md 规约](../../../AGENTS.md)'
+  - '[AGENTS.md §13 提示词规范](../../../AGENTS.md)'
+  - '[eas-skill-creator/references/skill-spec.md](../../builtin/eas-skill-creator/references/skill-spec.md)'
+  - '[eas-skill-creator/scripts/quick-validate.ts](../../builtin/eas-skill-creator/scripts/quick-validate.ts)'
+  - '[eas-agent-creation/SKILL.md](../../builtin/eas-agent-creation/SKILL.md)'
+  - '[eas-agent-creation/references/cli.md](../../builtin/eas-agent-creation/references/cli.md)'
+  - '[eas-agent-creation/references/skill-spec.md](../../builtin/eas-agent-creation/references/skill-spec.md)'
+  - '[eas-agent-creation/references/modes.md](../../builtin/eas-agent-creation/references/modes.md)'
+  - '[eas-agent-creation/references/validation.md](../../builtin/eas-agent-creation/references/validation.md)'
+  - '[eas-agent-creation/references/evolution.md](../../builtin/eas-agent-creation/references/evolution.md)'
+  - '[docs/decisions/0023-review-eas-agent-creation.md](./0023-review-eas-agent-creation.md)（上一轮 CLI 入口修订评审）'
 ---
 
 # 评审报告：eas-agent-creation 完整全面评审（2026-09-26）

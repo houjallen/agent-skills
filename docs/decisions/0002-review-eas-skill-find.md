@@ -6,8 +6,8 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-skill-find (SKILL.md + references/)
 status: 通过（P0 = 0，P1 = 3 已修复，P2 = 1 已处理）
 related:
-  - [AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)
-  - [AGENTS.md §14 评审规范](../AGENTS.md)
+  - '[AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)'
+  - '[AGENTS.md §14 评审规范](../AGENTS.md)'
 ---
 
 # 评审报告：eas-skill-find 单技能评审（2026-08-03）

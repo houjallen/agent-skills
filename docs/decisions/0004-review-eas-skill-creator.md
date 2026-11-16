@@ -6,11 +6,11 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-skill-creator (SKILL.md + references/skill-spec.md + references/workflows.md + 3 个 type-definition 文件)
 status: 通过（P0 = 0，三轮 P1 = 8 + 11 + 10 项 + 1 P2 项 全部修复）
 related:
-  - [AGENTS.md §4 SKILL.md 规约](../AGENTS.md)
-  - [AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)
-  - [AGENTS.md §14 评审规范](../AGENTS.md)
-  - [0003-review-eas-skill-creator.md](./0003-review-eas-skill-creator.md)（2026-08-03 上轮评审）
-  - [0005-archive-skill-creation-guide.md](./0005-archive-skill-creation-guide.md)（2026-08-08 废弃决策）
+  - '[AGENTS.md §4 SKILL.md 规约](../AGENTS.md)'
+  - '[AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)'
+  - '[AGENTS.md §14 评审规范](../AGENTS.md)'
+  - '[0003-review-eas-skill-creator.md](./0003-review-eas-skill-creator.md)（2026-08-03 上轮评审）'
+  - '[0005-archive-skill-creation-guide.md](./0005-archive-skill-creation-guide.md)（2026-08-08 废弃决策）'
 changelog:
   - 2026-08-08 round-1: §8「步骤规范 vs Checklist 规范」扩展 + F1/F2/F3 修复（详见 §修复记录）
   - 2026-08-08 round-2: 主技能 SKILL.md frontmatter 按 AgentSkills 规范补齐 6 字段（compatibility 暂放 metadata）+ 第二轮五维度评审 P1 = 11 项全部修复（详见 §第二轮评审 2026-08-08）

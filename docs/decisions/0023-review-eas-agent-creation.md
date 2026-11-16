@@ -6,12 +6,12 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-agent-creation (SKILL.md §实现 + 新增 references/cli.md)
 status: 通过（P0 = 0，P1 = 0，P2 = 0，P3 = 0；本轮为定向修订评审，不做完整 5 维度扫描）
 related:
-  - [AGENTS.md §14 评审规范](../../AGENTS.md)
-  - [AGENTS.md §6.2 技能演化流程](../../AGENTS.md)
-  - [AGENTS.md §11 决策文档与规划持久化](../../AGENTS.md)
-  - [eas-skill-creator/scripts/quick-validate.ts](../../skills/builtin/eas-skill-creator/scripts/quick-validate.ts)
-  - [eas-agent-creation/SKILL.md](../../skills/builtin/eas-agent-creation/SKILL.md)
-  - [eas-agent-creation/references/cli.md](../../skills/builtin/eas-agent-creation/references/cli.md)（本轮新增）
+  - '[AGENTS.md §14 评审规范](../../AGENTS.md)'
+  - '[AGENTS.md §6.2 技能演化流程](../../AGENTS.md)'
+  - '[AGENTS.md §11 决策文档与规划持久化](../../AGENTS.md)'
+  - '[eas-skill-creator/scripts/quick-validate.ts](../../skills/builtin/eas-skill-creator/scripts/quick-validate.ts)'
+  - '[eas-agent-creation/SKILL.md](../../skills/builtin/eas-agent-creation/SKILL.md)'
+  - '[eas-agent-creation/references/cli.md](../../skills/builtin/eas-agent-creation/references/cli.md)（本轮新增）'
 ---
 
 # 评审报告：eas-agent-creation CLI 入口修订（2026-09-26）

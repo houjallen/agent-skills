@@ -6,9 +6,9 @@ status: 已批准
 reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-skill-creator/references/skill-creation-guide.md
 related:
-  - [AGENTS.md §4 SKILL.md 规约](../AGENTS.md)
-  - [AGENTS.md §6.3 技能废弃流程](../AGENTS.md)
-  - [0004-review-eas-skill-creator.md](./0004-review-eas-skill-creator.md)
+  - '[AGENTS.md §4 SKILL.md 规约](../AGENTS.md)'
+  - '[AGENTS.md §6.3 技能废弃流程](../AGENTS.md)'
+  - '[0004-review-eas-skill-creator.md](./0004-review-eas-skill-creator.md)'
 ---
 
 # 决策：废弃 `skill-creation-guide.md`

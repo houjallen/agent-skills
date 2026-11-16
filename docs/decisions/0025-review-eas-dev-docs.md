@@ -6,12 +6,12 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/dev/eas-dev-docs (SKILL.md + references/*/**)
 status: 有条件通过（修复后 P0 = 0；P1 = 7 按排序在后续 PR 处理；P2 = 5 / P3 = 3 后续 PR）
 related:
-  - [AGENTS.md §14 评审规范](../../../AGENTS.md)
-  - [AGENTS.md §4 SKILL.md 规约](../../../AGENTS.md)
-  - [AGENTS.md §13 提示词规范](../../../AGENTS.md)
-  - [eas-skill-creator/references/skill-spec.md](../../builtin/eas-skill-creator/references/skill-spec.md)
-  - [eas-skill-creator/scripts/quick-validate.ts](../../builtin/eas-skill-creator/scripts/quick-validate.ts)
-  - [eas-dev-docs/SKILL.md](../../dev/eas-dev-docs/SKILL.md)
+  - '[AGENTS.md §14 评审规范](../../../AGENTS.md)'
+  - '[AGENTS.md §4 SKILL.md 规约](../../../AGENTS.md)'
+  - '[AGENTS.md §13 提示词规范](../../../AGENTS.md)'
+  - '[eas-skill-creator/references/skill-spec.md](../../builtin/eas-skill-creator/references/skill-spec.md)'
+  - '[eas-skill-creator/scripts/quick-validate.ts](../../builtin/eas-skill-creator/scripts/quick-validate.ts)'
+  - '[eas-dev-docs/SKILL.md](../../dev/eas-dev-docs/SKILL.md)'
 ---
 
 # 评审报告：eas-dev-docs 完整全面评审（2026-10-18 → 2026-10-19 修复）

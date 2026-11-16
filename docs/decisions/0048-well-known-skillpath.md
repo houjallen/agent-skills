@@ -9,9 +9,9 @@ scope:
   - docs/schemas/agent-skills/index.v1.json
   - docs/schemas/agent-skills/validate-v1.cjs
 related:
-  - [AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)
-  - [scripts/generate-well-known.ts](../../scripts/generate-well-known.ts)（IndexSkill.skillPath）
-  - [docs/schemas/agent-skills/index.v1.json](./index.v1.json)（v1 schema 镜像）
+  - '[AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)'
+  - '[scripts/generate-well-known.ts](../../scripts/generate-well-known.ts)（IndexSkill.skillPath）'
+  - '[docs/schemas/agent-skills/index.v1.json](./index.v1.json)（v1 schema 镜像）'
 ---
 
 # ADR 0048：.well-known/agent-skills index v1 新增 skillPath 字段（2026-08-04）

@@ -251,10 +251,22 @@ async function fixAllDocNames() {
 
 /**
  * 生成 docs/README.md 的目录结构
+ *
+ * ⚠️ **不覆盖已存在的 `docs/README.md`** —— 该文件是**手写的文档中心索引**
+ * （含决策日志导航表），自动生成会把它覆盖成机械的目录树。
  */
 async function generateDocsIndex() {
   const docsDir = path.join(process.cwd(), 'docs');
   const readmePath = path.join(docsDir, 'README.md');
+
+  const readmeExists = await fs
+    .access(readmePath)
+    .then(() => true)
+    .catch(() => false);
+  if (readmeExists) {
+    console.log('⏭️  docs/README.md already exists, skipping generation');
+    return;
+  }
 
   // 获取所有目录（排除一些系统或日志目录）
   const excludedDirs = ['node_modules', '.git', '.vscode', '.idea', 'logs', 'temp', 'tmp', 'cache', 'dist', 'build'];

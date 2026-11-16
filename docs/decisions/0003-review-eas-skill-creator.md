@@ -6,10 +6,10 @@ reviewer: Agent (Trae IDE · MiniMax-M3)
 scope: skills/builtin/eas-skill-creator (SKILL.md + references/ + scripts/)
 status: 通过修复中（P0 = 1，P1 = 3 全部修复，P2 = 2 部分撤回）
 related:
-  - [AGENTS.md §4 SKILL.md 规约](../AGENTS.md)
-  - [AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)
-  - [AGENTS.md §14 评审规范](../AGENTS.md)
-  - [0002-review-eas-skill-find.md](./0002-review-eas-skill-find.md)（首次发现本类污染的复盘文档）
+  - '[AGENTS.md §4 SKILL.md 规约](../AGENTS.md)'
+  - '[AGENTS.md §11 决策文档与规划持久化](../AGENTS.md)'
+  - '[AGENTS.md §14 评审规范](../AGENTS.md)'
+  - '[0002-review-eas-skill-find.md](./0002-review-eas-skill-find.md)（首次发现本类污染的复盘文档）'
 ---
 
 # 评审报告：eas-skill-creator 反向引用规范评审（2026-08-03）
