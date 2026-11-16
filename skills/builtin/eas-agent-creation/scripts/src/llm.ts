@@ -1,37 +1,35 @@
 /**
  * Creation LLM - Creation 工具的 LLM 封装
  *
- * 设计依据：对标 @easbot/memory 的 src/llm.ts
+ * 设计依据：对标 @easbot/memory / @easbot/buddy 的 src/llm.ts（`@easbot/llm` v0.4 模型层契约）
  *
  * 职责：
- * - 封装 `languageLlm`（LanguageModel）用于 skill 评审（"模型评审"）
- * - 与 `@easbot/llm` 的 bootstrapLlm + setAdapterRegistry 对接
- * - 模块级单例：必须先调 Llm.init() 才能用 reviewSkill()
+ * - 声明 `language` 模型标识（skill 评审用）—— 归一 / 兜底 / 实例化全在 `@easbot/llm` 内部闭环
+ * - 模块级单例：必须先 init() 才能用 reviewSkill()
  *
  * 用法：
- *   await Llm.init();                  // 从 .easbot/easbot.json 顶层 LLMConfig 读 languageLlm
+ *   await Llm.ensureInitialized();   // CLI / host 入口：读顶层 easbot.json 的 `model` 字段
  *   const result = await Llm.reviewSkill(name, md, { temperature: 0.3, topP: 0.9, variant: 'reviewer' });
  *
- * 配置读取：
- *   1) <cwd>/.easbot/easbot.json 的顶层 language_model 字段（用户显式配置）
- *   2) 回退到 mock fallback（不阻塞 CLI，但 reviewSkill 会报 "languageLlm not configured"）
+ * 配置读取（由 `Llm.ensureInitialized()` 完成）：
+ *   1) `<cwd>/.easbot/easbot.json`（+ 全局 `~/.config/easbot/easbot.json`）顶层 `model` 字段
+ *   2) 未配置 → 只声明 undefined（不阻塞 CLI），reviewSkill 报 "language model is not configured"
  */
 
 import { generateText } from 'ai';
-import type { LanguageModel } from 'ai';
-import { Log } from '@easbot/utils';
-import { ProviderTransform, Provider } from '@easbot/llm';
-import type { ILLM, ILLMInitConfig, ILLMCapabilities } from '@easbot/llm';
+import { Log, errorMeta } from '@easbot/utils';
+import { Config, ModelManager, Provider, ProviderTransform, resolveLanguageModel } from '@easbot/llm';
+import type { ILLM, ILLMInitConfig, ILLMCapabilities, LanguageModelRef } from '@easbot/llm';
 
 /**
  * LLM 模型集合配置
  *
- * 公开类型与 `@easbot/llm` `ILLMModels.languageLlm` 保持一致,使用 AI SDK 的 `LanguageModel`。
- * 实际 `@easbot/llm` bootstrapLlm 注入的永远是 `LanguageModelV3` 实例,
- * 所以内部访问 `.provider`/`.modelId` 时会按 `LanguageModelV3` 取。
+ * 每个字段是**模型标识**（`'provider/model'` 字符串 / `{providerId, modelId}` 对象 / SDK 实例）——
+ * 应用层只负责声明「我用什么模型」，归一 / 兜底 / 实例化全在 `@easbot/llm` 内部闭环。
  */
 export interface LlmModels {
-  languageLlm?: LanguageModel;
+  /** 语言模型标识（skill 评审入口） */
+  language?: LanguageModelRef;
 }
 
 /**
@@ -43,9 +41,22 @@ export interface LlmInitConfig extends ILLMInitConfig {
   };
 }
 
-type LlmState = Required<Pick<LlmInitConfig, 'models'>> & {
+type LlmState = {
+  /** 声明过的模型标识（不是 SDK 实例） */
+  models: LlmModels;
   options: NonNullable<LlmInitConfig['options']>;
 };
+
+/**
+ * 把模型标识渲染成可读文本（日志 / 错误信息用）
+ */
+export function formatModelRef(ref?: LanguageModelRef): string {
+  if (ref === undefined) return '(not configured)';
+  if (typeof ref === 'string') return ref;
+  if ('providerId' in ref && 'modelId' in ref) return `${ref.providerId}/${ref.modelId}`;
+  // SDK 实例形态
+  return `${ref.provider}/${ref.modelId}`;
+}
 
 /**
  * reviewSkill 的运行时选项（运行时覆盖 init 时配置的默认值）
@@ -164,16 +175,21 @@ export namespace Llm {
 
   /**
    * 初始化 LLM 命名空间（idempotent）
+   *
+   * 由 CLI / host 入口（`ensureLlmInitialized()`）或测试直接调用；
+   * 只声明模型标识，实例化留给 `@easbot/llm`。
    */
   export function init(config: ILLMInitConfig): void {
     if (isInitialized()) return;
     const extendedConfig = config as LlmInitConfig;
     state = {
-      models: extendedConfig.models,
+      models: (extendedConfig.models ?? {}) as LlmModels,
       options: extendedConfig.options ?? {},
     };
+    // 声明到 llm 的模型管理器 —— 归一 / 兜底 / 实例化由 llm 内部闭环
+    ModelManager.declare(state.models);
     log.debug('Llm initialized', {
-      languageConfigured: !!extendedConfig.models.languageLlm,
+      languageConfigured: !!state.models.language,
     });
   }
 
@@ -186,28 +202,54 @@ export namespace Llm {
 
   /**
    * 重置 Llm 状态（仅供测试隔离使用）
+   *
+   * Llm 是模块级单例，单测在 case 间切换 mock 模型时必须重置，
+   * 否则前一个 case 声明的模型标识会残留到下一个 case。
    */
   export function reset(): void {
     state = null;
+    ModelManager.reset();
   }
 
   /**
-   * 获取当前能力信息
+   * 获取当前能力信息 —— 「配了就有，没配置就没有」
    */
   export function capabilities(): ILLMCapabilities {
     if (!state) {
-      return { languageLlm: false };
+      return { language: false };
     }
     return {
-      languageLlm: !!state.models.languageLlm,
+      language: state.models.language !== undefined,
     };
   }
 
   /**
-   * 获取已注入的 language model（供 status/doctor 展示）
+   * 获取已声明的 language 模型标识（供 status/doctor / 日志展示）
+   *
+   * 返回的是**模型标识**（`'provider/model'` 字符串 / 标识对象 / SDK 实例），
+   * 不是 SDK 实例 —— 实例化由 `@easbot/llm` 内部完成。
    */
-  export function getLanguageLlm(): LanguageModel | undefined {
-    return state?.models.languageLlm;
+  export function getLanguage(): LanguageModelRef | undefined {
+    return state?.models.language;
+  }
+
+  /**
+   * 幂等初始化：读顶层 `easbot.json` 的 `model` 字段作为 language 模型标识。
+   *
+   * 「包级保证」—— CLI（`src/cli.ts`）与 host（`src/tool.ts` 的 assess / review 分支）
+   * 都调本函数：无论由谁派发、调用几次，模型标识都只声明一次。
+   *
+   * fail-silent：配置读取失败 → warn 后保持未初始化（`create` / `list` 等
+   * 不依赖 LLM 的操作不受影响；`review` 会显式报 "language model is not configured"）。
+   */
+  export async function ensureInitialized(): Promise<void> {
+    if (isInitialized()) return;
+    try {
+      const cfg = await Config.get();
+      init({ models: { language: cfg.model } });
+    } catch (err) {
+      log.warn('Llm init failed; LLM review will be unavailable', { error: errorMeta(err) });
+    }
   }
 
   const getState = (): LlmState => {
@@ -216,7 +258,7 @@ export namespace Llm {
   };
 
   /**
-   * 用 languageLlm 评审一个 skill（SKILL.md）
+   * 用 language 模型评审一个 skill（SKILL.md）
    *
    * 评审维度：
    *   - description 清晰度（0-10）
@@ -225,6 +267,8 @@ export namespace Llm {
    *   - examples 覆盖度（good/bad）
    *   - 可移植性（platforms / tools）
    *
+   * 模型实例由 `@easbot/llm` 的 `resolveLanguageModel()` 归一后拿到（应用层不持有实例）。
+   *
    * @param skillName - 技能名
    * @param skillMarkdown - SKILL.md 完整文本
    * @param options - 运行时 LLM 参数（覆盖 init 时配置的默认值）
@@ -232,14 +276,14 @@ export namespace Llm {
    */
   export async function reviewSkill(skillName: string, skillMarkdown: string, options: ReviewSkillOptions = {}): Promise<SkillReview> {
     const current = getState();
-    const model = current.models.languageLlm;
-    if (!model) {
-      throw new Error('languageLlm model is not configured. Run `Llm.init()` first or set language_model in .easbot/easbot.json');
+    const target = current.models.language;
+    if (!target) {
+      throw new Error('language model is not configured. Set `model` in .easbot/easbot.json or call Llm.init({ models: { language } }) first.');
     }
-    // `@easbot/llm` bootstrapLlm 注入的是 LanguageModelV3/V2 实例,
-    // 通过 in 操作符 narrow 到实例分支后再读 .provider / .modelId
-    if (typeof model === 'string') {
-      throw new Error('languageLlm must be a LanguageModel instance, not a string id');
+    // 归一 / 兜底 / 实例化统一走 `@easbot/llm`（应用层只声明标识，不持有实例）
+    const model = await resolveLanguageModel(target);
+    if (!model) {
+      throw new Error(`failed to resolve language model: ${formatModelRef(target)}`);
     }
     const providerId = model.provider;
     const modelId = model.modelId;
@@ -283,8 +327,8 @@ Return exactly this shape (no extra fields, no markdown fences):
 \`\`\``;
 
     try {
-      // 从已注入的 languageLlm(AI SDK LanguageModel 实例)反推出 Provider.Model 元数据:
-      //   - model.provider 是 @easbot/llm bootstrapLlm 时写入的 providerId(如 "anthropic")
+      // 从解析出的 LanguageModel 实例反推 Provider.Model 元数据:
+      //   - model.provider 是 providerId(如 "anthropic")
       //   - model.modelId 是 Provider.Model.id(如 "claude-3-5-sonnet-20240620")
       // 然后让 ProviderTransform.providerOptions 查元数据生成 provider-specific 选项
       const providerModel = await Provider.getModel(providerId, modelId);
@@ -338,6 +382,9 @@ Return exactly this shape (no extra fields, no markdown fences):
 }
 
 /**
- * Llm 作为 ILLM 的视图（用于 `@easbot/llm` bootstrapLlm 的强类型接收）。
+ * Llm 作为 ILLM 的视图（宿主 / 其他包按统一契约注入模型标识时用）。
+ *
+ * namespace 不支持 `implements`，这里用 `as ILLM` 做编译期结构断言：
+ * Llm 缺方法或签名不符时 TS 立刻报错（无需 `as unknown` 绕过）。
  */
 export const llm: ILLM = Llm as ILLM;

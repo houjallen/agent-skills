@@ -235,9 +235,9 @@ async function main(): Promise<void> {
   const remaining = stripGlobalOptions(args);
 
   await Instance.init(cwd).then(async () => {
-    // **第六步（a）**：bootstrapLlm —— 从 .easbot/easbot.json 读 language_model
-    // 失败时降级到 mock（不阻塞 CLI）；日志级别受 --log-level 控制（P2-11）
-    await bootstrapLanguageLlm(cwd, { logLevel: globalOpts.logLevel });
+    // **第六步（a）**：bootstrapLanguageModel —— 从 .easbot/easbot.json 读 `model` 声明 language 模型
+    // 失败时只 warn（不阻塞 CLI）；日志级别受 --log-level 控制（P2-11）
+    await bootstrapLanguageModel({ logLevel: globalOpts.logLevel });
 
     // **第六步（b）**：通过 toolArgsSchema 校验 argv，调 toolDefinition.execute
     const code = await runOp(remaining);
@@ -248,19 +248,18 @@ async function main(): Promise<void> {
 }
 
 /**
- * bootstrapLlm —— 注入 languageLlm 用于"模型评审"。
+ * bootstrapLanguageModel —— 声明 language 模型标识，供 `review` / `assess` 的 LLM 评审使用。
  *
- * 参照 @easbot/memory 的独立 CLI 模式：
- *   1) setAdapterRegistry：把 Global/Instance 适配给 LLM bootstrapLlm
- *   2) bootstrapLlm({ target: llm, cwd, language: true })
- *      不传 subConfigPath → 由 @easbot/llm 用默认 easbot.json 路径解析模型配置
- *   3) 失败时 log.warn 但不 throw（CLI 继续，reviewSkill 会显式报"未配置"）
+ * 参照 @easbot/memory 的独立 CLI 模式（v0.4 `@easbot/llm` 模型层契约）：
+ *   1) setAdapterRegistry：把本技能的 Global / Instance 适配给 `@easbot/llm`
+ *      （`Config.get()` 需要 global + instance provider）
+ *   2) `Llm.ensureInitialized()`：读顶层 `easbot.json` 的 `model` 字段并声明给
+ *      `ModelManager`；归一 / 兜底 / 实例化由 `@easbot/llm` 内部闭环
+ *   3) 失败时只 warn（CLI 继续），review 会显式报 "language model is not configured"
  */
-async function bootstrapLanguageLlm(cwd: string, opts: { logLevel: GlobalLogOptions['logLevel'] }): Promise<void> {
-  // P1-4：bootstrapLlm 在网络不通时可能无限挂起。加 60 秒超时，超时后降级到 mock（不影响 CLI 主流程）。
-  const BOOTSTRAP_TIMEOUT_MS = 60_000;
+async function bootstrapLanguageModel(opts: { logLevel: GlobalLogOptions['logLevel'] }): Promise<void> {
   try {
-    const [{ bootstrapLlm, setAdapterRegistry }, { Global: GlobalNs }, { Instance: InstanceNs }, { Llm, llm }] = await Promise.all([
+    const [{ setAdapterRegistry }, { Global: GlobalNs }, { Instance: InstanceNs }, { Llm, formatModelRef }] = await Promise.all([
       import('@easbot/llm'),
       import('./global'),
       import('./project/instance'),
@@ -289,42 +288,17 @@ async function bootstrapLanguageLlm(cwd: string, opts: { logLevel: GlobalLogOpti
       },
     });
 
-    const bootstrapPromise = bootstrapLlm({
-      target: llm,
-      cwd,
-      language: true,
-    });
-    const timeoutPromise = new Promise<never>((_, reject) => {
-      const timer = setTimeout(() => reject(new Error(`bootstrap timed out after ${BOOTSTRAP_TIMEOUT_MS}ms`)), BOOTSTRAP_TIMEOUT_MS);
-      // 让 timer 不阻塞进程退出
-      timer.unref?.();
-    });
-    const result = await Promise.race([bootstrapPromise, timeoutPromise]);
+    await Llm.ensureInitialized();
 
-    // P2-11：bootstrap 结果不再用 console.log 无条件输出。
+    // P2-11：模型注入结果不再用 console.log 无条件输出。
     //   - DEBUG 模式 → 输出到 stderr（开发调试）
     //   - 其他级别 → 完全静默
     if (opts.logLevel === 'DEBUG') {
-      process.stderr.write(
-        `[llm] bootstrap: ${JSON.stringify({
-          language: result.loaded.language,
-          hasFallback: result.hasFallback,
-          source: result.sources.language,
-        })}\n`,
-      );
+      process.stderr.write(`[llm] language model: ${formatModelRef(Llm.getLanguage())}\n`);
     }
   } catch (err) {
-    // bootstrap 失败 → 强制 reset Llm 状态，确保 review 路径走
-    // "languageLlm model is not configured" 友好降级（exit 2），而不是
-    // 触发生成路径里的 lazy require('path') 把整个进程搞挂。
-    try {
-      const { Llm } = await import('./llm');
-      Llm.reset();
-    } catch {
-      // ignore — Llm 都不存在时无需 reset
-    }
-    // bootstrap 失败始终报 warn（影响 reviewSkill 可用性，是用户需要知道的）
-    process.stderr.write(`[llm] bootstrap failed; reviewSkill will be unavailable — ${err instanceof Error ? err.message : String(err)}\n`);
+    // 注入失败不阻塞 CLI：review 走 "language model is not configured" 友好降级（exit 2）
+    process.stderr.write(`[llm] bootstrap failed; review will be unavailable — ${err instanceof Error ? err.message : String(err)}\n`);
   }
 }
 
@@ -350,47 +324,60 @@ async function runOp(argv: string[]): Promise<number> {
   const { Instance } = await import('./project/instance');
   const z = await import('zod');
 
-  // P2-4：互斥检查（--args 与 --op/<op> 互斥 — cli.md §概述 已声明但代码未强制）
-  const hasArgs = argv.some((a) => a === '--args' || a?.startsWith('--args='));
-  const hasOpFlag = argv.some((a) => a === '--op' || a?.startsWith('--op='));
-  const hasPositionalOp = argv.some((a) => !a.startsWith('--'));
-  if (hasArgs && (hasOpFlag || hasPositionalOp)) {
+  // 1) 单遍扫描 argv，提取 op / --args JSON，并识别「真正的 positional op」。
+  //
+  // 关键：flag 的 value 不是 positional token —— 必须按 schema 跳过 value，
+  // 否则 `--op create --requirement "..."` 会把 "create" / "..." 误判为 positional
+  // （boolean flag 不消费 value，array/string flag 消费下一个 token）。
+  let opFromFlag: string | undefined;
+  let jsonArgs: string | undefined;
+  const positionalTokens: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!arg) continue;
+
+    if (arg === '--op') {
+      opFromFlag = argv[++i];
+    } else if (arg.startsWith('--op=')) {
+      opFromFlag = arg.slice('--op='.length);
+    } else if (arg === '--args') {
+      jsonArgs = argv[++i];
+    } else if (arg.startsWith('--args=')) {
+      jsonArgs = arg.slice('--args='.length);
+    } else if (arg.startsWith('--')) {
+      // 其它 flag：按 schema 判定是否消费下一个 token
+      const fieldSchema = toolDefinition.args[arg.slice(2)];
+      if (fieldSchema) {
+        const unwrapped = (fieldSchema as any)._def?.innerType ?? fieldSchema;
+        const isBoolean = (unwrapped as any)._def?.typeName === 'ZodBoolean' || unwrapped instanceof z.ZodBoolean;
+        if (!isBoolean) {
+          const next = argv[i + 1];
+          if (next !== undefined && !next.startsWith('--')) i++;
+        }
+      }
+    } else {
+      positionalTokens.push(arg);
+    }
+  }
+
+  // 2) P2-4：互斥检查（--args 与 --op/<op> 互斥 — cli.md §概述 已声明但代码未强制）
+  if (jsonArgs !== undefined && (opFromFlag !== undefined || positionalTokens.length > 0)) {
     process.stderr.write('Error: --args is mutually exclusive with --op/<op>\n');
     return 2;
   }
-  if (hasOpFlag && hasPositionalOp) {
+  if (opFromFlag !== undefined && positionalTokens.length > 0) {
     process.stderr.write('Error: --op is mutually exclusive with positional <op>\n');
     return 2;
   }
 
-  // 1) 提取 op 和可选的 --args JSON
-  let op: string | undefined;
-  let jsonArgs: string | undefined;
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
-    if (arg === '--op' && i + 1 < argv.length) {
-      op = argv[++i];
-    } else if (arg?.startsWith('--op=')) {
-      op = arg.slice('--op='.length);
-    } else if (arg === '--args' && i + 1 < argv.length) {
-      jsonArgs = argv[++i];
-    } else if (arg?.startsWith('--args=')) {
-      jsonArgs = arg.slice('--args='.length);
-    }
-  }
-
-  // 第一个非 flag token 作为 op（友好 CLI 风格）
-  if (!op) {
-    const firstNonFlag = argv.find((a) => !a.startsWith('--'));
-    if (firstNonFlag) op = firstNonFlag;
-  }
-
-  if (!op) {
+  // 第一个 positional token 作为 op（友好 CLI 风格）；--args 形态下 op 来自 JSON 的 operation 字段
+  const op = opFromFlag ?? positionalTokens[0];
+  if (!op && jsonArgs === undefined) {
     process.stderr.write('Error: operation is required (use --op <op> or pass <op> as first arg)\n');
     return 2;
   }
 
-  // 2) 拼装 args：用 tool.ts 暴露的真实可执行 schema 做字段类型转换
+  // 3) 拼装 args：用 tool.ts 暴露的真实可执行 schema 做字段类型转换
   const raw: Record<string, unknown> = { operation: op };
 
   if (jsonArgs !== undefined) {
@@ -459,7 +446,7 @@ async function runOp(argv: string[]): Promise<number> {
     }
   }
 
-  // 3) 用 tool.ts 的真实 schema 校验 / 转换（处理 enum、min(10)、array of string 等）
+  // 4) 用 tool.ts 的真实 schema 校验 / 转换（处理 enum、min(10)、array of string 等）
   // 注：toolDefinition.execute 内部用 operationSchema（discriminated union），
   // 这里为了对齐也用同一个 schema，让 TS 在 runOperation 分支里能 narrow 必填字段
   let parsedArgs: Record<string, unknown>;
@@ -472,7 +459,7 @@ async function runOp(argv: string[]): Promise<number> {
     return 2;
   }
 
-  // 4) 构造 ToolContext（对齐 host 调用形态）
+  // 5) 构造 ToolContext（对齐 host 调用形态）
   const ctx = {
     sessionId: `cli-${Date.now()}`,
     messageId: `msg-${Date.now()}`,
@@ -488,7 +475,7 @@ async function runOp(argv: string[]): Promise<number> {
     },
   };
 
-  // 5) 调 toolDefinition.execute —— 与 host / @easbot/llm 注入后行为完全一致
+  // 6) 调 toolDefinition.execute —— 与 host / @easbot/llm 注入后行为完全一致
   // 注：ToolDefinition.execute 是可选的，必须先判空
   try {
     if (!toolDefinition.execute) {

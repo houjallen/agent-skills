@@ -83,7 +83,7 @@ export namespace CreationError {
   export const ReviewFailed = NamedError.create(
     'CreationReviewFailedError',
     z.object({
-      code: z.enum(['skill-name-missing', 'skill-md-not-found', 'language-llm-not-configured', 'llm-invoke-failed']),
+      code: z.enum(['skill-name-missing', 'skill-md-not-found', 'language-model-not-configured', 'llm-invoke-failed']),
       message: z.string(),
       skillName: z.string().optional(),
       skillPath: z.string().optional(),

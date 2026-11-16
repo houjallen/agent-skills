@@ -22,7 +22,7 @@
  * 真实执行链路：
  *   node dist/cli.mjs <op> [--key value ...] [--cwd <wt>]
  *     → cli.ts main()
- *       → loadEnv + Global.init + Log.init + Instance.init + bootstrapLanguageLlm
+ *       → loadEnv + Global.init + Log.init + Instance.init + bootstrapLanguageModel
  *         → runOp → toolDefinition.execute → operationSchema.parse → runOperation
  *           → Creation.create / assess / list / applyPlan / ...
  */
@@ -214,6 +214,19 @@ describe('eas-agent-creation CLI: create', () => {
   it('create via --op 显式 + 友好 flag 风格', () => {
     const r = cli(worktree, '--op', 'create', '--requirement', 'Build an inversion skill that clarifies tech stack before generating code');
     expect(r.exitCode).toBe(0);
+  });
+
+  it('--args 与 --op 互斥 (exit 2)', () => {
+    const argsJson = JSON.stringify({ operation: 'create', requirement: 'Build a pipeline skill that runs lint then test sequentially' });
+    const r = cli(worktree, '--args', argsJson, '--op', 'create');
+    expect(r.exitCode).toBe(2);
+    expect(r.stdout + r.stderr).toMatch(/mutually exclusive/i);
+  });
+
+  it('--op 与 positional <op> 互斥 (exit 2)', () => {
+    const r = cli(worktree, '--op', 'create', 'list');
+    expect(r.exitCode).toBe(2);
+    expect(r.stdout + r.stderr).toMatch(/mutually exclusive/i);
   });
 });
 
@@ -430,16 +443,16 @@ describe('eas-agent-creation CLI: review', () => {
     expect(r.stdout + r.stderr).toMatch(/SKILL.md not found/i);
   });
 
-  it('review 对真实存在的 skill 但未配置 languageLlm 返回友好错误 (exit 2)', () => {
+  it('review 对真实存在的 skill 但未配置 language 模型 返回友好错误 (exit 2)', () => {
     // 先 create 一个 skill（不需要 LLM，只走 generation）
     cli(worktree, 'create', '--requirement', 'Build a tool wrapper skill for axios HTTP library');
     const skillName = findFirstSkillName(worktree);
     expect(skillName).toBeDefined();
 
     const r = cli(worktree, 'review', '--skillName', skillName!);
-    // languageLlm 未配置 → exit 2（用户错误），不是系统错误 3
+    // language 模型未配置 → exit 2（用户错误），不是系统错误 3
     expect(r.exitCode).toBe(2);
-    expect(r.stdout + r.stderr).toMatch(/languageLlm not configured|not configured/i);
+    expect(r.stdout + r.stderr).toMatch(/language model is not configured/i);
   });
 
   it('review 接受 --temperature / --topP / --variant（即使 LLM 未配置）', () => {
@@ -450,7 +463,7 @@ describe('eas-agent-creation CLI: review', () => {
     const r = cli(worktree, 'review', '--skillName', skillName!, '--temperature', '0.3', '--topP', '0.95', '--variant', 'reviewer-strict');
     // exit 2（LLM 未配置），但 schema 接受所有 flag
     expect(r.exitCode).toBe(2);
-    expect(r.stdout + r.stderr).toMatch(/languageLlm not configured/i);
+    expect(r.stdout + r.stderr).toMatch(/language model is not configured/i);
   });
 });
 
@@ -501,7 +514,7 @@ describe('eas-agent-creation CLI: 全局选项', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('eas-agent-creation CLI: 端到端完整链路', () => {
-  it('create → list → assess → review (友好降级到 languageLlm 错误)', () => {
+  it('create → list → assess → review (友好降级到 language 模型未配置错误)', () => {
     const worktree = makeWorktree();
     try {
       // 1. create
@@ -524,7 +537,7 @@ describe('eas-agent-creation CLI: 端到端完整链路', () => {
       expect(skillName).toBeDefined();
       const reviewR = cli(worktree, 'review', '--skillName', skillName!);
       expect(reviewR.exitCode).toBe(2);
-      expect(reviewR.stdout + reviewR.stderr).toMatch(/languageLlm not configured/i);
+      expect(reviewR.stdout + reviewR.stderr).toMatch(/language model is not configured/i);
 
       // 5. evolve dry-run 不报错
       const evolveR = cli(worktree, 'evolve', '--dryRun');

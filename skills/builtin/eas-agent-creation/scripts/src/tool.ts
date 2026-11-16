@@ -201,12 +201,14 @@ export async function runOperation(params: z.infer<typeof operationSchema>, ctx?
     case 'assess': {
       const assessment = await Creation.assess({ windowDays: params.windowDays });
 
-      // 附带：模型评审（如果 Llm 已 init 且 workspace 里有 skills）
+      // 附带：模型评审（如果 language 模型已声明且 workspace 里有 skills）
       // P1-4：直接复用 Creation.state 的内存 SkillSpec（避免重复读盘 + 与创建路径漂移）
       let reviews: unknown;
       try {
         const { Llm } = await import('./llm');
-        if (Llm.isInitialized() && Llm.getLanguageLlm() && assessment.capabilities.length > 0) {
+        // 包级保证：host / CLI 都从这里初始化（幂等），未配置时不阻塞主流程
+        await Llm.ensureInitialized();
+        if (Llm.getLanguage() && assessment.capabilities.length > 0) {
           const skillsState = await Creation.state();
           const reviewResults = [];
           for (const cap of assessment.capabilities) {
@@ -286,10 +288,12 @@ export async function runOperation(params: z.infer<typeof operationSchema>, ctx?
       }
 
       const { Llm } = await import('./llm');
-      if (!Llm.isInitialized() || !Llm.getLanguageLlm()) {
+      // 包级保证：host / CLI 都从这里初始化（幂等）
+      await Llm.ensureInitialized();
+      if (!Llm.getLanguage()) {
         throw new CreationError.ReviewFailed({
-          code: 'language-llm-not-configured',
-          message: 'languageLlm not configured. Set language_model in .easbot/easbot.json or call Llm.init() before invoking review.',
+          code: 'language-model-not-configured',
+          message: 'language model is not configured. Set `model` in .easbot/easbot.json (e.g. "anthropic/claude-3-5-sonnet-20240620") before invoking review.',
           skillName,
           exitCode: 2,
         });

@@ -9,6 +9,7 @@
 ## 版本
 
 v0.3.37
+
 ## 特性
 
 - **生命周期管理**:覆盖技能 `create` / `evolve` / `assess` / `list` / `apply-plan` / `review` 六个操作
@@ -106,14 +107,14 @@ const result = await generateText({
 
 ## 6 个操作 (Operations)
 
-| 操作         | 用途                                                                 | 关键参数                                                                                        |
-| ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `create`     | 根据需求生成新 skill(由 `Creator` + 模式模板拼装)                    | `--requirement`(≥10 字符)、`--hints <csv>`、`--scope project\|global`                           |
-| `evolve`     | 跑演化引擎(试运行 / 正式执行)                                        | `--dryRun`(boolean flag)                                                                        |
-| `assess`     | 自检 skill 能力与弱点,顺带调 `Llm.reviewSkill`(已注入时)             | `--windowDays <1-90>`                                                                           |
-| `list`       | 列出已注册 skill                                                     | `--mode <tool-wrapper\|generator\|reviewer\|inversion\|pipeline>`、`--limit`、`--offset`        |
-| `apply-plan` | 应用已生成的演化计划(需人工审批)                                     | `--planId <id>`、`--approvedBy <id>`                                                            |
-| `review`     | LLM 评审 skill,基于 `.easbot/easbot.json` 顶层 `language_model` 配置 | `--skillName <name>`、`--temperature` / `--topP` / `--topK` / `--maxOutputTokens` / `--variant` |
+| 操作         | 用途                                                        | 关键参数                                                                                        |
+| ------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `create`     | 根据需求生成新 skill(由 `Creator` + 模式模板拼装)           | `--requirement`(≥10 字符)、`--hints <csv>`、`--scope project\|global`                           |
+| `evolve`     | 跑演化引擎(试运行 / 正式执行)                               | `--dryRun`(boolean flag)                                                                        |
+| `assess`     | 自检 skill 能力与弱点,顺带调 `Llm.reviewSkill`(已注入时)    | `--windowDays <1-90>`                                                                           |
+| `list`       | 列出已注册 skill                                            | `--mode <tool-wrapper\|generator\|reviewer\|inversion\|pipeline>`、`--limit`、`--offset`        |
+| `apply-plan` | 应用已生成的演化计划(需人工审批)                            | `--planId <id>`、`--approvedBy <id>`                                                            |
+| `review`     | LLM 评审 skill,基于 `.easbot/easbot.json` 顶层 `model` 配置 | `--skillName <name>`、`--temperature` / `--topP` / `--topK` / `--maxOutputTokens` / `--variant` |
 
 > 详细 CLI 入口 / 全局选项 / flag 转换规则 / 落盘路径 / 故障排查见 [`../references/cli.md`](../references/cli.md)。
 
@@ -168,7 +169,7 @@ pnpm publish:npm
 
 ```
 src/
-├── cli.ts                 # standalone CLI 入口(loadEnv → Global.init → Log.init → Instance.init → bootstrapLlm → runOp)
+├── cli.ts                 # standalone CLI 入口(loadEnv → Global.init → Log.init → Instance.init → bootstrapLanguageModel → runOp)
 ├── tool.ts                # operationSchema + toolDefinition + runOperation(三态共用)
 ├── tool.txt               # tool description 模板(供 llm bindTools 注入系统消息)
 ├── llm.ts                 # Llm 命名空间(reviewSkill + REVIEW_SYSTEM_PROMPT)

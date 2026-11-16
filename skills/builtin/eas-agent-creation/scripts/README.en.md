@@ -9,6 +9,7 @@ Standalone CLI package for `eas-agent-creation` — runs without a host Agent vi
 ## Version
 
 v0.3.37
+
 ## Features
 
 - **Lifecycle coverage**: six operations — `create` / `evolve` / `assess` / `list` / `apply-plan` / `review`
@@ -113,7 +114,7 @@ const result = await generateText({
 | `assess`     | Self-assess skills; also calls `Llm.reviewSkill` when LLM is ready   | `--windowDays <1-90>`                                                                           |
 | `list`       | List registered skills                                               | `--mode <tool-wrapper\|generator\|reviewer\|inversion\|pipeline>`, `--limit`, `--offset`        |
 | `apply-plan` | Apply a previously produced evolution plan (requires approval)       | `--planId <id>`, `--approvedBy <id>`                                                            |
-| `review`     | LLM-based skill review via `.easbot/easbot.json` `language_model`    | `--skillName <name>`, `--temperature` / `--topP` / `--topK` / `--maxOutputTokens` / `--variant` |
+| `review`     | LLM-based skill review via `.easbot/easbot.json` top-level `model`   | `--skillName <name>`, `--temperature` / `--topP` / `--topK` / `--maxOutputTokens` / `--variant` |
 
 > Full CLI entry / global options / flag coercion rules / storage paths / troubleshooting → see [`../references/cli.md`](../references/cli.md).
 
@@ -170,7 +171,7 @@ pnpm publish:npm
 
 ```
 src/
-├── cli.ts                 # Standalone CLI entry (loadEnv → Global.init → Log.init → Instance.init → bootstrapLlm → runOp)
+├── cli.ts                 # Standalone CLI entry (loadEnv → Global.init → Log.init → Instance.init → bootstrapLanguageModel → runOp)
 ├── tool.ts                # operationSchema + toolDefinition + runOperation (shared by three call sites)
 ├── tool.txt               # Tool description template (injected into system message by llm.bindTools)
 ├── llm.ts                 # Llm namespace (reviewSkill + REVIEW_SYSTEM_PROMPT)

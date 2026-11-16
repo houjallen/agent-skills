@@ -41,7 +41,7 @@ ls node_modules/@easbot
 - `assess` — 自检 skill 能力与弱点
 - `list` — 列出已注册 skill
 - `apply-plan` — 应用已生成的演化计划(需人工审批)
-- `review` — LLM 评审 skill(基于 `.easbot/easbot.json` 顶层 `language_model`)
+- `review` — LLM 评审 skill(基于 `.easbot/easbot.json` 顶层 `model`)
 
 CLI 同时支持三种调用风格:
 
@@ -75,14 +75,14 @@ npx tsx <skillPath>/scripts/src/cli.ts <command> [flags]
 
 ## 6 个操作 (Six Operations)
 
-| Operation    | 用途                                                             | 关键参数                                                                                                                     |
-| ------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `create`     | 根据需求生成新 skill                                             | `--requirement <text>`(≥10 字符)、`--hints <csv>`、`--scope project\|global`(默认 `project`)                                 |
-| `evolve`     | 跑演化引擎(试运行 / 正式执行)                                    | `--dryRun`(boolean flag;不接 value)                                                                                          |
-| `assess`     | 自检 skill 能力与弱点;若 LLM 已注入则顺带调 `Llm.reviewSkill`    | `--windowDays <1-90>`(默认 `assess` 实现决定)                                                                                |
-| `list`       | 列出已注册 skill                                                 | `--mode <tool-wrapper\|generator\|reviewer\|inversion\|pipeline>`、`--limit <n>`、`--offset <n>`                             |
-| `apply-plan` | 应用已生成的演化计划(需人工审批)                                 | `--planId <id>`、`--approvedBy <id>`                                                                                         |
-| `review`     | LLM 评审 skill(基于 `.easbot/easbot.json` 顶层 `language_model`) | `--skillName <name>`(必填)、`--temperature <0-2>`、`--topP <0-1>`、`--topK <n>`、`--maxOutputTokens <n>`、`--variant <name>` |
+| Operation    | 用途                                                          | 关键参数                                                                                                                     |
+| ------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `create`     | 根据需求生成新 skill                                          | `--requirement <text>`(≥10 字符)、`--hints <csv>`、`--scope project\|global`(默认 `project`)                                 |
+| `evolve`     | 跑演化引擎(试运行 / 正式执行)                                 | `--dryRun`(boolean flag;不接 value)                                                                                          |
+| `assess`     | 自检 skill 能力与弱点;若 LLM 已注入则顺带调 `Llm.reviewSkill` | `--windowDays <1-90>`(默认 `assess` 实现决定)                                                                                |
+| `list`       | 列出已注册 skill                                              | `--mode <tool-wrapper\|generator\|reviewer\|inversion\|pipeline>`、`--limit <n>`、`--offset <n>`                             |
+| `apply-plan` | 应用已生成的演化计划(需人工审批)                              | `--planId <id>`、`--approvedBy <id>`                                                                                         |
+| `review`     | LLM 评审 skill(基于 `.easbot/easbot.json` 顶层 `model`)       | `--skillName <name>`(必填)、`--temperature <0-2>`、`--topP <0-1>`、`--topK <n>`、`--maxOutputTokens <n>`、`--variant <name>` |
 
 > flag 转换规则由 [`src/cli.ts runOp()`](../scripts/src/cli.ts) 根据 `toolDefinition.args` 的 zod schema 自动驱动:
 >
@@ -135,7 +135,7 @@ npx tsx <skillPath>/scripts/src/cli.ts create \
 npx tsx <skillPath>/scripts/src/cli.ts assess --windowDays 7
 ```
 
-返回 `SelfAssessment`(含 `capabilities[]` / `weaknesses[]` / `opportunities[]`)。若 LLM 已注入(`bootstrapLlm` 成功),CLI 会顺带对每个 capability 调 `Llm.reviewSkill`,结果挂在 `llmReviews` 字段。
+返回 `SelfAssessment`(含 `capabilities[]` / `weaknesses[]` / `opportunities[]`)。若 language 模型已声明(`bootstrapLanguageModel` 成功),CLI 会顺带对每个 capability 调 `Llm.reviewSkill`,结果挂在 `llmReviews` 字段。
 
 ### 步骤 2:分析弱点 (Analyze Weaknesses)
 
@@ -171,7 +171,7 @@ npx tsx <skillPath>/scripts/src/cli.ts apply-plan \
 
 ## 评审 Skill 的步骤 (Review Steps)
 
-CLI `review` 操作调用 `.easbot/easbot.json` 顶层配置的 `language_model`(通过 `@easbot/llm` `bootstrapLlm`),由 LLM 按统一 JSON Schema 评分并返回改进建议。
+CLI `review` 操作调用 `.easbot/easbot.json` 顶层配置的 `model`(经 `@easbot/llm` 的 `ModelManager` 声明 language 模型标识),由 LLM 按统一 JSON Schema 评分并返回改进建议。
 
 ```bash
 npx tsx <skillPath>/scripts/src/cli.ts review \
@@ -211,11 +211,11 @@ npx tsx <skillPath>/scripts/src/cli.ts review \
 
 ### ProviderOptions 自动推导 (ProviderOptions Auto-Derivation)
 
-provider-specific 选项(如 `anthropic.beta`、`openai.reasoning_effort` 等)由 `ProviderTransform.providerOptions(model, {})` 从 `language_model` 元数据**自动推导**。调用方**无需**也不应在 CLI 透传 `providerOptions`。
+provider-specific 选项(如 `anthropic.beta`、`openai.reasoning_effort` 等)由 `ProviderTransform.providerOptions(model, {})` 从 language 模型元数据**自动推导**。调用方**无需**也不应在 CLI 透传 `providerOptions`。
 
 内部实现路径(见 [`src/llm.ts`](../scripts/src/llm.ts)):
 
-1. `model` 是 AI SDK `LanguageModelV3` 实例,`model.provider` / `model.modelId` 由 `@easbot/llm` bootstrap 写入
+1. `resolveLanguageModel(ref)` 返回 AI SDK `LanguageModelV3` 实例,`model.provider` / `model.modelId` 由 `@easbot/llm` 归一 / 实例化后写入
 2. `Provider.getModel(model.provider, model.modelId)` 拿到完整 `Provider.Model` 元数据
 3. `ProviderTransform.providerOptions(providerModel, {})` 推导 provider-specific 选项
 
@@ -245,13 +245,13 @@ provider-specific 选项(如 `anthropic.beta`、`openai.reasoning_effort` 等)�
   4. 拦截 `--help` / `--version`(在 `Log.init` 之前,快路径)
   5. `Log.init({ logDir, print, dev, level })` —— 接住 `--log-level` / `--print-logs` / `--debug`(此时 `Global.Path.log` 已就绪)
   6. `Instance.init(cwd)` —— 注入路径(依赖 `Global.init` 完成)
-  7. `bootstrapLanguageLlm(cwd)` —— 从 `.easbot/easbot.json` 读 `language_model`,通过 `@easbot/llm` 注入到 `Llm` 命名空间
+  7. `bootstrapLanguageModel()` —— 读顶层 `.easbot/easbot.json` 的 `model` 字段,经 `@easbot/llm` 的 `ModelManager` 声明 language 模型标识
   8. `runOp(remaining)` —— 走 `toolArgsSchema` 校验 + `toolDefinition.execute`
   9. `finally` 兜底:`Instance.dispose()` + `Log.close()`
 
 - **toolArgsSchema 单一来源**:新增 op / 新增字段时**只改** [`src/tool.ts`](../scripts/src/tool.ts) 的 `creationParameters` + `operationSchema`;`cli.ts` 的 `runOp()` 通过 schema 反射自动支持,无需改 `cli.ts`。
 
-- **bootstrapLlm 失败不阻塞 CLI**:`bootstrapLanguageLlm` 失败时 `console.warn` 降级到 mock;`review` 操作会显式报 `languageLlm not configured`,但不影响 `create` / `evolve` / `assess` / `list` / `apply-plan`。
+- **bootstrap 失败不阻塞 CLI**:`bootstrapLanguageModel` 失败时只 warn 降级;`review` 操作会显式报 `language model is not configured`(exit 2),但不影响 `create` / `evolve` / `assess` / `list` / `apply-plan`。
 
 - **运行时产物路径**:CLI 默认落盘到 `{cwd}/.easbot/skills/{name}/SKILL.md`(scope='project');scope='global' 时落到 `~/.config/easbot/skills/{name}/SKILL.md`(与 EASBot skill 平铺加载逻辑一致,无 `create/` 中间层)。`runOperation case 'create'` 的返回 `path` 直接来自 `Creation.create → Creator.register`,与磁盘一致。
 
@@ -265,12 +265,12 @@ provider-specific 选项(如 `anthropic.beta`、`openai.reasoning_effort` 等)�
 
 | 症状                                                                     | 可能原因 / 解决                                                                                                                                                  |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `languageLlm model is not configured`                                    | `.easbot/easbot.json` 顶层未配 `model` / `language_model`;补字段后重跑                                                                                           |
+| `language model is not configured`                                       | `.easbot/easbot.json` 顶层未配 `model`;补字段后重跑                                                                                                              |
 | `--args is not valid JSON`                                               | PowerShell 引号吃 JSON;改用 `--key value` 散 flag 风格,或用 here-string / 文件传 `args.json`                                                                     |
 | `expected number, received string`                                       | CLI 默认按 `z.coerce.number()` 转换;如类型不符,检查 `toolDefinition.args[key]` 是不是用 `z.number()` 而非 coerce                                                 |
 | `expected array, received string`(如 `--hints`)                          | `ZodArray` 字段传入 CSV(`--hints "a,b,c"`);`cli.ts runOp()` 内已自动 split                                                                                       |
 | `expected enum, received string`(如 `--mode`)                            | `list --mode` 的合法值是 5 种 `SkillModes`(`tool-wrapper` / `generator` / `reviewer` / `inversion` / `pipeline`),**不是** `always` / `contextual`                |
-| `review` 返回 `passed: false, score: 0` + rawOutput 是 JSON              | LLM 输出非 JSON 时降级;检查 `.easbot/easbot.json` 的 `language_model` 是否支持结构化输出                                                                         |
+| `review` 返回 `passed: false, score: 0` + rawOutput 是 JSON              | LLM 输出非 JSON 时降级;检查 `.easbot/easbot.json` 的 `model` 是否支持结构化输出                                                                                  |
 | `SKILL.md not found`                                                     | `review` / `assess` 找不到 SKILL.md;确认 `--cwd` 指向的工作区根下有 `.easbot/skills/{skillName}/SKILL.md`,或用 `--scope global` 创建到 `~/.config/easbot/skills` |
 | `Error: operation is required (use --op <op> or pass <op> as first arg)` | CLI argv 第一个非 flag token 缺失;补 `<op>` 或 `--op <op>`                                                                                                       |
 | `Error: toolDefinition.execute is not implemented`                       | `toolDefinition.execute` 在构建时未被打入;检查 `tsup` entry 配置与 `tool.ts` 导出                                                                                |
