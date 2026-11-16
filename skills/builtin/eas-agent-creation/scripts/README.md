@@ -8,8 +8,7 @@
 
 ## 版本
 
-v0.3.31
-
+v0.3.32
 ## 特性
 
 - **生命周期管理**:覆盖技能 `create` / `evolve` / `assess` / `list` / `apply-plan` / `review` 六个操作

@@ -1,6 +1,6 @@
 {
   "name": "@easbot/agent-skills",
-  "version": "0.3.31",
+  "version": "0.3.32",
   "description": "EASBot Agent Skills — the EASBot agent-skills management repository.",
   "type": "module",
   "bin": {

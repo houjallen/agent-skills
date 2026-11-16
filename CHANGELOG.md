@@ -1,5 +1,27 @@
 # EASBot Agent Skills 更新日志
 
+## 0.3.32
+
+_2026-11-16_
+
+**影响技能 (1)**：`eas-skill-creator`
+
+### ♻️ 重构
+
+- **[skill:eas-skill-creator]** refactor: split validator into util/scanner/app layers with full test suite ([58066a4](https://github.com/houjallen/agent-skills/commit/58066a4))
+
+### 📝 文档
+
+- **[repo]** docs: replace dangling section refs with named anchors across specs ([87c8a02](https://github.com/houjallen/agent-skills/commit/87c8a02))
+- **[skill:eas-skill-creator]** docs: add review-spec, trusted-sources, and script spec binding ([08d122e](https://github.com/houjallen/agent-skills/commit/08d122e))
+
+### 🔧 构建/工具
+
+- **[repo]** chore(sync): @easbot 依赖升到 0.3.37 + lockfile 配置一致性修复 ([0ac96cf](https://github.com/houjallen/agent-skills/commit/0ac96cf))
+- **[repo]** chore(sync): catalog 版本同步 + generate-well-known dereference ([62e48c2](https://github.com/houjallen/agent-skills/commit/62e48c2))
+
+
+
 ## 0.3.31
 
 _2026-10-19_

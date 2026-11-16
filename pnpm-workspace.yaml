@@ -66,11 +66,11 @@ catalogs:
     '@agentclientprotocol/sdk': ^2.7.0
     '@biomejs/biome': 2.6.4
     '@types/node': ^25.9.5
-    '@easbot/llm': ^0.3.37
-    '@easbot/plugin': ^0.3.37
-    '@easbot/skills': ^0.3.37
-    '@easbot/terminal': ^0.3.37
-    '@easbot/utils': ^0.3.37
+    '@easbot/llm': ^0.3.32
+    '@easbot/plugin': ^0.3.32
+    '@easbot/skills': ^0.3.32
+    '@easbot/terminal': ^0.3.32
+    '@easbot/utils': ^0.3.32
     ai: ^6.0.253
     commander: ^15.0.0
     esbuild: ^0.28.2
