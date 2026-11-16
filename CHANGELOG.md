@@ -1,5 +1,15 @@
 # EASBot Agent Skills 更新日志
 
+## 0.3.37
+
+_2026-11-16_
+
+### 🔧 构建/工具
+
+- **[repo]** chore: 版本升级 ([e86c4d7](https://github.com/houjallen/agent-skills/commit/e86c4d7))
+
+
+
 ## 0.3.32
 
 _2026-11-16_
