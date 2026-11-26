@@ -56,8 +56,6 @@ keywords: [easbot, agent-skills, documentation, index, decision]
 | [0002-review-eas-skill-find](./decisions/0002-review-eas-skill-find.md)                   | eas-skill-find 评审                         |
 | [0003-review-eas-skill-creator](./decisions/0003-review-eas-skill-creator.md)             | eas-skill-creator 反向引用规范评审          |
 | [0004-review-eas-skill-creator](./decisions/0004-review-eas-skill-creator.md)             | eas-skill-creator 步骤与 checklist 扩展评审 |
-| [0021-review-eas-knowledge-using](./decisions/0021-review-eas-knowledge-using.md)         | eas-knowledge-using 评审                    |
-| [0022-review-eas-knowledge-using](./decisions/0022-review-eas-knowledge-using.md)         | eas-knowledge-using 第二轮评审              |
 | [0023-review-eas-agent-creation](./decisions/0023-review-eas-agent-creation.md)           | eas-agent-creation CLI 入口修订评审         |
 | [0024-review-eas-agent-creation-full](./decisions/0024-review-eas-agent-creation-full.md) | eas-agent-creation 完整全面评审             |
 | [0025-review-eas-dev-docs](./decisions/0025-review-eas-dev-docs.md)                       | eas-dev-docs 完整全面评审                   |
