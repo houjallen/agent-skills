@@ -290,7 +290,10 @@ function scanSkills(srcDir: string): Array<{
       .map((d) => d.name)
       .sort();
 
+    const SKILL_DIR_SKIP = new Set(['.venv', 'node_modules', 'dist', 'scripts', 'references', 'assets']);
+
     for (const skillName of skillDirs) {
+      if (SKILL_DIR_SKIP.has(skillName)) continue;
       const skillPath = join(categoryPath, skillName);
       const skillMdPath = join(skillPath, 'SKILL.md');
       if (!existsSync(skillMdPath)) {
@@ -375,12 +378,14 @@ function copySkillsTree(srcDir: string, outDir: string): void {
   }
   mkdirSync(dest, { recursive: true });
 
-  // 过滤掉 macOS / Windows 噪声文件
+  // 过滤掉 macOS / Windows 噪声文件、node_modules / dist 等非技能产物
   cpSync(srcDir, dest, {
     recursive: true,
     dereference: true,
     filter: (src) => {
-      const base = src.split(sep).pop() ?? '';
+      const parts = src.split(sep);
+      const base = parts.pop() ?? '';
+      if (parts.includes('.venv') || parts.includes('node_modules') || parts.includes('dist')) return false;
       return base !== '.DS_Store' && base !== 'Thumbs.db';
     },
   });

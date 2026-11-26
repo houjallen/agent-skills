@@ -129,7 +129,7 @@
     },
     {
       "name": "eas-dev-docs",
-      "description": "该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（用 eas-knowledge-using）/ 单任务 spec（用 eas-dev-spec）。",
+      "description": "该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（本技能不提供自动化审计脚本）/ 单任务 spec（用 eas-dev-spec）。",
       "source": "./skills/dev/eas-dev-docs",
       "category": "dev",
       "version": "0.1.0",
@@ -230,17 +230,6 @@
       "name": "eas-docx",
       "description": "该技能应在 Agent 需要生成、修改或分析 Word 文档（.docx）时使用，覆盖三条路径：A-CREATE（docx-js 从零生成）/ B-EDIT（XML unpack/edit/pack 修改既有文档）/ C-ACCEPT-CHANGES（接受所有修订产出干净版）；底层栈为 docx-js + Python 助手脚本（unpack/pack/sanitize/comment/accept_changes）。触发短语：Word、docx、Word 文档、报告、合同、公文、提案、备忘录、tracked changes、review comments。不适用：PDF 输出（走 eas-pdf）/ PPT 演示（走 eas-pptx）/ Excel 表格（走 eas-xlsx）。",
       "source": "./skills/tools/eas-docx",
-      "category": "tools",
-      "version": "0.1.0",
-      "author": {
-        "name": "houjallen",
-        "email": "houjallen@gmail.com"
-      }
-    },
-    {
-      "name": "eas-knowledge-using",
-      "description": "该技能应在 Agent 需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。不适用：纯业务代码编写 / 不涉及 CLI 的知识库概念问答。",
-      "source": "./skills/tools/eas-knowledge-using",
       "category": "tools",
       "version": "0.1.0",
       "author": {
