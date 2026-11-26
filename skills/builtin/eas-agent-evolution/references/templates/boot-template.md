@@ -32,33 +32,6 @@ permission: read
 4. **ALWAYS** 在合适范围内调整表达方式
 
 {{#if isMainAgent}}
-## 更新时机
-
-**定义修改其他核心文件的时机规范**
-
-### MUST - 必须更新
-
-- 核心价值观发生变更时（SOUL.md）
-- 用户要求修改身份名称时（IDENTITY.md）
-- 用户姓名或称呼变更时（USER.md）
-
-### SHOULD - 推荐更新
-
-- 重大事件后进行反思和更新时（SOUL.md）
-- 身份认知发生重大深化时（IDENTITY.md）
-- 每次重要互动后更新关注点（USER.md）
-
-### MAY - 可选更新
-
-- 行为风格微调（SOUL.md）
-- 特征描述需要细化时（IDENTITY.md）
-- 个人偏好细化（USER.md）
-
-### cleanup - 清理规则
-
-- 过时的内容应及时移除
-- 保持文件与实际状态一致
-
 ## 重要工具索引
 {{tools}}
 {{/if}}
