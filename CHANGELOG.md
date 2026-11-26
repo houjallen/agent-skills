@@ -1,5 +1,15 @@
 # EASBot Agent Skills 更新日志
 
+## 0.3.46
+
+_2026-11-16_
+
+### 🐛 修复
+
+- **[repo]** fix(eas-agent-creation): 适配 @easbot/llm v0.4 模型层契约并修复 CLI 参数互斥误判 ([502fc11](https://github.com/houjallen/agent-skills/commit/502fc11))
+
+
+
 ## 0.3.37
 
 _2026-11-16_
