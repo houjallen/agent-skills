@@ -1,6 +1,6 @@
 ---
 name: eas-dev-docs
-description: 该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（用 eas-knowledge-using）/ 单任务 spec（用 eas-dev-spec）。
+description: 该技能应在 Agent 收到用户要求按模板撰写项目级文档（README / CONTRIBUTING / CHANGELOG / LICENSE / ARCHITECTURE / PROJECT_SPEC / SPEC / ADR / RFC / SECURITY / AGENTS / DESIGN_DECISIONS 之一）或按 8 项维度评审已有项目文档的请求时使用。覆盖 12 类模板与通用项目文档评审清单（不绑死项目结构）。触发短语：项目文档体系 / README 模板 / ADR 模板 / SPEC 模板 / 8 项评审维度 / spec 闭环 6 要素 / AGENTS 模板 / 双语 README。不适用：单文件 README 草稿 / CI 自动化审计（本技能不提供自动化审计脚本）/ 单任务 spec（用 eas-dev-spec）。
 metadata:
   category: dev
   version: 1.0.1
