@@ -1,13 +1,13 @@
 {
   "name": "@easbot/agent-skills",
-  "version": "0.3.37",
+  "version": "0.3.45",
   "description": "EASBot Agent Skills — the EASBot agent-skills management repository.",
   "type": "module",
   "bin": {
     "easbot-agent-skills": "./dist/cli.mjs"
   },
   "scripts": {
-    "build": "tsup --env.NODE_ENV production",
+    "build": "tsup --env.NODE_ENV production && pnpm plugin:generate && pnpm well-known:generate",
     "test": "vitest run",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
