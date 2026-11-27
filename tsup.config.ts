@@ -7,7 +7,8 @@ export default defineConfig((options: Options): any => {
 
   // 入口文件
   const input: string[] = [
-    'src/cli.ts', // 新架构 CLI 入口
+    'src/cli.ts', // CLI 入口（bin: dist/cli.mjs）
+    'src/index.ts', // 库入口（main/module/types + exports["."]）
   ];
   const root = process.cwd();
   // 排除 Bun 特定的依赖和有问题的包
@@ -107,7 +108,7 @@ export default defineConfig((options: Options): any => {
     // 输出文件目录
     outDir: './dist',
     // 输出格式:'cjs' | 'esm'
-    format: ['esm'], //['cjs', 'esm'],
+    format: ['cjs', 'esm'], //['cjs', 'esm'],
     // 选择目标模块解析策略
     platform: 'node', // 或根据需要设置为 'browser' 或 'neutral'
     // ts配置文件

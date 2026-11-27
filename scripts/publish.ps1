@@ -9,11 +9,14 @@ Write-Host ""
 
 Write-Host "Checking npm login..." -ForegroundColor Yellow
 # --loglevel error 屏蔽 npm 的 info/warn 噪音，避免触发 PowerShell 的 NativeCommandError
+# 先保存 native exit code，再统一转字符串（多行输出时数组没有 Trim()）
 $prevEAP = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-$npmUser = (& npm.cmd whoami --loglevel error *>&1 | Out-String).Trim()
+$npmOutput = & npm.cmd whoami --loglevel error 2>&1
+$npmExitCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEAP
-if ([string]::IsNullOrWhiteSpace($npmUser)) {
+$npmUser = ($npmOutput | Out-String).Trim()
+if ($npmExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($npmUser)) {
     Write-Host "❌ Not logged in to npm, run: npm login" -ForegroundColor Red
     exit 1
 }
@@ -28,7 +31,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Publishing to npm..." -ForegroundColor Cyan
-& pnpm publish --access public --git-checks false --registry https://registry.npmjs.org
+& npm publish --access public --ignore-scripts --registry https://registry.npmjs.org
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Publish failed (exit $LASTEXITCODE)" -ForegroundColor Red
     exit $LASTEXITCODE

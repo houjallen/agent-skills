@@ -3,6 +3,18 @@
   "version": "0.3.46",
   "description": "EASBot Agent Skills — the EASBot agent-skills management repository.",
   "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./skills/*": "./.well-known/agent-skills/skills/*",
+    "./package.json": "./package.json"
+  },
   "bin": {
     "easbot-agent-skills": "./dist/cli.mjs"
   },
@@ -22,12 +34,12 @@
     "publish:npm": "bash scripts/publish.sh && pnpm --filter ./skills/** publish:npm",
     "publish:npm:win": "powershell -ExecutionPolicy Bypass -File scripts/publish.ps1 && pnpm --filter ./skills/** publish:npm:win",
     "publish:list": "tsx ./scripts/list-published-versions.ts",
-    "docs:add": "npx tsx ./scripts/docs_add_frontmatter.ts",
-    "docs:sync": "npx tsx ./scripts/docs_sync_automation.ts",
-    "docs:validate": "npx tsx ./scripts/docs_sync_automation.ts --validate",
-    "plugin:generate": "npx tsx ./scripts/generate-plugin.ts .claude-plugin",
-    "skill:validate": "npx tsx skills/builtin/eas-skill-creator/scripts/quick-validate.ts",
-    "well-known:generate": "npx tsx ./scripts/generate-well-known.ts --validate",
+    "docs:add": "tsx ./scripts/docs_add_frontmatter.ts",
+    "docs:sync": "tsx ./scripts/docs_sync_automation.ts",
+    "docs:validate": "tsx ./scripts/docs_sync_automation.ts --validate",
+    "plugin:generate": "tsx ./scripts/generate-plugin.ts .claude-plugin",
+    "skill:validate": "tsx skills/builtin/eas-skill-creator/scripts/quick-validate.ts",
+    "well-known:generate": "tsx ./scripts/generate-well-known.ts --validate",
     "well-known:validate": "node ./docs/schemas/agent-skills/validate-v1.cjs"
   },
   "keywords": [
@@ -47,22 +59,22 @@
     "url": "https://github.com/houjallen/agent-skills/issues"
   },
   "files": [
-    "skills",
     "dist",
+    ".well-known",
     "CHANGELOG.md",
     "README.md",
     "README.en.md",
     "LICENSE"
   ],
   "dependencies": {
-    "@easbot/skills": "catalog:default",
-    "@easbot/utils": "catalog:default"
+    "@easbot/skills": "^0.3.46",
+    "@easbot/utils": "^0.3.46"
   },
   "devDependencies": {
-    "@biomejs/biome": "catalog:default",
+    "@biomejs/biome": "2.6.4",
     "@types/js-yaml": "4.0.9",
-    "@types/node": "catalog:default",
-    "ai": "catalog:default",
+    "@types/node": "^25.9.5",
+    "ai": "^6.0.253",
     "dotenv": "^17.4.2",
     "esbuild": "0.28.2",
     "glob": "^13.0.6",
@@ -74,10 +86,10 @@
     "prettier": "^3.9.9",
     "tsup": "^8.5.1",
     "tsx": "4.23.12",
-    "typescript": "catalog:default",
+    "typescript": "^6.0.3",
     "vitest": "^4.1.6",
     "xdg-basedir": "5.1.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "publishConfig": {
     "access": "public",

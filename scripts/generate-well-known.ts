@@ -47,11 +47,10 @@
  *   npx tsx scripts/generate-well-known.ts                         # 默认：skills/ → .well-known/agent-skills/
  *   npx tsx scripts/generate-well-known.ts <srcDir> <outDir>       # 自定义输入输出
  *   npx tsx scripts/generate-well-known.ts --no-copy               # 只生成 index.json，不复制 skill 文件
- *   npx tsx scripts/generate-well-known.ts --no-clean              # 增量追加（不删除已有文件）
  *   npx tsx scripts/generate-well-known.ts --endpoint-url <url>   # 显式指定 endpoint 绝对 URL
  *                                                         （默认 = "https://easbot.cn/skills/.well-known/agent-skills"）
  *
- * 默认行为：先清空 outDir 再生成，确保每次重新生成得到完整重建结果。
+ * 强制行为：每次生成前先清空 outDir，再重新构建，确保产物不残留陈旧文件。
  * 安全护栏：仅当 outDir 位于 cwd 内部时才允许删除，避免误删用户路径。
  *
  * 依赖：零外部依赖（仅 node:fs / node:path / node:url）。
@@ -469,7 +468,6 @@ interface CliOptions {
   srcDir: string;
   outDir: string;
   noCopy: boolean;
-  clean: boolean;
   validate: boolean;
   endpointUrl: string;
 }
@@ -477,7 +475,6 @@ interface CliOptions {
 function parseArgs(argv: string[]): CliOptions {
   const positional: string[] = [];
   let noCopy = false;
-  let clean = true; // 默认每次重新生成都先清空 outDir
   let validate = false; // 默认不自校验；显式 --validate / --no-validate 启用
   let endpointUrl = DEFAULT_ENDPOINT_URL;
 
@@ -485,7 +482,7 @@ function parseArgs(argv: string[]): CliOptions {
     const arg = argv[i];
     if (arg === undefined) continue;
     if (arg === '--no-copy') noCopy = true;
-    else if (arg === '--no-clean') clean = false;
+    else if (arg === '--no-clean') throw new Error('已移除 --no-clean：生成前必须先清空 outDir，确保不残留陈旧文件。');
     else if (arg === '--validate') validate = true;
     else if (arg === '--no-validate') validate = false;
     else if (arg === '--endpoint-url' && i + 1 < argv.length) {
@@ -510,27 +507,25 @@ function parseArgs(argv: string[]): CliOptions {
   const srcDir = resolve(cwd, positional[0] ?? 'skills');
   const outDir = resolve(cwd, positional[1] ?? '.well-known/agent-skills');
 
-  return { srcDir, outDir, noCopy, clean, validate, endpointUrl };
+  return { srcDir, outDir, noCopy, validate, endpointUrl };
 }
 
 function printHelp(): void {
-  console.log(`用法: npx tsx scripts/generate-well-known.ts [srcDir] [outDir] [--no-copy] [--no-clean] [--validate] [--endpoint-url <url>]
+  console.log(`用法: npx tsx scripts/generate-well-known.ts [srcDir] [outDir] [--no-copy] [--validate] [--endpoint-url <url>]
 
   srcDir    源目录（默认: skills/）
   outDir    输出目录（默认: .well-known/agent-skills/）
   --no-copy        只生成 index.json，不复制 skill 文件
-  --no-clean       增量追加（不删除已有文件；默认会先清空 outDir）
   --validate       生成后自动运行 docs/schemas/agent-skills/validate-v1.cjs 校验契约
   --endpoint-url   显式指定 endpoint 绝对 URL（用于 sourceUrl 拼接；默认: ${DEFAULT_ENDPOINT_URL}）
 
-  默认行为：先清空 outDir 再生成，确保每次重新生成得到完整重建结果。
+  强制行为：每次生成前先清空 outDir 再重新构建，确保不残留陈旧文件。
   安全护栏：仅当 outDir 位于 cwd 内部时才允许删除，避免误删用户路径。
 
   示例:
     npx tsx scripts/generate-well-known.ts
     npx tsx scripts/generate-well-known.ts skills .well-known/agent-skills
     npx tsx scripts/generate-well-known.ts --no-copy
-    npx tsx scripts/generate-well-known.ts --no-clean
     npx tsx scripts/generate-well-known.ts --validate
     npx tsx scripts/generate-well-known.ts --endpoint-url https://staging.easbot.cn/skills/.well-known/agent-skills
 `);
@@ -546,22 +541,24 @@ function main(): void {
   console.log(`   srcDir:   ${toPosixRel(cwd, opts.srcDir)}`);
   console.log(`   outDir:   ${toPosixRel(cwd, opts.outDir)}`);
   console.log(`   copy:     ${opts.noCopy ? '❌' : '✅'}`);
-  console.log(`   clean:    ${opts.clean ? '✅' : '❌'}`);
+  console.log(`   clean:    ✅ (强制)`);
   console.log(`   validate: ${opts.validate ? '✅' : '❌'}`);
   console.log(`   endpoint: ${opts.endpointUrl}`);
 
-  // 1. 清理 outDir（默认开启；--no-clean 关闭）
+  // 1. 强制清理 outDir — 不可跳过，确保每次都是完整重建而非增量叠加。
   //    安全护栏：outDir 必须位于 cwd 内部，否则拒绝删除，避免误删用户路径。
-  if (opts.clean) {
+  {
     const outResolved = resolve(opts.outDir);
     const cwdResolved = resolve(cwd);
     const insideCwd = outResolved === cwdResolved || outResolved.startsWith(cwdResolved + sep);
     if (!insideCwd) {
-      throw new Error(`outDir 不在 cwd 内，拒绝清理: ${outResolved} (cwd=${cwdResolved})。` + `如确实需要，请改用 --no-clean 手动管理。`);
+      throw new Error(`outDir 不在 cwd 内，拒绝清理: ${outResolved} (cwd=${cwdResolved})。`);
     }
     if (existsSync(outResolved)) {
       rmSync(outResolved, { recursive: true, force: true });
       console.log(`[clean]   ${toPosixRel(cwd, outResolved)} removed`);
+    } else {
+      console.log(`[clean]   ${toPosixRel(cwd, outResolved)} did not exist`);
     }
   }
 

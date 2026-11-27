@@ -10,7 +10,7 @@ pnpm exec lint-staged
 #   - git add CHANGELOG.md
 #   - 创建 git tag
 # 详见 scripts/pre-commit-version.ts
-npx --no-install tsx scripts/pre-commit-version.ts || {
+pnpm exec tsx scripts/pre-commit-version.ts || {
   echo ""
   echo "❌ pre-commit hook 失败"
   echo "   如需跳过版本管理：git commit --no-verify"

@@ -5,7 +5,8 @@ packages:
 # 设为 false 跳过确认（CI 默认行为）。
 # 本地命令行可在 user-level config (~/Library/pnpm/config.yaml 或
 # %APPDATA%\pnpm\config.yaml) 设 confirmModulesPurge: true 提示确认。
-confirmModulesPurge: false
+# 注意：当前 pnpm 版本不识别该字段（v11 setting），保持注释以避免启动 WARN。
+# confirmModulesPurge: false
 
 # pnpm 11 在 Windows 默认 hardlink，常因防病毒/OneDrive 触发
 # 误判为 deps drift 导致自动 purge。改用 copy 模式更稳。
@@ -25,7 +26,8 @@ preferFrozenLockfile: true
 engineStrict: true
 
 # 团队统一 pnpm 版本（不自动切到 lockfile 里的旧 pnpm）
-managePackageManagerVersions: false
+# 注意：当前 pnpm 版本不识别该字段（建议改用 initPackageManager），保持注释以避免启动 WARN。
+# managePackageManagerVersions: false
 
 # lockfile 稳定性：直接依赖取最低版本，间接依赖取最高
 # 避免 pnpm 自行选择更高 minor 引起 lockfile 漂移

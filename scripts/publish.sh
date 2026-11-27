@@ -21,7 +21,7 @@ echo "Building to dist..."
 pnpm run build
 
 echo "Publishing to npm..."
-pnpm publish --access public --git-checks false --registry https://registry.npmjs.org
+npm publish --access public --ignore-scripts --registry https://registry.npmjs.org
 
 echo ""
 echo "✅ Publish successful!"
