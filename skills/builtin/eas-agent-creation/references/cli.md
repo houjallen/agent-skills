@@ -179,9 +179,11 @@ npx tsx <skillPath>/scripts/src/cli.ts review \
   --temperature 0.3 \
   --topP 0.95 \
   --topK 40 \
-  --maxOutputTokens 32000 \
+  --maxOutputTokens 2048 \
   --variant reviewer
 ```
+
+> 默认 `maxOutputTokens=2048` 面向短文档评审。长 SKILL.md 建议显式调高（如 8192~32000）：输出 JSON 被截断时会走 `score=0 / passed=false` 的降级路径，需人工查看 `rawOutput`。
 
 ### 评审维度 (Review Criteria)
 

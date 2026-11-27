@@ -218,10 +218,10 @@ npx tsx <skillPath>/scripts/src/cli.ts apply-plan \
 
 # LLM 评审
 npx tsx <skillPath>/scripts/src/cli.ts review \
-  --skillName <name> --variant reviewer
+  --skillName my-skill --variant reviewer
 ```
 
-> **路径约定**：上述命令假设 `cwd = 仓库根`，脚本路径用 `<skillPath>` 占位符指向 `eas-agent-creation` 技能目录（解析规则：本 monorepo = `skills/builtin/eas-agent-creation/`，全局 = `~/.local/share/easbot/skills/eas-agent-creation/`）。跨环境调用时可用 `--cwd <dir>` 覆盖。**禁止硬编码** `skills/builtin/eas-agent-creation/scripts/...` 绝对路径（违反 [eas-skill-creator §脚本调用路径规范](file:///c:/Users/houjian/.trae/skills/eas-skill-creator)）。
+> **路径约定**：上述命令假设 `cwd = 仓库根`，脚本路径用 `<skillPath>` 占位符指向 `eas-agent-creation` 技能目录（解析规则：本 monorepo = 本技能所在目录，全局 = 全局技能目录下的 `eas-agent-creation/`）。跨环境调用时可用 `--cwd` 加目标目录覆盖。**禁止硬编码**具体技能目录绝对路径（遵循 eas-skill-creator 的脚本调用路径规范）。
 
 > 详细步骤（创建后用 `eas-skill-creator` 完善、演化的弱点分析、review 的评分维度与 ProviderOptions 自动推导）见 [`references/cli.md`](references/cli.md)。
 

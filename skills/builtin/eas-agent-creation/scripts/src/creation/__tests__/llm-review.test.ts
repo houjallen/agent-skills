@@ -309,7 +309,7 @@ describe('Llm.reviewSkill', () => {
 
   // ── 9. 默认参数 ───────────────────────────────────────────
 
-  it('uses default temperature=0.2 / maxOutputTokens=32000 when not provided', async () => {
+  it('uses default temperature=0.2 / maxOutputTokens=2048 when not provided', async () => {
     initWithModel();
     generateTextMock.mockResolvedValueOnce({ text: '{"score":7,"criteria":[],"suggestions":[]}' });
 
@@ -317,7 +317,7 @@ describe('Llm.reviewSkill', () => {
     expect(generateTextMock).toHaveBeenCalledWith(
       expect.objectContaining({
         temperature: 0.2,
-        maxOutputTokens: 32_000,
+        maxOutputTokens: 2048,
       }),
     );
   });

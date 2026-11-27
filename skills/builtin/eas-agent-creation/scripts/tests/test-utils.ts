@@ -25,7 +25,7 @@ import { stripAnsi } from '@easbot/terminal';
 // CLI 入口: 优先 dist/cli.mjs (build 后的 ESM, 启动 1-3s)
 // 找不到 dist 时回退 src/cli.ts (tsx, 启动 30-60s, 仅本地开发态)
 const DIST_CLI_PATH = join(import.meta.dirname, '..', 'dist', 'cli.mjs');
-const SRC_CLI_PATH = join(import.meta.dirname, 'cli.ts');
+const SRC_CLI_PATH = join(import.meta.dirname, '..', 'src', 'cli.ts');
 const CLI_PATH = existsSync(DIST_CLI_PATH) ? DIST_CLI_PATH : SRC_CLI_PATH;
 
 /**

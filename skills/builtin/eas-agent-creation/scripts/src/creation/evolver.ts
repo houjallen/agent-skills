@@ -26,8 +26,8 @@ import type { ApplyPlanRequest, EvolutionAction, EvolutionPlan, EvolutionResult,
 /** 进化引擎日志 */
 const log = Log.create({ service: 'creation.evolver' });
 
-/** 每日最大进化次数 */
-const DAILY_BUDGET = 10;
+/** 每日最大进化次数（门面层 Creation.evolve 与此共用，避免两处漂移） */
+export const DAILY_BUDGET = 10;
 
 /** 冷却时长（天） */
 const COOLDOWN_DAYS = 7;

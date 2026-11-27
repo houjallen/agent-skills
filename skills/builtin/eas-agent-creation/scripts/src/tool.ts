@@ -143,10 +143,11 @@ export const operationSchema = z.discriminatedUnion('operation', [
  * 导致 review/assess 读不到 create 写出的 SKILL.md。
  *
  * 现改为纯薄封装，直接转发到 `Creation.getSkillStorageRoot`，三个操作根路径完全一致。
+ * host 注入的 `ctx.directory` 优先于 CLI 的 `Instance.directory`（对齐 @easbot/types 的 ToolContext 契约）。
  */
-async function defaultDirectoryForScope(scope: 'global' | 'project', _ctx?: ToolContext): Promise<string> {
+async function defaultDirectoryForScope(scope: 'global' | 'project', ctx?: ToolContext): Promise<string> {
   const Creation = await loadCreation();
-  return Creation.getSkillStorageRoot(scope);
+  return Creation.getSkillStorageRoot(scope, ctx?.directory);
 }
 
 /**
@@ -319,7 +320,7 @@ export async function runOperation(params: z.infer<typeof operationSchema>, ctx?
  * 通过 @easbot/plugin 的 ToolDefinition 暴露的 creation 工具
  *
  * `args` 用 buildToolArgs 拼成一个完整 ZodObject —— 这是**真实可执行**的 schema，
- * main.ts（CLI）/ host / @easbot/llm 都可直接 `schema.parse(args)` 校验输入。
+ * cli.ts（CLI）/ host / @easbot/llm 都可直接 `schema.parse(args)` 校验输入。
  *
  * 后续 host / @easbot/llm 可直接：
  *   import { toolDefinition } from '.../tool';
@@ -362,10 +363,10 @@ export const toolDefinition: ToolDefinition = {
 };
 
 /**
- * 真实可执行的 zod schema（main.ts / host 直接 parse 用）。
- * 等价于 buildToolArgs(toolDefinition.args)，单独导出便于 main.ts 单次 import。
+ * 真实可执行的 zod schema（cli.ts / host 直接 parse 用）。
+ * 等价于 buildToolArgs(toolDefinition.args)，单独导出便于 cli.ts 单次 import。
  */
-export const toolArgsSchema = buildToolArgs(toolDefinition.args);
+export const toolArgsSchema = buildToolArgs(toolDefinition.args as Record<string, z.ZodType>);
 
 /**
  * 简易 argv 解析（CLI 入口）
@@ -510,5 +511,6 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   }
 }
 
-// 注：tool.ts 不再做 self-trigger CLI（避免与 scripts/main.ts 重复触发）；
-// 独立运行请走 `tsx scripts/main.ts <command>`，host / llm 复用请 import toolDefinition / runOperation / main。
+// 注：tool.ts 不再做 self-trigger CLI（避免与 cli.ts 重复触发）；
+// 独立运行请走 `node dist/cli.mjs <command>`（发布态）或 `tsx src/cli.ts <command>`（开发态），
+// host / llm 复用请 import toolDefinition / runOperation。

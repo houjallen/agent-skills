@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Creation 工具 standalone CLI 主入口（scripts/main.ts）
+ * Creation 工具 standalone CLI 主入口（src/cli.ts → dist/cli.mjs）
  *
  * 设计依据：对标 `@easbot/memory` / `@easbot/codebase` 的 src/cli.ts
  *
@@ -26,11 +26,11 @@
  *   - Log.close()        —— 关闭日志文件句柄
  *
  * 用法：
- *   tsx scripts/main.ts create --requirement "..." [--scope project|global]
- *   tsx scripts/main.ts evolve [--dryRun]
- *   tsx scripts/main.ts assess [--windowDays 7]
- *   tsx scripts/main.ts list [--mode ...] [--limit 20]
- *   tsx scripts/main.ts apply-plan --planId ... --approvedBy ...
+ *   tsx src/cli.ts create --requirement "..." [--scope project|global]
+ *   tsx src/cli.ts evolve [--dryRun]
+ *   tsx src/cli.ts assess [--windowDays 7]
+ *   tsx src/cli.ts list [--mode ...] [--limit 20]
+ *   tsx src/cli.ts apply-plan --planId ... --approvedBy ...
  */
 
 import { readFileSync } from 'node:fs';
@@ -40,12 +40,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /**
- * 读取本 skill 目录上的 package.json version。
- * skill 本身没有 package.json，回退到仓库根的 package.json（dev 场景）。
+ * 读取本 CLI 包（scripts/package.json）的 version。
+ *
+ * 这是可独立发布的 npm 包（@eas-skills/eas-agent-creation），
+ * 版本真源是 scripts/package.json；发布后 dist/cli.mjs 与 src/cli.ts
+ * 的 __dirname 分别是 scripts/dist 与 scripts/src，两者上一级均为 scripts。
  */
 function getVersion(): string {
   const candidates = [
-    join(__dirname, '..', '..', '..', '..', 'package.json'), // dev: scripts/main.ts → 仓库根
+    join(__dirname, '..', 'package.json'), // src/cli.ts | dist/cli.mjs → scripts/package.json
   ];
   for (const p of candidates) {
     try {
@@ -307,7 +310,7 @@ async function bootstrapLanguageModel(opts: { logLevel: GlobalLogOptions['logLev
  * 然后调 toolDefinition.execute(args, ctx)。
  *
  * 关键设计：argv 解析**严格依赖 schema**，而非手工写 flag 列表。
- * 这样 tool.ts 加新 op / 新字段时，main.ts 不需要改任何代码。
+ * 这样 tool.ts 加新 op / 新字段时，CLI 入口不需要改任何代码。
  *
  * 支持两种调用风格：
  *   1) --op <op> --<key> <value> ...      ← 友好 CLI 风格（自动按 schema 转换类型）
@@ -346,7 +349,7 @@ async function runOp(argv: string[]): Promise<number> {
       jsonArgs = arg.slice('--args='.length);
     } else if (arg.startsWith('--')) {
       // 其它 flag：按 schema 判定是否消费下一个 token
-      const fieldSchema = toolDefinition.args[arg.slice(2)];
+      const fieldSchema = (toolDefinition.args as Record<string, unknown>)[arg.slice(2)];
       if (fieldSchema) {
         const unwrapped = (fieldSchema as any)._def?.innerType ?? fieldSchema;
         const isBoolean = (unwrapped as any)._def?.typeName === 'ZodBoolean' || unwrapped instanceof z.ZodBoolean;
@@ -407,7 +410,7 @@ async function runOp(argv: string[]): Promise<number> {
       // 因此不必再 `if (tok === op) continue;`（永真且死代码）
 
       const key = tok.slice(2);
-      const fieldSchema = toolDefinition.args[key];
+      const fieldSchema = (toolDefinition.args as Record<string, unknown>)[key];
       if (!fieldSchema) continue; // schema 里没有，跳过
 
       // boolean 字段：flag 出现即为 true
@@ -476,12 +479,8 @@ async function runOp(argv: string[]): Promise<number> {
   };
 
   // 6) 调 toolDefinition.execute —— 与 host / @easbot/llm 注入后行为完全一致
-  // 注：ToolDefinition.execute 是可选的，必须先判空
+  // 注：@easbot/types 的 ToolDefinition.execute 为必填，无需判空
   try {
-    if (!toolDefinition.execute) {
-      process.stderr.write('Error: toolDefinition.execute is not implemented\n');
-      return 2;
-    }
     const output = await toolDefinition.execute(parsedArgs, ctx);
     process.stdout.write(`${output}\n`);
     return 0;

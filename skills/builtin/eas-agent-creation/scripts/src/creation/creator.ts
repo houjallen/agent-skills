@@ -45,22 +45,6 @@ const MODE_TEMPLATES: Record<string, () => string> = {
   pipeline: getPipelineTemplate,
 };
 
-/** Skill 创造事件 */
-const SkillCreated = BusEvent.define(
-  'creation.skill.created',
-  z.object({
-    specId: z.string(),
-    name: z.string(),
-    path: z.string(),
-    trustLevel: z.literal('sandbox'),
-    origin: z.object({
-      kind: z.enum(['created', 'evolved']),
-      fromSpecId: z.string().optional(),
-      experienceIds: z.array(z.string()).optional(),
-    }),
-  }),
-);
-
 /** Workflow 创造事件 */
 const WorkflowCreated = BusEvent.define(
   'creation.workflow.created',
@@ -406,14 +390,8 @@ export class DefaultCreator implements Creator {
         throw new Error('Write verification failed');
       }
 
-      // 5. Bus 广播
-      await Bus.publishSafe(SkillCreated, {
-        specId,
-        name: specId,
-        path: filePath,
-        trustLevel: 'sandbox',
-        origin: specWithUniqueName.origin,
-      });
+      // 5. Bus 广播由门面层 Creation.create 统一发布（CreationEvents.SkillCreated，
+      //    含 mode/composition 完整载荷）。此处不再重复发布，避免订阅方收到两次同名事件。
 
       log.info('registerSkill:success', { specId, path: filePath });
       return { accepted: true, path: filePath, specId };

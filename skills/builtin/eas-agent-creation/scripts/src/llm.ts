@@ -292,7 +292,7 @@ export namespace Llm {
     const temperature = options.temperature ?? defaults.temperature ?? 0.2;
     const topP = options.topP ?? defaults.topP ?? 1;
     const topK = options.topK ?? defaults.topK;
-    const maxOutputTokens = options.maxOutputTokens ?? defaults.maxOutputTokens ?? 32_000;
+    const maxOutputTokens = options.maxOutputTokens ?? defaults.maxOutputTokens ?? 2048;
     const variant = options.variant ?? (current.models as { variant?: string }).variant;
 
     // 把 variant 拼进 system 消息（如果提供），让 LLM 按对应变体的语气/标准评审

@@ -28,6 +28,7 @@ import { HookRegistry } from '../hook';
 import { HookEvent } from '@easbot/plugin';
 import { CreationError } from './errors';
 import { CreationEvents } from './events';
+import { DAILY_BUDGET } from './evolver';
 import type { Composition, EvolverQuota, SelfAssessment, SkillMode, SkillSpec } from './types';
 import type { Memory } from './memory';
 
@@ -234,12 +235,12 @@ export namespace Creation {
    *
    * creator.registerSkill 会在此目录下创建 skills/{skillName}/SKILL.md
    */
-  export function getSkillStorageRoot(scope: 'global' | 'project'): string {
+  export function getSkillStorageRoot(scope: 'global' | 'project', directory?: string): string {
     if (scope === 'global') {
       return Global.Path.config;
     }
-    // project（默认）
-    return path.join(Instance.directory, '.easbot');
+    // project（默认）：host 可通过 ToolContext.directory 覆盖 CLI 的 Instance.directory
+    return path.join(directory ?? Instance.directory, '.easbot');
   }
 
   /**
@@ -511,8 +512,21 @@ export namespace Creation {
     awaitingApproval: number;
   }> {
     const dryRun = opts?.dryRun ?? false;
+    const startTime = Date.now();
+    const requestId = `creq-${Date.now()}-${randomUUID().slice(0, 8)}`;
 
-    await HookRegistry.triggerEvent(HookEvent.EvolutionRequest, { dryRun });
+    // 上游 @easbot/plugin 0.3.46 已移除 evolution.request/complete。
+    // 进化语义由 creation.* + subcommand='evolve' 承载（见 hook/event-input.ts 的 CreationRequestInputSchema）。
+    await HookRegistry.triggerEvent(HookEvent.CreationRequest, {
+      requestId,
+      kind: 'create-skill',
+      requirement: 'skill evolution',
+      // 上游 CreationRequestInputSchema 无 dryRun 字段（会被 Zod strip 静默丢弃），
+      // 因此把 dry-run 语义编码进 hints，确保 host hook 能区分。
+      hints: dryRun ? ['evolve', 'dry-run'] : ['evolve'],
+      subcommand: 'evolve',
+      origin: { source: 'namespace', timestamp: startTime },
+    });
 
     const { assessor: a, evolver: e } = await getSubmodules();
 
@@ -524,9 +538,8 @@ export namespace Creation {
 
     // 2. 检查配额
     const quota = await e.loadQuota();
-    const dailyLimit = 10;
-    if (quota.todayCount >= dailyLimit) {
-      throw new CreationError.BudgetExhausted({ todayCount: quota.todayCount, limit: dailyLimit });
+    if (quota.todayCount >= DAILY_BUDGET) {
+      throw new CreationError.BudgetExhausted({ todayCount: quota.todayCount, limit: DAILY_BUDGET });
     }
 
     // 3. 自评估
@@ -570,8 +583,11 @@ export namespace Creation {
       }
     }
 
-    await HookRegistry.triggerEvent(HookEvent.EvolutionComplete, {
-      status: awaitingApproval.length > 0 ? 'awaiting-approval' : 'success',
+    await HookRegistry.triggerEvent(HookEvent.CreationComplete, {
+      requestId,
+      status: 'success',
+      subcommand: 'evolve',
+      durationMs: Date.now() - startTime,
       applied: applied.length,
       awaitingApproval: awaitingApproval.length,
     });

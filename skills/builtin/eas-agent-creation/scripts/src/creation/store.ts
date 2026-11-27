@@ -561,7 +561,7 @@ export class DefaultCreationStore implements CreationStore {
     const [experienceCount, patternCount, knowledgeCount, plans, results] = await Promise.all([
       this.countExperiences(),
       this.listPatterns().then((p) => p.length),
-      this.listPatterns().then((k) => k.length),
+      readJsonl<Knowledge>(this.getFile('knowledge')).then((k) => k.length),
       this.listPlans().then((p) => p.length),
       this.listResults().then((r) => r.length),
     ]);

@@ -34,6 +34,9 @@ import { join } from 'node:path';
 import { Filesystem } from '@easbot/utils';
 import { runCli } from './test-utils';
 
+/** 本包版本真源（scripts/package.json），用于 --version 精确断言，防止 0.0.0 假通过 */
+const PKG_VERSION = (JSON.parse(readFileSync(join(import.meta.dirname, '..', 'package.json'), 'utf-8')) as { version: string }).version;
+
 function makeWorktree(): string {
   return mkdtempSync(Filesystem.join(tmpdir(), `eas-agent-creation-e2e-${process.pid}-${Date.now()}-`));
 }
@@ -62,16 +65,17 @@ function cli(worktree: string, ...args: string[]) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('eas-agent-creation CLI: --help / --version / 未知子命令', () => {
-  it('--version prints semver', () => {
+  it('--version prints package.json version (not 0.0.0)', () => {
     const r = runCli(['--version']);
     expect(r.exitCode).toBe(0);
-    expect(r.stdout.trim()).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(r.stdout.trim()).toBe(PKG_VERSION);
+    expect(PKG_VERSION).not.toBe('0.0.0');
   });
 
-  it('-v prints semver (short)', () => {
+  it('-v prints package.json version (short)', () => {
     const r = runCli(['-v']);
     expect(r.exitCode).toBe(0);
-    expect(r.stdout.trim()).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(r.stdout.trim()).toBe(PKG_VERSION);
   });
 
   it('--help prints usage banner with all 6 operations', () => {
@@ -227,6 +231,26 @@ describe('eas-agent-creation CLI: create', () => {
     const r = cli(worktree, '--op', 'create', 'list');
     expect(r.exitCode).toBe(2);
     expect(r.stdout + r.stderr).toMatch(/mutually exclusive/i);
+  });
+
+  it('--args 非法 JSON 返回 exit 2 + 诊断信息', () => {
+    const r = cli(worktree, '--args', '{not valid json');
+    expect(r.exitCode).toBe(2);
+    expect(r.stdout + r.stderr).toMatch(/not valid JSON/i);
+  });
+
+  it('--hints CSV 被拆成数组并参与 mode 推断（验证真实解析结果，非仅退出码）', () => {
+    // requirement 保持中性（不命中任何 mode 关键词），把 pipeline 信号全部放进 hints。
+    // 若 CSV 未被正确拆成数组并传给 inferComposition，mode 不会是 pipeline。
+    const r = cli(worktree, 'create', '--requirement', 'craft a reusable capability for the team', '--hints', 'pipeline,orchestrate,sequential');
+    expect(r.exitCode).toBe(0);
+    const skillDir = Filesystem.join(worktree, '.easbot', 'skills');
+    const name = readdirSync(skillDir).find((d) => existsSync(Filesystem.join(skillDir, d, 'SKILL.md')));
+    expect(name).toBeDefined();
+    const meta = JSON.parse(readFileSync(Filesystem.join(skillDir, name!, '.creation-meta.json'), 'utf-8')) as {
+      spec?: { mode?: string };
+    };
+    expect(meta.spec?.mode).toBe('pipeline');
   });
 });
 
