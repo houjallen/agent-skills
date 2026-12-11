@@ -94,14 +94,11 @@ skill-name/
 
 #### SKILL.md（必需）(SKILL.md (Required))
 
-**SKILL.md 严格遵循以下标准模板结构：**
-_此处省略具体模板，因为它是说明性的示例，而非实际内容_
+**SKILL.md 严格遵循以下标准模板结构**：YAML frontmatter + 必需正文节 + 可选正文节，逐节定义见下文。
 
 ##### YAML前置信息（必需）(YAML Frontmatter (Required))
 
 **元数据质量：** YAML frontmatter 中的 `name`、`description` 决定了 Agent 何时使用该技能。`description` 字符控制 + 第三人称 + 触发条件三要素详见 [skill-spec.md §9 frontmatter 字段全集](references/skill-spec.md)。
-
-> 本技能 frontmatter 字段全集与说明详见 `skill-spec.md` §9。SKILL.md 仅作引用入口，避免重复。
 
 ##### Markdown主体（必需）(Markdown Body (Required))
 
@@ -489,6 +486,8 @@ tsx @skills/builtin/eas-skill-creator/scripts/init-skill.ts
 这些原则基于对LLM行为的研究，可以帮助设计出更有效的技能，确保它们在实际使用中被遵循。
 
 ## 技能创建规范 (Skill Creation Guidelines)
+
+> 高频疑问与反模式速查见 [faq.md](references/faq.md)（含 description 写法、体量控制、路径引用、宿主耦合、评审流程等 9 类错误对照）。
 
 ### 技能命名 (Skill Naming)
 
