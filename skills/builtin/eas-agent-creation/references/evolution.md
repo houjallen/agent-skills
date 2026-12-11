@@ -6,7 +6,7 @@
 
 ## 1. 演化流程概述
 
-```
+```text
 Scheduler Trigger / Agent Request
         ↓
 SelfAssessor.assess()
@@ -30,7 +30,7 @@ Skill Evolved
 
 > 以下目录结构与 [scripts/src/creation/store.ts](../scripts/src/creation/store.ts) / [memory-bridge.ts](../scripts/src/creation/memory-bridge.ts) 实际落盘路径对齐。
 
-```
+```text
 ~/.easbot/memory-bridge/                       # MemoryBridge 落盘根（snapshots/）
   └── snapshots/
       └── {specId}/

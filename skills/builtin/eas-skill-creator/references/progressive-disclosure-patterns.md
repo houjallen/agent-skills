@@ -33,7 +33,7 @@ Agent 仅在需要时加载 `FORMS.md` / `REFERENCE.md` / `EXAMPLES.md`。
 
 适用场景：技能覆盖多个独立领域，按领域拆分可避免加载无关上下文。
 
-```
+```text
 bigquery-skill/
 ├── SKILL.md (概述和导航)
 └── reference/
@@ -49,7 +49,7 @@ bigquery-skill/
 
 适用场景：技能支持多个互斥的部署目标 / 编程语言 / 服务商。
 
-```
+```text
 cloud-deploy/
 ├── SKILL.md (工作流程 + 提供商选择)
 └── references/

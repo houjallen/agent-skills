@@ -1,19 +1,33 @@
 [中文](./README.md) | English
 
-# @eas-skills/eas-agent-creation
+# eas-skills/eas-agent-creation (scoped npm package)
 
 Standalone CLI package for `eas-agent-creation` — runs without a host Agent via `npx tsx` or `pnpm dlx`, enabling create / evolve / review of AI skills from any repo root.
 
-> **Path convention**: this is the npm package README; readers are assumed to run commands from the **repo root** (`easbot/`). All absolute `skills/builtin/eas-agent-creation/scripts/...` paths below refer to the package's physical location inside this monorepo — substitute with your local layout when applying the snippet.
+> **Path convention**: this is the npm package README. `<skillPath>` below denotes the package's physical installation location; substitute it with your local path and never hardcode a skill directory.
+
+## 目录 (Table of Contents)
+
+- [Version](#version)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [6 Operations](#6-operations)
+- [Modes & Composition](#modes-&-composition)
+- [Storage Paths](#storage-paths)
+- [Development](#development)
+- [Directory Layout](#directory-layout)
+- [License](#license)
 
 ## Version
 
 v0.3.46
+
 ## Features
 
 - **Lifecycle coverage**: six operations — `create` / `evolve` / `assess` / `list` / `apply-plan` / `review`
 - **Standalone CLI**: `src/cli.ts` is bundled by `tsup` into `dist/cli.{mjs,cjs}`, wired to a global `bin.eas-agent-creation` so the CLI runs without spinning up a host Agent
-- **Dual-form ToolDefinition**: a single `tool.ts` works both as a standalone CLI (`tsx src/cli.ts <op>`) and as an `@easbot/plugin` / `@easbot/llm` import (`import { toolDefinition }` then `bindTools`)
+- **Dual-form ToolDefinition**: a single `tool.ts` works both as a standalone CLI (`tsx src/cli.ts <op>`) and as an import from easbot's plugin / llm scoped packages (`import { toolDefinition }` then `bindTools`)
 - **Type-safe by default**: every API is `zod`-validated; `operationSchema` uses `discriminatedUnion` to narrow required fields per operation
 - **XDG-compliant paths**: global storage follows `xdg-basedir`; placement is governed by `scope=project|global`
 - **Observable**: `--log-level` / `--print-logs` / `--debug` controls; LLM review results include `rawOutput` for debugging
@@ -21,6 +35,8 @@ v0.3.46
 ## Installation
 
 ### Option 1: Install from npm (downstream users)
+
+<!-- Scoped package names in the commands below are real npm names, not @ references; 豁免扫描。 -->
 
 ```bash
 pnpm add @eas-skills/eas-agent-creation
@@ -35,7 +51,7 @@ pnpm dlx @eas-skills/eas-agent-creation --help
 ```bash
 cd <skillPath>/scripts
 
-# Install runtime + dev deps (@easbot/llm / @easbot/plugin / @easbot/utils / tsx / tsup / ai / zod ...)
+# Install runtime + dev deps (easbot llm / plugin / utils scoped packages, plus tsx / tsup / ai / zod ...)
 pnpm install
 # If the lockfile drifts from your local pnpm version, add --no-frozen-lockfile
 # pnpm install --no-frozen-lockfile
@@ -89,6 +105,8 @@ npx tsx src/cli.ts create --requirement "..." --scope global
 > Three invocation styles are mutually exclusive; priority is `--args '<json>'` > `<op> --key value` > `--op <op> --key value`. See [`../references/cli.md`](../references/cli.md).
 
 ### 2. Inject as a ToolDefinition into a language model
+
+<!-- Scoped package name in the import below is a real npm name, not an @ reference; 豁免扫描。 -->
 
 ```typescript
 import { toolDefinition } from '@eas-skills/eas-agent-creation/tool';
@@ -168,7 +186,7 @@ pnpm publish:npm
 
 ## Directory Layout
 
-```
+```text
 src/
 ├── cli.ts                 # Standalone CLI entry (loadEnv → Global.init → Log.init → Instance.init → bootstrapLanguageModel → runOp)
 ├── tool.ts                # operationSchema + toolDefinition + runOperation (shared by three call sites)

@@ -73,7 +73,7 @@ category: reference
 
 ### 3.2 与 `task_profile` 的关系
 
-```
+```text
 task_profile (阶段 1 产出)
         │
         │ 输入
@@ -113,7 +113,7 @@ cp <eas-planning-writer>/references/templates/decisions/00NN-requirement.md \
 
 ### 4.2 决策编号规则
 
-```
+```text
 00NN-{topic}.md
 ```
 
@@ -125,7 +125,7 @@ cp <eas-planning-writer>/references/templates/decisions/00NN-requirement.md \
 
 **默认路径**（推荐）：
 
-```
+```text
 <task-dir>/0001-{topic}.md
 ```
 
@@ -134,7 +134,7 @@ cp <eas-planning-writer>/references/templates/decisions/00NN-requirement.md \
 
 **可选路径**（仅在以下情况使用）：
 
-```
+```text
 <cwd>/.easbot/skills/{task-name}/decisions/00NN-{topic}.md
 ```
 
@@ -187,7 +187,7 @@ cp <eas-planning-writer>/references/templates/decisions/00NN-requirement.md \
 
 ## 八、速查卡片 (Cheat Sheet)
 
-```
+```text
 任务需求决策速查：
 
 0. 阶段 1 完成后、阶段 2 启动前 MUST 产决策文档

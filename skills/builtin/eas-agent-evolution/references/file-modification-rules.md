@@ -2,6 +2,20 @@
 
 本文档详细定义了 eas-agent-evolution 技能相关文件的修改规范。
 
+## 目录 (Table of Contents)
+
+- [概述](#概述)
+- [修改原则](#修改原则)
+- [protocol.json 修改规范](#protocol.json-修改规范)
+- [模板文件修改规范](#模板文件修改规范)
+- [引导脚本修改规范](#引导脚本修改规范)
+- [question 工具使用规范](#question-工具使用规范)
+- [.meta 文件规范](#.meta-文件规范)
+- [版本信息](#版本信息)
+- [修改历史](#修改历史)
+- [动态渲染规范](#动态渲染规范)
+- [备份规范](#备份规范)
+
 ## 概述
 
 eas-agent-evolution 技能管理以下核心文件：
@@ -37,7 +51,7 @@ eas-agent-evolution 技能管理以下核心文件：
 
 ### 文件路径
 
-```
+```text
 .easbot/protocol.json
 ```
 
@@ -108,7 +122,7 @@ interface ProtocolMetadata {
   "setupCompletedAt": "2024-01-01T00:00:00.000Z",
   "metadata": {
     "agentId": "peer-550e8400-e29b-41d4-a716-446655440000",
-    "workspace": "e:\\work\\apps\\eas\\easbot",
+    "workspace": "<worktree>",
     "name": "小莫",
     "userName": "jallen",
     "mission": "与jallen一起探索和成长"
@@ -445,7 +459,7 @@ const round2Questions = [
 
 ### 备份目录结构
 
-```
+```text
 ~/.local/share/easbot/backup/
 └── 2026-04-17/
     ├── BOOT.md

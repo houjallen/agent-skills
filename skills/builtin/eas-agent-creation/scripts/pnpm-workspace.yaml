@@ -5,12 +5,12 @@ allowBuilds:
   tree-sitter-bash: true
   tree-sitter-powershell: true
 minimumReleaseAgeExclude:
-  - '@easbot/gateway-sdk@0.3.46'
-  - '@easbot/llm@0.3.46'
-  - '@easbot/local-model-sdk@0.3.46'
-  - '@easbot/ollama-sdk@0.3.46'
-  - '@easbot/plugin@0.3.46'
-  - '@easbot/sdk@0.3.46'
-  - '@easbot/terminal@0.3.46'
-  - '@easbot/types@0.3.46'
-  - '@easbot/utils@0.3.46'
+  - '@easbot/gateway-sdk@0.4.0'
+  - '@easbot/llm@0.4.0'
+  - '@easbot/local-model-sdk@0.4.0'
+  - '@easbot/ollama-sdk@0.4.0'
+  - '@easbot/plugin@0.4.0'
+  - '@easbot/sdk@0.4.0'
+  - '@easbot/terminal@0.4.0'
+  - '@easbot/types@0.4.0'
+  - '@easbot/utils@0.4.0'

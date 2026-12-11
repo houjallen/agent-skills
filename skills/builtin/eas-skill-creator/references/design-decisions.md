@@ -28,7 +28,7 @@
 
 ## 模式选择决策树 (Mode Decision Tree)
 
-```
+```text
 需求 → 补知识？→ Tool Wrapper
      → 固定格式？→ Generator
      → 清单核查？→ Reviewer

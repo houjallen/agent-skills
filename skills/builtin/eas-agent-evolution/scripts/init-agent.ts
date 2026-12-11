@@ -20,7 +20,7 @@
  *
  * 使用示例（Agent 调用，基于技能作用域的相对路径）：
  *   npx tsx scripts/init-agent.ts \
- *     --workspace E:\work\apps\eas\easbot\packages\agent \
+ *     --workspace <worktree>/packages/agent \
  *     --output .easbot \
  *     --agent-name 小莫 \
  *     --user-name jallen

@@ -13,8 +13,8 @@ Agent 运行时会在 `{{workspace}}/.easbot/` 目录下查找 `protocol.json` �
 | 概念             | 说明                                     | 示例                                        |
 | ---------------- | ---------------------------------------- | ------------------------------------------- |
 | **agentId**      | Agent 唯一标识符（peer-uuid 格式）       | `peer-550e8400-e29b-41d4-a716-446655440000` |
-| **workspace**    | Agent 的工作目录（`Instance.directory`） | `E:\work\apps\eas\easbot\packages\agent`    |
-| **worktree**     | Git 工作区根目录（`Instance.worktree`）  | `E:\work\apps\eas\easbot`                   |
+| **workspace**    | Agent 的工作目录（`Instance.directory`） | `<worktree>/packages/agent`                 |
+| **worktree**     | Git 工作区根目录（`Instance.worktree`）  | `<worktree>`                                |
 | **.easbot 目录** | 必须在 workspace 下，不能在 worktree 下  | `{{workspace}}/.easbot`                     |
 
 ## agentId 说明 (Agent ID)
@@ -41,8 +41,8 @@ agentId 在 Agent 首次初始化时自动生成，使用 Agent 的 name 作为�
 
 多 Agent 协作时，每个 Agent 有自己的 workspace，但可能共享同一个 worktree：
 
-```
-worktree: E:\work\apps\eas\easbot
+```text
+worktree: <worktree>
 ├── packages/
 │   ├── agent1/                    # Agent 1 的 workspace
 │   │   └── .easbot/             # ✅ 正确位置
@@ -60,7 +60,7 @@ worktree: E:\work\apps\eas\easbot
 
 ```bash
 npx tsx scripts/init-agent.ts \
-  --workspace E:\work\apps\eas\easbot\packages\agent \
+  --workspace <worktree>/packages/agent \
   --output .easbot \
   --agent-name 小莫 \
   --user-name jallen \
@@ -79,13 +79,13 @@ npx tsx scripts/init-agent.ts --output .easbot
 # 结果：Error: workspace (Agent workspace 路径) 为必填参数
 
 # 在 easbot 源码目录下运行（不使用 --workspace）
-cd e:\work\apps\eas\easbot
+cd <worktree>
 npx tsx scripts/init-agent.ts --output .easbot
 # 结果：workspace 被设置为 easbot 源码目录，而不是 Agent 的 workspace
 
-# 使用技能绝对路径调用是错误的（违反技能作用域）
-npx tsx skills/builtin/eas-agent-evolution/scripts/init-agent.ts --output .easbot
-# 结果：应基于技能作用域使用 scripts/init-agent.ts 相对路径
+# 正确写法：用 <skillPath> 占位符，不写死技能安装目录
+npx tsx <skillPath>/scripts/init-agent.ts --output .easbot
+# 结果：实际执行时由 Agent 按技能安装位置解析 <skillPath>
 ```
 
 ## 如何获取 workspace？(How to Resolve Workspace)

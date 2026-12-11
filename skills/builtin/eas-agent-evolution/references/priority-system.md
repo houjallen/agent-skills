@@ -105,7 +105,7 @@ agentId 存储在 `protocol.json.metadata.agentId` 字段：
   "metadata": {
     "agentId": "peer-550e8400-e29b-41d4-a716-446655440000",
     "name": "小莫",
-    "workspace": "e:\\work\\apps\\eas\\easbot"
+    "workspace": "<worktree>"
   }
 }
 ```
@@ -149,7 +149,7 @@ agentId 存储在 `protocol.json.metadata.agentId` 字段：
 
 ### 首次运行
 
-```
+```text
 Priority 1:  BOOT.md          (第一性原则)
 Priority 10: BOOTSTRAP.txt    (引导初始化)
 Priority 20: IDENTITY.md      (创建中...)
@@ -160,7 +160,7 @@ Priority 50: USER.md          (创建中...)
 
 ### 正常会话
 
-```
+```text
 Priority 1:  BOOT.md
 Priority 20: IDENTITY.md
 Priority 30: AGENTS.md
@@ -172,7 +172,7 @@ Priority 100: MEMORY.md
 
 ### Coder 模式
 
-```
+```text
 Priority 1:  BOOT.md
 Priority 20: IDENTITY.md
 Priority 30: AGENTS.md (包含项目描述)

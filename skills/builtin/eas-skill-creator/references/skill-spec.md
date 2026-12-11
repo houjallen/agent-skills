@@ -4,6 +4,24 @@
 
 ---
 
+## 目录 (Table of Contents)
+
+- [1. 五大模式快速对照 (Five Mode Quick Reference)](#1.-五大模式快速对照-five-mode-quick-reference)
+- [2. 模式选型决策树 (Mode Selection Decision Tree)](#2.-模式选型决策树-mode-selection-decision-tree)
+- [3. 快速创建流程 (Quick Creation Process)](#3.-快速创建流程-quick-creation-process)
+- [4. 每种模式的关键字段 (Mode Key Fields)](#4.-每种模式的关键字段-mode-key-fields)
+- [5. 组合模式 (Composition Modes)](#5.-组合模式-composition-modes)
+- [6. 交付完整性自检 (Delivery Checklist)](#6.-交付完整性自检-delivery-checklist)
+- [7. 关键原则 (Key Principles)](#7.-关键原则-key-principles)
+- [8. 步骤规范 vs Checklist 规范 (Step Spec vs Checklist Spec)](#8.-步骤规范-vs-checklist-规范-step-spec-vs-checklist-spec)
+- [步骤序列 (Step Sequence)](#步骤序列-step-sequence)
+- [Gate 三要素 (Three Gates)](#gate-三要素-three-gates)
+- [§<章节号> <章节名>](#§章节号-章节名)
+- [§1 <章节名>](#§1-章节名)
+- [§2 <章节名>](#§2-章节名)
+- [输出校验 (Output Validation)](#输出校验-output-validation)
+- [9. frontmatter 字段全集 (Frontmatter Field Reference)](#9.-frontmatter-字段全集-frontmatter-field-reference)
+
 ## 1. 五大模式快速对照 (Five Mode Quick Reference)
 
 | #   | 模式             | 一句话定义               | 典型场景                            | 侧别   |
@@ -18,7 +36,7 @@
 
 ## 2. 模式选型决策树 (Mode Selection Decision Tree)
 
-```
+```text
                  用户需求
                     ↓
         ┌───────────────────────────┐
@@ -626,7 +644,7 @@ description: 该技能应在 Agent 需要 <创建技能> 时使用。
 - [ ] `metadata.version` 已 bump patch
 - [ ] `marketplace.json` 已同步
 - [ ] `README*.md` 已同步
-- [ ] 跑 `npx tsx skills/builtin/eas-skill-creator/scripts/quick-validate.ts <skill-dir>` 通过
+- [ ] 跑 `npx tsx <skillPath>/scripts/quick-validate.ts <skill-dir>` 通过（`<skillPath>` 由宿主安装位置决定）
 
 ### 9.4 字段分层策略
 

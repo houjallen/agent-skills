@@ -13,7 +13,7 @@ permission: write
 
 **填写说明**: 使用树形结构描述目录组织，例如：
 
-```
+```text
 project/
 ├── src/
 │   ├── components/

@@ -65,7 +65,7 @@
 
 ### 3.2 与 `requirement_profile` 的关系
 
-```
+```text
 requirement_profile (步骤 1 产出)
         │
         │ 输入
@@ -104,7 +104,7 @@ cp <eas-skill-creator>/references/templates/00NN-requirement.md \
 
 ### 4.2 决策编号规则
 
-```
+```text
 00NN-{topic}.md
 ```
 
@@ -116,7 +116,7 @@ cp <eas-skill-creator>/references/templates/00NN-requirement.md \
 
 **默认路径**（推荐）：
 
-```
+```text
 <cwd>/skills/{skill-name}/00NN-{topic}.md
 ```
 
@@ -125,7 +125,7 @@ cp <eas-skill-creator>/references/templates/00NN-requirement.md \
 
 **可选路径**（仅在以下情况使用）：
 
-```
+```text
 <cwd>/.easbot/skills/{skill-name}/decisions/00NN-{topic}.md
 ```
 
@@ -188,7 +188,7 @@ cp <eas-skill-creator>/references/templates/00NN-requirement.md \
 
 ## 八、速查卡片 (Cheat Sheet)
 
-```
+```text
 技能需求决策速查：
 
 0. 步骤 1 完成后、步骤 2 启动前 MUST 产决策文档

@@ -40,7 +40,7 @@ metadata:
 
 | 项目     | 取值 / 说明                                                                              |
 | -------- | ---------------------------------------------------------------------------------------- |
-| 入口命令 | `easbot skills find [query] [flags]`                                                     |
+| 入口命令 | `easbot skills find [query] [flags]`（由 skills 插件提供，宿主不再内置 `skills` 命令）   |
 | 数据源   | skills.sh 公共 API（`${SKILLS_API_URL:-https://skills.sh}/api/search`）                  |
 | 排序     | 按 install 数倒序（API 强制，客户端无 `--sort` flag）                                    |
 | 限制     | API 默认 limit=10；无 `--limit` flag（要更多结果用更窄的 `--owner` / 更精确的关键字）    |
@@ -81,7 +81,7 @@ easbot skills find react --owner vercel-labs
 
 返回结果按 install 数倒序（API 强制），每条形如：
 
-```
+```text
 vercel-labs/agent-skills / react-best-practices  ·  185K installs
   React + Next.js 性能优化建议（来自 Vercel 工程团队）
 ```
@@ -100,7 +100,7 @@ vercel-labs/agent-skills / react-best-practices  ·  185K installs
 
 每条候选 4 行内展示，最多给 3 条：
 
-```
+```text
 我找到了一个候选技能：
 
   • vercel-labs/agent-skills / react-best-practices

@@ -37,7 +37,7 @@ easbot skills find xlsx --local --json
 
 输出按"市场（market） → 插件（plugin） → skill"三层缩进：
 
-```
+```text
 Local skills matching "xlsx" (1)
 
 6ca138fd  (github)  https://github.com/houjallen/agent-skills.git  ...
@@ -49,7 +49,7 @@ Local skills matching "xlsx" (1)
 
 输出按"skill 名 → store 路径"扁平分组：
 
-```
+```text
 Local skills matching "xlsx" (1)
 
 eas-xlsx

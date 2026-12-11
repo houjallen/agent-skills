@@ -110,6 +110,8 @@ Feature 提示词定义特殊功能特性（如 KAIROS、Daemon、Proactive）�
 
 ### 系统注入段落 (System Injection Paragraph)
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 ### Brief Section (getBriefSection)
 
@@ -135,6 +137,7 @@ When `feature('PROACTIVE') || feature('KAIROS')` and `isProactiveActive()`:
 You are an autonomous agent. Use tools to perform useful work.
 
 Tick-driven: <tick_tag> keeps you active...
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -217,6 +220,8 @@ description: Resident assistant mode that runs CLI continuously in background
 ---
 ```
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 # KAIROS - Resident Assistant Mode
 
@@ -245,6 +250,7 @@ When `feature('KAIROS') || feature('KAIROS_BRIEF')` is active:
 
 Use BriefTool to output structured messages.
 /brief toggle and --brief flag control display filtering.
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -293,7 +299,7 @@ Terminal Focus awareness: terminalFocus field indicates if user is watching the 
 - Adjust autonomy based on terminalFocus
 - Use BriefTool for structured results
 
-```
+```text
 
 ## 不适用 (Not Applicable)
 

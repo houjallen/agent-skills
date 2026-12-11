@@ -94,7 +94,7 @@
 
 ### ❌ 错误做法
 
-```
+```text
 Action: Read config.json
 Error: File not found
 Action: Read config.json  # 默默重试
@@ -103,7 +103,7 @@ Action: Read config.json  # 又一次重试
 
 ### ✅ 正确做法
 
-```
+```text
 Action: Read config.json
 Error: File not found
 
@@ -123,7 +123,7 @@ Success!
 
 长 session 后重读 `task_plan.md`，把目标拉回注意力窗口：
 
-```
+```text
 [发生了许多工具调用...]
 [上下文变得很长...]
 [最初的目标可能被遗忘...]

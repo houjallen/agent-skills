@@ -76,14 +76,14 @@ tool.execute({ name: 'eas-skill-using' });
 - **何时用**：Agent / 用户需要"找有没有做 X 的技能"，或想了解 EASBot 生态里有什么可用技能
 - **做什么**：教 Agent 用 `easbot skills find` 在 skills.sh 市场搜索、过滤、验证候选技能，给出可操作的安装命令
 - **不做什么**：不教如何创建新技能、不教如何与已装技能协作
-- **入口命令**：`easbot skills find [query] [--owner <owner>]`
+- **入口命令**：`easbot skills find [query] [--owner <owner>]`（该一级命令由 skills 插件提供，宿主不再内置 `skills` 命令）
 
 ### 2. eas-skill-creator —— 技能创建、构建与评审
 
 - **何时用**：Agent 需要为某个领域设计、创建、构建、评审一个新的 EASBot 技能（含 SKILL.md + scripts/ + references/ + assets/）
 - **做什么**：教技能结构规范、5 大模式（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline）、bundled resources 原则、init / validate / package 工作流、五维度评审与修正
 - **不做什么**：不教"何时创建 vs 复用现有技能"（那是 `eas-skill-find` 的事）；不教具体领域内容；不评代码（那是 `eas-dev-review`）
-- **核心脚本**：`scripts/init-skill.ts`、`scripts/quick-validate.ts`、`scripts/package-skill.ts`
+- **核心脚本**：`<skillPath>/scripts/init-skill.ts`、`<skillPath>/scripts/quick-validate.ts`、`<skillPath>/scripts/package-skill.ts`（跨技能引用，`<skillPath>` 指向 eas-skill-creator 的实际安装位置）
 - **评审规范**：`references/review-spec.md` + 报告模板 `references/templates/00NN-review.md`
 
 ### 3. eas-agent-creation —— 技能生命周期管理
@@ -112,7 +112,7 @@ tool.execute({ name: 'eas-skill-using' });
 - **何时用**：Agent 启动跨 session、需要持久化进度、事后 Review / 文档化的复杂任务
 - **做什么**：把任务以 `task_plan.md` / `findings.md` / `progress.md` 三件套落地到 `<cwd>/.easbot/knowledge/tasks/<task-name>/`，支持跨 session 状态恢复
 - **不做什么**：不替代单 session 内的 `todo` 工具、不替代一次性的 `task` 工具、不替代 `scheduler.*` 定时任务
-- **核心脚本**：`scripts/init-planning-session.ts`、`scripts/check-complete.ts`
+- **核心脚本**：`<skillPath>/scripts/init-planning-session.ts`、`<skillPath>/scripts/check-complete.ts`（跨技能引用，`<skillPath>` 指向 eas-planning-writer 的实际安装位置）
 
 ### 7. eas-research —— 通用调研分析
 

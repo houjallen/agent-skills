@@ -24,7 +24,7 @@
 约束：
 
 - **MUST** 仅使用 Node.js 内置模块（`fs` / `fs/promises`、`path`、`url`、`node:zlib`、`node:stream` 等）
-- **MUST NOT** 引入任何第三方依赖（无 `js-yaml` / `jszip` / `@easbot/*` 等项目专属包）
+- **MUST NOT** 引入任何第三方依赖（无 `js-yaml` / `jszip`、也无 easbot 生态的 scoped 包如 utils / llm / plugin）
 - **MUST** 用纯文本正则 / 手写解析处理 YAML / frontmatter（不做完整 YAML 解析；需要完整解析时由宿主自带的 quick-validate 兜底）
 - **可被任意宿主 Agent 应用直接使用**——不与特定仓库的 npm 依赖绑定
 
@@ -36,7 +36,7 @@
 
 - 这类脚本作为**宿主项目自带的 npm 依赖消费方**，**不内嵌到其他宿主的脚本运行时**
 - 依赖通过宿主 `package.json` 的 `dependencies` 字段声明（如 `js-yaml` / `jszip`）
-- 通用校验逻辑（scanner + util + types + report）应沉淀到 §1.1 子模块，**保持零依赖**——这是「分层」的核心目的
+- 通用校验逻辑（scanner + util + types + report）应沉淀到上文「通用脚本层」子模块，**保持零依赖**——这是「分层」的核心目的
 
 #### 1.3 例外
 
@@ -144,20 +144,20 @@ CLI 默认跳过**本脚本所在技能根**——避免 self-scan 触发反模�
 
 ### 退出码
 
-| 退出码 | 语义 |
-| --- | --- |
-| 0 | 通过 / 有条件通过（P0 = 0 且 P1 = 0 / 全部豁免） |
-| 1 | 不通过（P0 > 0）/ 扫描失败 / CLI 错误 |
+| 退出码 | 语义                                             |
+| ------ | ------------------------------------------------ |
+| 0      | 通过 / 有条件通过（P0 = 0 且 P1 = 0 / 全部豁免） |
+| 1      | 不通过（P0 > 0）/ 扫描失败 / CLI 错误            |
 
 ## 模式特定脚本 (Mode-Specific Scripts)
 
-| 模式 | 适用脚本 | 形态要求 |
-| --- | --- | --- |
-| **Tool Wrapper** | 提供 API 调用的辅助脚本（如 `helper.ts`） | 单一导出函数 + 错误抛出 |
-| **Generator** | 提供模板生成和校验的脚本（如 `init-skill.ts`） | 接收参数 + 生成目录 + 报告 |
-| **Reviewer** | 提供自动化检查的脚本（如 `quick-validate.ts` / `review.ts`） | `scan(skillDir)` 接口 + `Finding[]` 输出 + 严重度分级 |
-| **Inversion** | 提供澄清 / 前置问题的脚本 | 多阶段 gate + frontmatter `behavior.gate.phases` |
-| **Pipeline** | 提供流水线各步骤的执行脚本 | `behavior.sequence.steps` 步骤序列 + 入口/出口/失败策略 |
+| 模式             | 适用脚本                                                     | 形态要求                                                |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| **Tool Wrapper** | 提供 API 调用的辅助脚本（如 `helper.ts`）                    | 单一导出函数 + 错误抛出                                 |
+| **Generator**    | 提供模板生成和校验的脚本（如 `init-skill.ts`）               | 接收参数 + 生成目录 + 报告                              |
+| **Reviewer**     | 提供自动化检查的脚本（如 `quick-validate.ts` / `review.ts`） | `scan(skillDir)` 接口 + `Finding[]` 输出 + 严重度分级   |
+| **Inversion**    | 提供澄清 / 前置问题的脚本                                    | 多阶段 gate + frontmatter `behavior.gate.phases`        |
+| **Pipeline**     | 提供流水线各步骤的执行脚本                                   | `behavior.sequence.steps` 步骤序列 + 入口/出口/失败策略 |
 
 ## 最佳实践 (Best Practices)
 

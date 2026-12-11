@@ -24,7 +24,7 @@
 
 ### 示例结构
 
-```
+```text
 skill-name/
 ├── SKILL.md
 ├── references/
@@ -54,7 +54,7 @@ skill-name/
 
 ### 示例结构
 
-```
+```text
 skill-name/
 ├── SKILL.md
 ├── templates/
@@ -86,7 +86,7 @@ skill-name/
 
 ### 示例结构
 
-```
+```text
 skill-name/
 ├── SKILL.md
 └── references/

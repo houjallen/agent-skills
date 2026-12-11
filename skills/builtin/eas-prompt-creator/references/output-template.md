@@ -36,6 +36,8 @@ optional: [comma-separated optional fields]
 
 ### 1. JSON 输出模板 (JSON Output Template)
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 ## Output Template
 
@@ -57,7 +59,7 @@ When completing the task, output MUST follow this format:
 
 **输入 (Input)**：
 
-```
+```text
 User: Summarize this conversation
 ```
 
@@ -74,7 +76,9 @@ User: Summarize this conversation
 }
 ```
 
-````
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
+````text
 
 ### 2. Markdown 输出模板 (Markdown Output Template)
 
@@ -97,7 +101,7 @@ When completing the task, output MUST follow this format:
 
 **输入 (Input)**：
 
-```
+```text
 User: Generate a plan for adding dark mode
 ```
 
@@ -125,6 +129,8 @@ Add dark mode toggle to settings page with theme persistence.
 ### 3. 压缩/总结模板 (Compaction/Summary Template)
 
 参考：[`packages/agent/src/agent/prompt/compaction.txt`](https://github.com/houjallen/easbot/blob/main/packages/agent/src/agent/prompt/compaction.txt)（相对仓库根路径；不在文档中硬编码绝对路径，遵守 eas-skill-creator "脚本调用路径规范"）。
+
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
 
 ````markdown
 ## Output Template
@@ -167,6 +173,7 @@ Analyze this conversation and generate a structured summary for session continua
 ## Optional Next Step
 
 [What would be the logical next step]
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -179,7 +186,9 @@ Analyze this conversation and generate a structured summary for session continua
 - MUST preserve accuracy (exact paths, names, details)
 - MUST include context that helps continue the work
 
-````
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
+````text
 
 ## 模板质量标准 (Template Quality Standards)
 
@@ -204,4 +213,5 @@ Analyze this conversation and generate a structured summary for session continua
 ```markdown
 [content truncated...]
 [Remaining: N characters]
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ````

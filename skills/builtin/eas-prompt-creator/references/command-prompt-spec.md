@@ -120,6 +120,8 @@ description: Commit code changes and push to remote repository
 ---
 ```
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 # Commit Command Prompt
 
@@ -151,6 +153,7 @@ Commit code changes and push to remote repository.
 - refactor: code refactoring
 - test: testing
 - chore: build/tooling
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -190,7 +193,7 @@ fixed bug
 update
 ```
 
-```
+```text
 
 ## 不适用 (Not Applicable)
 

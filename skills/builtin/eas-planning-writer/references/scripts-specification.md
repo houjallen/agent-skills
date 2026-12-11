@@ -92,7 +92,7 @@ npx tsx scripts/init-planning-session.ts
 
 ### 输出示例
 
-```
+```text
 [eas-planning-writer] 初始化任务目录: <cwd>/.easbot/knowledge/tasks/my-task
 [eas-planning-writer] 已创建: <cwd>/.easbot/knowledge/tasks/my-task/task_plan.md
 [eas-planning-writer] 已创建: <cwd>/.easbot/knowledge/tasks/my-task/findings.md
@@ -102,7 +102,7 @@ npx tsx scripts/init-planning-session.ts
 
 若目标文件已存在：
 
-```
+```text
 [eas-planning-writer] 跳过（已存在）: <cwd>/.easbot/knowledge/tasks/my-task/task_plan.md
 ```
 
@@ -172,19 +172,19 @@ npx tsx scripts/check-complete.ts \
 
 **全部完成：**
 
-```
+```text
 [eas-planning-writer] ALL PHASES COMPLETE (5/5)
 ```
 
 **含跳过阶段：**
 
-```
+```text
 [eas-planning-writer] ALL PHASES COMPLETE (4+1 skipped/5)
 ```
 
 **任务进行中：**
 
-```
+```text
 [eas-planning-writer] Task in progress (2/5 phases complete, 0 skipped)
 [eas-planning-writer] 1 phase(s) still in progress.
 [eas-planning-writer] 2 phase(s) pending.
@@ -192,13 +192,13 @@ npx tsx scripts/check-complete.ts \
 
 **无 task_plan.md（视为"无活跃任务"，正常退出）：**
 
-```
+```text
 [eas-planning-writer] No task_plan.md found — no active planning session.
 ```
 
 **无阶段标题（视为"未初始化阶段"，正常退出）：**
 
-```
+```text
 [eas-planning-writer] No phases found in <path>.
 ```
 
@@ -268,7 +268,7 @@ import { checkComplete, PHASE_HEADING_REGEX, STATUS_REGEX } from './check-comple
 A: 不推荐。本技能设计为"宿主项目级使用"，脚本路径与模板路径都是相对的；全局安装会破坏模板解析。
 
 **Q: 为什么不用项目 `Log` 命名空间？**
-A: `packages/utils/src/utils/log.ts` 是 EASBot 业务代码的工具，要求宿主项目安装 `@easbot/utils`。技能脚本独立运行，引入跨包依赖会破坏"零外部依赖"原则。如果宿主项目确实需要统一日志风格，可在调用方包装一层。
+A: `packages/utils/src/utils/log.ts` 是 EASBot 业务代码的工具，要求宿主项目安装 easbot 的 utils scoped 包。技能脚本独立运行，引入跨包依赖会破坏"零外部依赖"原则。如果宿主项目确实需要统一日志风格，可在调用方包装一层。
 
 **Q: 如何扩展脚本支持新的文件类型？**
 A: 修改 `PLANNING_FILES` 常量 + 在 `references/templates/` 下添加同名模板即可。`init-planning-session.ts` 无需其他改动。

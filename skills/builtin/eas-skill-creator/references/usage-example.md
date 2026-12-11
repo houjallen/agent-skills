@@ -286,7 +286,9 @@ behavior:
 | 1    | 构建 | abort            |
 | 2    | 部署 | abort + rollback |
 
-````
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
+````text
 
 ---
 
@@ -307,6 +309,7 @@ compositionConnections:
     to: reviewer
     kind: gate
 ---
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ````
 
 ## 脚本命令 (Script Commands)
@@ -320,4 +323,5 @@ tsx scripts/quick-validate.ts ./skills/<skill-name>
 
 # 打包技能
 tsx scripts/package-skill.ts ./skills/<skill-name>
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```

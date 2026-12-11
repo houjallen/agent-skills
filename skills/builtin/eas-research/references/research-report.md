@@ -17,6 +17,29 @@ metadata:
 
 ---
 
+## 目录 (Table of Contents)
+
+- [概述 (Overview)](#概述-overview)
+- [何时使用 (When to Use)](#何时使用-when-to-use)
+- [快速参考 (Quick Reference)](#快速参考-quick-reference)
+- [第一性原理 (First Principles)](#第一性原理-first-principles)
+- [1. 内容分离 (Content Separation)](#1.-内容分离-content-separation)
+- [2. 报告格式 (Report Format)](#2.-报告格式-report-format)
+- [3. 报告结构 (Report Structure)](#3.-报告结构-report-structure)
+- [4. 引用系统 (Citation System)](#4.-引用系统-citation-system)
+- [5. 写作原则 (Writing Principles)](#5.-写作原则-writing-principles)
+- [6. 词汇校准 (Vocabulary Calibration)](#6.-词汇校准-vocabulary-calibration)
+- [7. 长度校准 (Length Calibration)](#7.-长度校准-length-calibration)
+- [8. 源深度 (Source Depth)](#8.-源深度-source-depth)
+- [9. Quality Gate — 出口标准 (Exit Criteria)](#9.-quality-gate-—-出口标准-exit-criteria)
+- [10. Red-Line Rules（红线规则）](#10.-red-line-rules（红线规则）)
+- [输入契约 (Input Contract)](#输入契约-input-contract)
+- [输出契约 (Output Contract)](#输出契约-output-contract)
+- [失败处理 (Failure Handling)](#失败处理-failure-handling)
+- [常见错误 (Common Mistakes)](#常见错误-common-mistakes)
+- [下一步 (Next Steps)](#下一步-next-steps)
+- [参考资料 (References)](#参考资料-references)
+
 ## 概述 (Overview)
 
 本 reference 是 `eas-research` 的**默认子路由**，产出任何研究交付物作为结构化报告。覆盖市场调研 / 技术评估 / 政策分析 / 行业深度研究 / 文献综述 / 可行性研究 / 通用研究等所有不涉及多实体对比的研究场景。

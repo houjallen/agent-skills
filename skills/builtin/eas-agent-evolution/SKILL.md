@@ -79,7 +79,7 @@ npx tsx scripts/init-agent.ts --output .easbot
 
 ```bash
 npx tsx scripts/init-agent.ts \
-  --workspace E:\work\apps\eas\easbot\packages\agent \
+  --workspace <worktree>/packages/agent \
   --non-interactive \
   --output .easbot \
   --agent-name 小莫 \
@@ -163,7 +163,7 @@ npx tsx scripts/backup-config.ts --retention-days 30
 
 ## 文件结构 (File Structure)
 
-```
+```text
 workspace/.easbot/
 ├── BOOT.md          # Priority 1 - 第一性原则
 ├── IDENTITY.md      # Priority 20 - 身份定义
@@ -179,7 +179,7 @@ workspace/.easbot/
 
 备份文件存储在 `Global.Path.data/backup/yyyy-mm-dd/` 目录下，按天组织：
 
-```
+```text
 ~/.local/share/easbot/backup/
 └── 2026-04-17/
     ├── BOOT.md

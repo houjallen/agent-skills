@@ -148,7 +148,7 @@ skill: eas-research
 
 选择**最能区分**竞品的 2 个维度（如 "功能深度 vs 易用性" 或 "价格 vs 功能广度"）：
 
-```
+```text
             High Capability
                   ▲
                   │

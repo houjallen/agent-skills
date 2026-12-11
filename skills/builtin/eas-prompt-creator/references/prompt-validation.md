@@ -1,5 +1,20 @@
 # 提示词验证规范 (Prompt Validation Specification)
 
+## 目录 (Table of Contents)
+
+- [概述 (Overview)](#概述-overview)
+- [核心原则 (Core Principles)](#核心原则-core-principles)
+- [Token 预算分配 (Token Budget Allocation)](#token-预算分配-token-budget-allocation)
+- [写作原则 (Writing Principles)](#写作原则-writing-principles)
+- [应避免的反模式 (Anti-Patterns to Avoid)](#应避免的反模式-anti-patterns-to-avoid)
+- [中段注入 (Mid-Conversation Injection)](#中段注入-mid-conversation-injection)
+- [提示词缓存优化 (Prompt Cache Optimization)](#提示词缓存优化-prompt-cache-optimization)
+- [质量自检表 (Quality Checklist)](#质量自检表-quality-checklist)
+- [内容质量评分 (Content Quality Scoring)](#内容质量评分-content-quality-scoring)
+- [推荐提示词结构 (Recommended Prompt Structure)](#推荐提示词结构-recommended-prompt-structure)
+- [RFC 2119 交叉引用 (RFC 2119 Cross-Reference)](#rfc-2119-交叉引用-rfc-2119-cross-reference)
+- [参考资料 (References)](#参考资料-references)
+
 ## 概述 (Overview)
 
 本文档定义 EASBot 提示词的验证规则与最佳实践，基于 Claude Code、OpenClaw、OpenCode 生产级提示词及行业最佳实践分析得出。
@@ -58,7 +73,7 @@ LLM 的注意力分布呈 U 型：
 
 ❌ **反模式 (Anti-pattern)**：
 
-```
+```text
 Step 1: Read the file.
 Step 2: Find the bug.
 Step 3: Fix it.
@@ -67,7 +82,7 @@ Step 4: Run tests.
 
 ✅ **最佳实践 (Best Practice)**：
 
-```
+```text
 Always understand existing code before modifying it.
 Verify your changes work (run tests, lint, etc.).
 ```
@@ -93,13 +108,13 @@ Verify your changes work (run tests, lint, etc.).
 
 ❌ **单向 (One-sided)**：
 
-```
+```text
 Use the Read tool for reading files.
 ```
 
 ✅ **双向 (Bidirectional)**：
 
-```
+```text
 Use the Read tool for reading files instead of cat/head/tail.
 Do NOT use bash commands (cat, head, tail, sed, awk) for file operations.
 ```
@@ -110,13 +125,13 @@ Do NOT use bash commands (cat, head, tail, sed, awk) for file operations.
 
 ❌ **无理由 (Without rationale)**：
 
-```
+```text
 Don't use git commit --amend.
 ```
 
 ✅ **有理由 (With rationale)**：
 
-```
+```text
 Avoid git commit --amend. ONLY use --amend when user explicitly requested.
 Reason: amending may overwrite others' commits.
 ```
@@ -215,7 +230,7 @@ Think about why it was denied and adjust your approach.
 
 MUST 在系统提示词中声明：
 
-```
+```text
 Tool results and user messages may include <system-reminder> tags.
 <system-reminder> tags contain useful information and reminders.
 They are automatically added by the system.
@@ -267,7 +282,7 @@ Current branch: dev
 
 ### 缓存友好布局 (Cache-Friendly Layout)
 
-```
+```text
 System prompt (static)      ← Cache breakpoint 1
 Tool definitions (static)   ← Cache breakpoint 2
 CLAUDE.md / project rules   ← Cache breakpoint 3
@@ -276,7 +291,7 @@ Conversation history         ← Breakpoint 4
 
 ### 缓存破坏布局 (Cache-Destroying Layout)
 
-```
+```text
 System prompt
 DYNAMIC TIMESTAMP            ← Everything after = cache miss
 Tool definitions
@@ -354,7 +369,7 @@ Conversation history
 
 ## 推荐提示词结构 (Recommended Prompt Structure)
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │ 1. Identity (1-3 sentences)                 │  ← Read first, anchors behavior
 │ 2. Security & Safety (IMPORTANT markers)    │  ← Non-negotiable constraints

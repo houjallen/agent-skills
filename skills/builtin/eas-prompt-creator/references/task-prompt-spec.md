@@ -47,6 +47,8 @@ Task 提示词定义任务管理工作流、任务状态转换与输出格式化
 
 添加输出模板时：
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 ## Output Template
 
@@ -71,6 +73,7 @@ Task 提示词定义任务管理工作流、任务状态转换与输出格式化
   "status": "error",
   "message": "Error description"
 }
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -148,6 +151,8 @@ share: [general, coder]
 description: Create and manage structured task lists to track progress of complex tasks
 ---
 ```
+
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
 
 ````markdown
 # Todowrite Task Prompt
@@ -231,7 +236,7 @@ State transitions:
 - Update status immediately after completion
 - Keep task descriptions clear and specific
 
-```
+```text
 
 ## 不适用 (Not Applicable)
 

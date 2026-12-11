@@ -12,18 +12,18 @@ Agent 运行时会在 `{{workspace}}/.easbot/` 目录下查找 `protocol.json` �
 
 ### 关键概念
 
-| 概念             | 说明                                     | 示例                                     |
-| ---------------- | ---------------------------------------- | ---------------------------------------- |
-| **workspace**    | Agent 的工作目录（`Instance.directory`） | `E:\work\apps\eas\easbot\packages\agent` |
-| **worktree**     | Git 工作区根目录（`Instance.worktree`）  | `E:\work\apps\eas\easbot`                |
-| **.easbot 目录** | 必须在 workspace 下，不能在 worktree 下  | `{{workspace}}/.easbot`                  |
+| 概念             | 说明                                     | 示例                        |
+| ---------------- | ---------------------------------------- | --------------------------- |
+| **workspace**    | Agent 的工作目录（`Instance.directory`） | `<worktree>/packages/agent` |
+| **worktree**     | Git 工作区根目录（`Instance.worktree`）  | `<worktree>`                |
+| **.easbot 目录** | 必须在 workspace 下，不能在 worktree 下  | `{{workspace}}/.easbot`     |
 
 ### 为什么必须传 workspace？
 
 多 Agent 协作时，每个 Agent 有自己的 workspace，但可能共享同一个 worktree：
 
-```
-worktree: E:\work\apps\eas\easbot
+```text
+worktree: <worktree>
 ├── packages/
 │   ├── agent1/                    # Agent 1 的 workspace
 │   │   └── .easbot/             # ✅ 正确位置
@@ -41,7 +41,7 @@ worktree: E:\work\apps\eas\easbot
 
 ```bash
 npx tsx scripts/init-agent.ts \
-  --workspace E:\work\apps\eas\easbot\packages\agent \
+  --workspace <worktree>/packages/agent \
   --output .easbot \
   --agent-name 小莫 \
   --user-name jallen \
@@ -60,7 +60,7 @@ npx tsx scripts/init-agent.ts --output .easbot
 # 结果：Error: workspace (Agent workspace 路径) 为必填参数
 
 # 在 easbot 源码目录下运行（不使用 --workspace）
-cd e:\work\apps\eas\easbot
+cd <worktree>
 npx tsx scripts/init-agent.ts --output .easbot
 # 结果：workspace 被设置为 easbot 源码目录，而不是 Agent 的 workspace
 
@@ -177,7 +177,7 @@ npx tsx skills/builtin/eas-agent-evolution/scripts/init-agent.ts --output .easbo
 
 ```bash
 npx tsx scripts/init-agent.ts \
-  --workspace E:\work\apps\eas\easbot\packages\agent \
+  --workspace <worktree>/packages/agent \
   --non-interactive \
   --output .easbot \
   --agent-name xiaomo \

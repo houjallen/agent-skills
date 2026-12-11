@@ -137,12 +137,12 @@ requirement_profile:
 
 <!-- 可勾选清单，必须落到文件路径。MUST 项。 -->
 
-- [ ] 创建 `<cwd>/skills/builtin/{skill-name}/SKILL.md`，含 frontmatter + 双语标题 + 必填章节
-- [ ] 创建 `<cwd>/skills/builtin/{skill-name}/references/` 目录
-- [ ] 创建 `<cwd>/skills/builtin/{skill-name}/scripts/` 目录（如需要）
-- [ ] 创建 `<cwd>/skills/builtin/{skill-name}/assets/` 目录（如需要）
-- [ ] 运行 `tsx <skillPath>/scripts/init-skill.ts {skill-name} --path <cwd>/skills/builtin --resources scripts,references,assets --examples`（**`<skillPath>`** 为 `eas-skill-creator` 技能的实际安装路径，例如 `{cwd}/skills/builtin/eas-skill-creator` 或 `~/.local/share/easbot/skills/builtin/eas-skill-creator`）
-- [ ] 验证：`tsx <skillPath>/scripts/quick-validate.ts <cwd>/skills/builtin/{skill-name}`（同上，`<skillPath>` 替换为实际路径）
+- [ ] 创建 `<skillPath>/SKILL.md`，含 frontmatter + 双语标题 + 必填章节
+- [ ] 创建 `<skillPath>/references/` 目录
+- [ ] 创建 `<skillPath>/scripts/` 目录（如需要）
+- [ ] 创建 `<skillPath>/assets/` 目录（如需要）
+- [ ] 运行 `tsx <creatorSkillPath>/scripts/init-skill.ts <skill-name> --path <skillBaseDir> --resources scripts,references,assets --examples`（**`<creatorSkillPath>`** 为创建类技能的实际安装路径；**`<skillBaseDir>`** 为宿主技能根目录）
+- [ ] 验证：`tsx <creatorSkillPath>/scripts/quick-validate.ts <skillPath>`（同上，两个占位符按实际安装位置替换）
 - [ ] （可选）由宿主项目决定是否在 SKILL.md 末尾追加"决策记录"小节；通用建议是不强制，ADR 由宿主项目级 `docs/decisions/` 索引统一管理
 
 ---
@@ -171,10 +171,10 @@ requirement_profile:
 
 ### 后续步骤产出（本决策驱动）
 
-- SKILL.md：`<cwd>/skills/builtin/{skill-name}/SKILL.md`
-- scripts/：`<cwd>/skills/builtin/{skill-name}/scripts/`
-- references/：`<cwd>/skills/builtin/{skill-name}/references/`
-- assets/：`<cwd>/skills/builtin/{skill-name}/assets/`（如有）
+- SKILL.md：`<skillPath>/SKILL.md`
+- scripts/：`<skillPath>/scripts/`
+- references/：`<skillPath>/references/`
+- assets/：`<skillPath>/assets/`（如有）
 
 ### 宿主项目级 ADR 引用（如有）
 

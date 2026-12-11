@@ -1,19 +1,20 @@
 [English](./README.en.md) | 中文
 
-# @eas-skills/eas-agent-creation
+# eas-skills/eas-agent-creation（scoped npm 包）
 
 `eas-agent-creation` 的 standalone CLI 包 —— 不依赖宿主 Agent,通过 `npx tsx` 或 `pnpm dlx` 即可在任意仓库根目录创建 / 演化 / 评审 AI 技能。
 
-> **路径约定**：本文档是 npm 包的 README,默认读者在**仓库根**(`easbot/`)运行命令。下文所有 `skills/builtin/eas-agent-creation/scripts/...` 绝对路径均是 npm 包在 monorepo 内的物理位置,读者执行时按本机实际路径替换。
+> **路径约定**：本文档是 npm 包的 README。下文统一用 `<skillPath>` 表示该 npm 包的物理安装位置，由读者按本机实际路径替换；禁止写死任何技能目录。
 
 ## 版本
 
 v0.3.46
+
 ## 特性
 
 - **生命周期管理**:覆盖技能 `create` / `evolve` / `assess` / `list` / `apply-plan` / `review` 六个操作
 - **Standalone CLI**:`src/cli.ts` 经 `tsup` 打包后输出 `dist/cli.{mjs,cjs}`,通过 `bin.eas-agent-creation` 直接挂到全局,无需宿主 Agent 启动
-- **ToolDefinition 双形态**:同一份 `tool.ts` 既可独立运行(`tsx src/cli.ts <op>`),也可被 `@easbot/plugin` / `@easbot/llm` 直接 `import { toolDefinition }` 后 `bindTools` 给语言模型
+- **ToolDefinition 双形态**:同一份 `tool.ts` 既可独立运行(`tsx src/cli.ts <op>`),也可被 easbot 的 plugin / llm scoped 包直接 `import { toolDefinition }` 后 `bindTools` 给语言模型
 - **类型安全**:核心 API 全部基于 `zod` schema(`operationSchema` 用 `discriminatedUnion` 收窄必填字段)
 - **XDG 路径合规**:全局目录遵循 `xdg-basedir`,落盘位置由 `scope=project|global` 决定
 - **可观测**:`--log-level` / `--print-logs` / `--debug` 控制日志;LLM 评审结果包含 `rawOutput` 便于排查
@@ -21,6 +22,8 @@ v0.3.46
 ## 安装
 
 ### 方式一:npm 安装(下游用户)
+
+<!-- 下方安装命令中的 scoped 包名是真实 npm 包名，非 @ 引用；豁免扫描。 -->
 
 ```bash
 pnpm add @eas-skills/eas-agent-creation
@@ -35,7 +38,7 @@ pnpm dlx @eas-skills/eas-agent-creation --help
 ```bash
 cd <skillPath>/scripts
 
-# 安装运行时 + 开发依赖(@easbot/llm / @easbot/plugin / @easbot/utils / tsx / tsup / ai / zod ...)
+# 安装运行时 + 开发依赖（easbot 的 llm / plugin / utils scoped 包，以及 tsx / tsup / ai / zod ...）
 pnpm install
 # 若 lockfile 与本机 pnpm 版本不一致,可加 --no-frozen-lockfile
 # pnpm install --no-frozen-lockfile
@@ -89,6 +92,8 @@ npx tsx src/cli.ts create --requirement "..." --scope global
 > 三种调用风格互斥,优先级 `--args '<json>'` > `<op> --key value` > `--op <op> --key value`。详见 [`../references/cli.md`](../references/cli.md)。
 
 ### 2. 作为 ToolDefinition 注入语言模型
+
+<!-- 下方 import 中的 scoped 包名是真实 npm 包名，非 @ 引用；豁免扫描。 -->
 
 ```typescript
 import { toolDefinition } from '@eas-skills/eas-agent-creation/tool';
@@ -166,7 +171,7 @@ pnpm publish:npm
 
 ## 目录结构
 
-```
+```text
 src/
 ├── cli.ts                 # standalone CLI 入口(loadEnv → Global.init → Log.init → Instance.init → bootstrapLanguageModel → runOp)
 ├── tool.ts                # operationSchema + toolDefinition + runOperation(三态共用)

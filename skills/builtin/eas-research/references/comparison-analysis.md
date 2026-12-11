@@ -17,6 +17,29 @@ metadata:
 
 ---
 
+## 目录 (Table of Contents)
+
+- [概述 (Overview)](#概述-overview)
+- [何时使用 (When to Use)](#何时使用-when-to-use)
+- [快速参考 (Quick Reference)](#快速参考-quick-reference)
+- [第一性原理 (First Principles)](#第一性原理-first-principles)
+- [6 步对比分析流程 (Six-Step Comparison Process)](#6-步对比分析流程-six-step-comparison-process)
+- [1. 目的与深度标定 (Purpose & Depth Calibration)](#1.-目的与深度标定-purpose-&-depth-calibration)
+- [2. 信息收集 (Information Gathering)](#2.-信息收集-information-gathering)
+- [3. 评估与分析框架 (Evaluation & Analytical Frameworks)](#3.-评估与分析框架-evaluation-&-analytical-frameworks)
+- [4. 多维度比较 (Multi-Dimensional Comparison)](#4.-多维度比较-multi-dimensional-comparison)
+- [5. 竞争定位与战略推断 (Competitive Positioning & Strategy Projection)](#5.-竞争定位与战略推断-competitive-positioning-&-strategy-projection)
+- [6. 差异化手册 (Differentiation Playbook)](#6.-差异化手册-differentiation-playbook)
+- [7. 报告输出规范 (Report Output Specification)](#7.-报告输出规范-report-output-specification)
+- [8. Quality Gate — 出口标准 (Exit Criteria)](#8.-quality-gate-—-出口标准-exit-criteria)
+- [9. Red-Line Rules（红线规则）](#9.-red-line-rules（红线规则）)
+- [输入契约 (Input Contract)](#输入契约-input-contract)
+- [输出契约 (Output Contract)](#输出契约-output-contract)
+- [失败处理 (Failure Handling)](#失败处理-failure-handling)
+- [常见错误 (Common Mistakes)](#常见错误-common-mistakes)
+- [下一步 (Next Steps)](#下一步-next-steps)
+- [参考资料 (References)](#参考资料-references)
+
 ## 概述 (Overview)
 
 本 reference 是 `eas-research` 的**多实体对比子路由**，从范围定义到最终交付物提供端到端工作流。覆盖：
@@ -275,7 +298,7 @@ metadata:
 
 选**最能区分**竞品的 2 个维度（如"功能深度 vs 易用性"或"价格 vs 功能广度"），将所有产品放入 2×2 象限：
 
-```
+```text
         High capability（高能力）
               ▲
               │

@@ -1,9 +1,62 @@
 ---
 name: eas-research
 description: 该技能应在 Agent 收到用户调研 / 分析 / 对比 / 查证 / 趋势预测请求时（"调研 X" / "对比 A 和 B" / "为什么 Y" / "2025 年 Z 趋势" / "查一下 W" / "技术选型" / "竞品分析" / "市场调研" / "文献综述" / "根因调研"）使用。覆盖商业 / 技术 / 学术 / 政策 / 趋势 / 竞品等多类场景；产出带引用、有置信度、可追溯的研究报告。不适用：实施性活动（写代码 / 修 bug） / 领域专家判断 / 简单事实速答 / 项目级决策 / 元层管理。
-mode: Pattern
-composition: orchestrator
+mode: pipeline
+composition: single
 behavior:
+  sequence:
+    steps:
+      - id: establish-sources
+        name: 建立源层级
+        kind: analyze
+        gate:
+          entryConditions:
+            - type: input-exists
+          exitConditions:
+            - type: output-generated
+          onFailure:
+            action: abort
+            maxRetries: 1
+            rollback: false
+      - id: collect-evidence
+        name: 收集并交叉验证证据
+        kind: analyze
+        dependsOn: [establish-sources]
+        gate:
+          entryConditions:
+            - type: dependency-met
+          exitConditions:
+            - type: output-generated
+          onFailure:
+            action: retry
+            maxRetries: 2
+            rollback: false
+      - id: route-to-reference
+        name: 路由到报告/对比模板
+        kind: analyze
+        dependsOn: [collect-evidence]
+        gate:
+          entryConditions:
+            - type: dependency-met
+          exitConditions:
+            - type: output-generated
+          onFailure:
+            action: abort
+            maxRetries: 1
+            rollback: false
+      - id: resolve-conflicts
+        name: 冲突解决与成稿
+        kind: generate
+        dependsOn: [route-to-reference]
+        gate:
+          entryConditions:
+            - type: dependency-met
+          exitConditions:
+            - type: review-passed
+          onFailure:
+            action: retry
+            maxRetries: 1
+            rollback: false
   thinking_framework:
     name: 'Research Conductor (源-证据-路由-冲突解决)'
     core_principles:
@@ -33,7 +86,7 @@ metadata:
 # eas-research - 调研分析 (Research & Analysis)
 
 > **分类位置**：`skills/builtin/`（EASBot builtin 核心技能；进 `eas-skill-using` 能力索引）
-> **必填字段**：`name` / `description` / `mode=Pattern` / `composition=orchestrator` / `behavior.thinking_framework.core_principles` (4 项) / `metadata.category=builtin`
+> **必填字段**：`name` / `description` / `mode=pipeline` / `composition=single` / `behavior.sequence.steps`（每步含 Gate 三要素）/ `behavior.thinking_framework.core_principles` (4 项) / `metadata.category=builtin`
 > **重构版本**：v3.0.0（从 `eas-dev-research` v2.0.0 升级并去 dev 耦合；落地决策见 [0019-upgrade-eas-dev-research-to-builtin.md](../decisions/0019-upgrade-eas-dev-research-to-builtin.md)）
 
 ---
@@ -44,7 +97,7 @@ metadata:
 
 **核心定位**：
 
-- **Pattern 模式**（思维框架）+ **orchestrator**（调度 2 个子 reference）
+- **Pipeline 模式**（四步流程：源层级 → 证据 → 路由 → 冲突解决）+ **Pattern 型思维框架**（调度 2 个子 reference）
 - **6 大场景**：商业调研 / 技术调研（含代码外部：库对比 / 框架选型 / 趋势）/ 学术文献 / 政策分析 / 趋势预测 / 竞品对比 / 根因调研
 - **2 个子 reference**：
   - `references/research-report.md`（默认）—— 单交付物独立研究报告
@@ -130,7 +183,7 @@ metadata:
 
 ### Step 2：迭代证据循环
 
-```
+```text
 Hypothesize → Search → Validate → Refine → (重复或终止)
 ```
 

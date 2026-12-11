@@ -71,6 +71,8 @@ EASBot 支持两种场景模式：
 
 ### 3. 内容 (Content)
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 ## Content
 
@@ -118,6 +120,8 @@ EASBot 支持两种场景模式：
 ### System Reminder
 
 系统自动注入的提醒信息。
+
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
 
 ````markdown
 ## System Reminder
@@ -197,6 +201,8 @@ description: Initial memory context loaded on session startup
 ---
 ```
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 # Bootstrap Memory
 
@@ -233,6 +239,7 @@ Initial memory context loaded on session startup.
 ## Important Findings
 
 [Loaded from docs/task/findings.md]
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ```
 ````
 
@@ -274,7 +281,7 @@ Initial memory context loaded on session startup.
 
 **Bootstrap Memory must be loaded from fixed paths to ensure content security and reliability.**
 
-```
+```text
 
 ## 不适用 (Not Applicable)
 

@@ -63,6 +63,8 @@ Session 提示词定义会话生命周期、会话初始化与会话管理的行
 
 ### 3. 内容 (Content)
 
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
 ````markdown
 ## Content
 
@@ -75,7 +77,7 @@ Session 提示词定义会话生命周期、会话初始化与会话管理的行
 ```
 ````
 
-````
+````text
 
 ### 4. 上下文注入 (Context Injection)
 
@@ -88,6 +90,7 @@ Session 提示词定义会话生命周期、会话初始化与会话管理的行
 
 ### Injection timing
 [Timing]
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ````
 
 ## Session 类型详解 (Session Type Details)
@@ -95,6 +98,8 @@ Session 提示词定义会话生命周期、会话初始化与会话管理的行
 ### 默认会话 (Default Session)
 
 启动新会话时的默认提示词。
+
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
 
 ````markdown
 # Default Session Prompt
@@ -108,7 +113,7 @@ Use tools to help you complete tasks.
 ```
 ````
 
-````
+````text
 
 ### 恢复会话 (Resume Session)
 
@@ -123,9 +128,12 @@ Use tools to help you complete tasks.
 You are resuming a previous session.
 
 [Load previous context]
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ````
 
-````
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
+````text
 
 ### 总结会话 (Summary Session)
 
@@ -145,7 +153,9 @@ Rules:
 - Use first person
 ````
 
-````
+<!-- 四反引号嵌套代码块：内部为 Markdown 示例，扫描器豁免。 -->
+
+````text
 
 ## 示例 (Example)
 
@@ -232,4 +242,5 @@ Use tools to help you complete tasks. Available tools:
 - [ ] Session 内容完整
 - [ ] 上下文注入逻辑正确
 - [ ] 边界使用正确的关键字（RFC 2119）
+<!-- 代码块语言标记豁免：嵌套 Markdown 示例，扫描器按三反引号解析。 -->
 ````

@@ -76,7 +76,7 @@ metadata:
 
 ### 技能创建流程 (Creation Workflow)
 
-```
+```text
 User/Agent Request
         ↓
 HookEvent.CreationRequest
@@ -105,7 +105,7 @@ Skill Ready for Agent
 
 ### 技能演化流程 (Evolution Workflow)
 
-```
+```text
 Scheduler Trigger / Agent Request
         ↓
 SelfAssessor.assess()
@@ -143,7 +143,7 @@ Skill Evolved
 
 ## 模式选择决策树 (Mode Selection Decision Tree)
 
-```
+```text
                  User Requirement
                         ↓
         ┌───────────────────────────┐
@@ -197,6 +197,8 @@ Skill Evolved
 `eas-agent-creation` 自带 standalone CLI（[`scripts/src/cli.ts`](scripts/src/cli.ts)），通过 `npx tsx` 直接调用，**不依赖宿主 Agent 的 `creation` 工具**。Agent 可在任意仓库根目录运行该 CLI 完成 6 类操作：`create` / `evolve` / `assess` / `list` / `apply-plan` / `review`。
 
 > 完整 CLI 入口 / 全局选项 / 操作参数 / 创建-演化-评审步骤 / 输出契约 / ProviderOptions 自动推导 / 故障排查 → 见 [`references/cli.md`](references/cli.md)。
+
+> **依赖声明（CF-003 显式豁免）**：`scripts/` 是**宿主核心脚本层**的独立 npm 包（自带 `package.json` / lockfile），不是可内嵌到任意宿主的通用零依赖脚本。运行时依赖 easbot 生态的 llm / plugin / utils scoped 包，以及 `zod`（schema 校验）、`glob`（文件发现）、`xdg-basedir`（全局目录解析）、`ai`（LLM 评审 provider）；开发依赖 `tsup` / `vitest` / `esbuild`。Node 内置模块无法提供 schema 校验、跨包运行时契约与 provider 抽象，故按脚本规范「宿主核心脚本层」约束保留这些依赖；调用前须在 `<skillPath>/scripts` 下安装依赖（详见 `references/cli.md`）。
 
 #### 快速调用 (Quick Calls)
 

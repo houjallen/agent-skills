@@ -2,19 +2,34 @@
 
 > 本文档承接 [SKILL.md §实现](../SKILL.md) 中 CLI 调用细节。SKILL.md 仅保留高层入口,详细 flag / 步骤 / 输出契约在本文件展开。
 >
-> **路径约定**：本文档所有 `npx tsx <skillPath>/scripts/src/cli.ts ...` 命令的脚本路径用 `<skillPath>` 占位符指向 `eas-agent-creation` 技能目录(本 monorepo = `skills/builtin/eas-agent-creation/`,全局 = `~/.local/share/easbot/skills/eas-agent-creation/`)。跨环境调用时可用 `--cwd <dir>` 覆盖;前置安装步骤需 `cd` 到 npm 包物理位置。**禁止硬编码** `skills/builtin/eas-agent-creation/scripts/...` 绝对路径(违反 [eas-skill-creator §脚本调用路径规范](file:///c:/Users/houjian/.trae/skills/eas-skill-creator))。
+> **路径约定**：本文档所有 `npx tsx <skillPath>/scripts/src/cli.ts ...` 命令的脚本路径用 `<skillPath>` 占位符指向 `eas-agent-creation` 技能目录，实际值由宿主安装位置决定。跨环境调用时可用 `--cwd <dir>` 覆盖；前置安装步骤需 `cd` 到 npm 包物理位置。**禁止硬编码**具体技能目录或机器绝对路径，脚本路径规范见 eas-skill-creator 的「脚本调用路径规范」。
 >
 > 实际入口:[`src/cli.ts`](../scripts/src/cli.ts)。`tsup` 打包入口由 [`tsup.config.ts`](../scripts/tsup.config.ts) 的 `entry: ['src/cli.ts']` 决定,产物 `scripts/dist/cli.{mjs,cjs}` 通过 [`package.json#bin.eas-agent-creation`](../scripts/package.json) 暴露。核心 schema 在 [`src/tool.ts`](../scripts/src/tool.ts),LLM 评审在 [`src/llm.ts`](../scripts/src/llm.ts)。
+
+## 目录 (Table of Contents)
+
+- [前置安装 (Prerequisites)](#前置安装-prerequisites)
+- [概述 (Overview)](#概述-overview)
+- [CLI 入口 (CLI Entry)](#cli-入口-cli-entry)
+- [全局选项 (Global Options)](#全局选项-global-options)
+- [6 个操作 (Six Operations)](#6-个操作-six-operations)
+- [创建 Skill 的步骤 (Creation Steps)](#创建-skill-的步骤-creation-steps)
+- [演化 Skill 的步骤 (Evolution Steps)](#演化-skill-的步骤-evolution-steps)
+- [评审 Skill 的步骤 (Review Steps)](#评审-skill-的步骤-review-steps)
+- [落盘路径 (Storage Paths)](#落盘路径-storage-paths)
+- [实现约束 (Implementation Constraints)](#实现约束-implementation-constraints)
+- [故障排查 (Troubleshooting)](#故障排查-troubleshooting)
+- [版本与发布 (Versioning & Publishing)](#版本与发布-versioning-&-publishing)
 
 ## 前置安装 (Prerequisites)
 
 > 本技能直接落在 `skills/builtin/eas-agent-creation/`,**没有** pnpm workspace 根(仓库根无 `package.json` / `pnpm-workspace.yaml`)。`scripts/` 子目录本身是一个独立的 npm 包,有独立的 [`package.json`](../scripts/package.json) 与依赖清单,调用 `src/cli.ts` 前**必须**先在 `scripts/` 下安装依赖。
 
 ```bash
-# 1. 进入技能脚本目录(物理路径,本 monorepo 内是 skills/builtin/eas-agent-creation/scripts)
+# 1. 进入技能脚本目录（由 Agent 按安装位置解析 <skillPath>，禁止写死）
 cd <skillPath>/scripts
 
-# 2. 安装运行时 + 开发依赖(@easbot/llm / @easbot/plugin / @easbot/utils / tsx / tsup / ai / zod ...)
+# 2. 安装运行时 + 开发依赖（easbot 的 llm / plugin / utils scoped 包，以及 tsx / tsup / ai / zod ...）
 pnpm install
 # 若 lockfile 与本机 pnpm 版本不一致,可加 --no-frozen-lockfile
 # pnpm install --no-frozen-lockfile
@@ -121,7 +136,7 @@ npx tsx <skillPath>/scripts/src/cli.ts create \
 1. **完善示例**:添加正向 / 反向使用示例
 2. **补全文档**:填充 `references/` 目录的详细内容
 3. **优化模板**:补充具体参数和配置
-4. **验证结构**:`npx tsx skills/builtin/eas-skill-creator/scripts/quick-validate.ts <skill-path>`
+4. **验证结构**:`npx tsx <skillPath>/scripts/quick-validate.ts <skill-path>`（`eas-skill-creator` 技能目录由宿主安装位置决定）
 
 ### 步骤 4:测试使用 (Test in Real Tasks)
 
@@ -171,7 +186,7 @@ npx tsx <skillPath>/scripts/src/cli.ts apply-plan \
 
 ## 评审 Skill 的步骤 (Review Steps)
 
-CLI `review` 操作调用 `.easbot/easbot.json` 顶层配置的 `model`(经 `@easbot/llm` 的 `ModelManager` 声明 language 模型标识),由 LLM 按统一 JSON Schema 评分并返回改进建议。
+CLI `review` 操作调用 `.easbot/easbot.json` 顶层配置的 `model`（经 easbot 的 llm scoped 包中 `ModelManager` 声明 language 模型标识），由 LLM 按统一 JSON Schema 评分并返回改进建议。
 
 ```bash
 npx tsx <skillPath>/scripts/src/cli.ts review \

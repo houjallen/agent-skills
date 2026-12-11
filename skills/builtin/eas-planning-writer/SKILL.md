@@ -62,7 +62,7 @@ metadata:
 
 项目级长任务文件统一存放在宿主项目的隐藏知识目录（不参与版本控制）：
 
-```
+```text
 <cwd>/.easbot/knowledge/tasks/{task-name}/
 ├── task_plan.md       # 任务计划（目标、阶段、决策）
 ├── findings.md        # 调研发现、问题记录
@@ -86,7 +86,7 @@ metadata:
 
 ### 3. 任务执行核心流程
 
-```
+```text
 1. 读取 task_plan.md           # 刷新目标
 2. 执行当前阶段动作
 3. 每 2 次"查看/搜索/浏览器"操作 → 立即写入 findings.md（双动作规则）
@@ -134,7 +134,7 @@ metadata:
 
 ### 5. 永不重复失败
 
-```
+```text
 if action_failed:
     next_action != same_action
 ```
@@ -143,7 +143,7 @@ if action_failed:
 
 ## 三次尝试错误协议 (3-Attempt Error Protocol)
 
-```
+```text
 尝试 1：诊断与修复
   → 仔细阅读错误
   → 识别根本原因
@@ -258,7 +258,7 @@ if action_failed:
 
 ### 沉淀判定速查
 
-```
+```text
 ✅ 跨 session 才会复用 → 沉淀
 ✅ 影响其他模块 → 沉淀
 ✅ 需要 Review → 沉淀
