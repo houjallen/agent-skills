@@ -41,7 +41,7 @@
 | 2   | SKILL.md 超过 500 行                                                   | 详细信息移到单独 references 文件，SKILL.md 只留入口与导航                  | SKILL.md「渐进式披露设计原则」          |
 | 3   | 包含 README / CHANGELOG 等不必要的辅助文档                             | 仅保留 Agent 完成工作所需信息                                              | SKILL.md「不要在技能中包含什么」        |
 | 4   | 在 description 中使用第一人称                                          | 始终第三人称（如「该技能应在…时使用」）                                    | [skill-spec.md §9.3](skill-spec.md)     |
-| 5   | 使用 `@` 链接格式引用文件                                              | 标准 Markdown 链接 + 相对路径 `[xxx.md](references/xxx.md)`，禁止 `@` 前缀 | SKILL.md「CRITICAL: 路径引用规范」      |
+| 5   | 使用 `@` 链接格式引用文件                                              | 标准 Markdown 链接 + 相对路径（层级按引用方所在目录计算），禁止 `@` 前缀   | SKILL.md「CRITICAL: 路径引用规范」      |
 | 6   | 技能内写宿主章节号 / 目录约定 / 项目名（如 `按 AGENTS.md §14.5 判定`） | 需求自述；确需引用宿主文件用 `<cwd>/...` 占位符                            | [review-spec.md §6.8.4](review-spec.md) |
 | 7   | 技能写完直接交付，跳过评审                                             | 执行步骤 8，按五维度评审并落报告，P0 清零后再交付                          | [review-spec.md](review-spec.md)        |
 | 8   | 评审只跑 `quick-validate` 就下结论                                     | 校验只是结构维度的自动化部分；五维度 MUST 全跑并给证据                     | [review-spec.md](review-spec.md)        |
